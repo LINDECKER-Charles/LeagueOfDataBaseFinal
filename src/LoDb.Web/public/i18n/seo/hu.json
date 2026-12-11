@@ -3,69 +3,74 @@
   "state_range_suffix": "({{ first }}–{{ last }} patchek)",
   "home": {
     "title": "League Of Data Base — League of Legends enciklopédia",
-    "description": "League of Legends hősök, tárgyak, rúnák és idézői varázslatok a(z) {{ version }} patch-hez — statisztikák, képességek és részletek 21 nyelven."
+    "description": "League of Legends (LoL) adatbázis: hősök, tárgyak, rúnák és idézői varázslatok a {{ version }} patchből és minden korábbiból, 21 nyelven, változásokkal."
   },
   "champion": {
     "list": {
       "title": "League of Legends hősök",
-      "description": "Mind a(z) {{ count }} League of Legends hős szerepkörökkel, képességekkel és történettel — a(z) {{ version }} patch adatai."
+      "description": "A League of Legends összes hőse ({{ count }}) szerepkörökkel, képességekkel, alapstatisztikákkal, kinézetekkel és történettel — adatok: {{ version }} patch."
     },
     "detail": {
       "title": "{{ name }}, LoL hős",
-      "description": "{{ name }} a League of Legendsben: képességek, kinézetek, történet és tippek, a(z) {{ version }} patch-hez frissítve."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): a League of Legends hős képességei, kinézetei, története, statisztikái és kiegyensúlyozási változásai, {{ version }} patch.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), League of Legends hős. Képességek: {{ abilities }}. Kinézetek, történet és tippek, {{ version }} patch.",
+      "description_short": "{{ name }}, League of Legends hős: képességek, kinézetek, történet és tippek, {{ version }} patch."
     }
   },
   "item": {
     "list": {
       "title": "League of Legends tárgyak",
-      "description": "Mind a(z) {{ count }} League of Legends tárgy árral, statisztikákkal és receptekkel — a(z) {{ version }} patch adatai."
+      "description": "A League of Legends összes tárgya ({{ count }}) árral, statisztikákkal, recepttel és fejlesztésekkel, kategória és pálya szerint szűrhetően — adatok: {{ version }} patch."
     },
     "detail": {
       "title": "{{ name }}, LoL tárgy",
-      "description": "{{ name }} a League of Legendsben: statisztikák, ár, recept és fejlesztések, a(z) {{ version }} patch-hez frissítve.",
-      "description_priced": "{{ name }} a League of Legendsben {{ gold }} aranyba kerül: hatások, recept és fejlesztések, a(z) {{ version }} patch-hez frissítve.",
-      "description_stats": "{{ name }} a League of Legendsben: {{ stats }} — hatások, recept és fejlesztések, a(z) {{ version }} patch-hez frissítve.",
-      "description_full": "{{ name }} a League of Legendsben: {{ stats }} {{ gold }} aranyért. Recept és fejlesztések, a(z) {{ version }} patch-hez frissítve.",
+      "description": "{{ name }}, League of Legends tárgy: hatása, statisztikái, ára, receptje, fejlesztései és változásai a patchek során — adatok: {{ version }} patch.",
+      "description_priced": "{{ name }}, League of Legends tárgy (ár: {{ gold }} arany): hatása, receptje, fejlesztései és változásai a patchek során — adatok: {{ version }} patch.",
+      "description_stats": "{{ name }}, League of Legends tárgy: {{ stats }}. Hatások, recept, fejlesztések és változások — {{ version }} patch.",
+      "description_full": "{{ name }}, League of Legends tárgy: {{ stats }} (ár: {{ gold }} arany). Recept, fejlesztések és változások — {{ version }} patch.",
+      "description_short": "{{ name }}, League of Legends tárgy: statisztikák, ár és recept, {{ version }} patch.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "League of Legends rúnák",
-      "description": "A(z) {{ count }} League of Legends rúnaág az összes kulcs- és mellékrúnával — a(z) {{ version }} patch adatai."
+      "description": "A League of Legends rúnaágai ({{ count }}) az összes kulcs- és mellékrúnával, hatásaikkal és a patchek során bekövetkezett változásaikkal — adatok: {{ version }} patch."
     },
     "detail": {
       "title": "{{ name }}, LoL rúnaág",
-      "description": "A(z) {{ name }} rúnaág a League of Legendsben: kulcsrúnák, helyek és hatások, a(z) {{ version }} patch-hez frissítve."
+      "description": "{{ name }}, League of Legends rúnaág: kulcsrúnák, mellékrúnák, helyek és hatások, {{ version }} patch.",
+      "description_keystones": "{{ name }}, League of Legends rúnaág. Kulcsrúnák: {{ keystones }}. Minden rúna és hatása — {{ version }} patch."
     }
   },
   "summoner": {
     "list": {
       "title": "League of Legends idézői varázslatok",
-      "description": "Mind a(z) {{ count }} League of Legends idézői varázslat visszatöltődéssel és hatásokkal — a(z) {{ version }} patch adatai."
+      "description": "A League of Legends összes idézői varázslata ({{ count }}) hatással, visszatöltődéssel, hatótávval, feloldási szinttel és játékmódokkal — adatok: {{ version }} patch."
     },
     "detail": {
       "title": "{{ name }}, LoL idézői varázslat",
-      "description": "A(z) {{ name }} idézői varázslat a League of Legendsben: visszatöltődés és hatások, a(z) {{ version }} patch-hez frissítve.",
-      "description_unlocked": "A(z) {{ name }} idézői varázslat a League of Legendsben, a(z) {{ level }}. idézőszinten oldható fel: visszatöltődés és hatások, a(z) {{ version }} patch-hez frissítve."
+      "description": "{{ name }}, League of Legends idézői varázslat: hatás, visszatöltődés, hatótáv, játékmódok és változások a patchek során — adatok: {{ version }} patch.",
+      "description_unlocked": "{{ name }}, League of Legends idézői varázslat (feloldási idézőszint: {{ level }}): hatás, visszatöltődés, hatótáv, játékmódok és változások a patchek során — {{ version }} patch.",
+      "description_short": "{{ name }}, League of Legends idézői varázslat: hatás és visszatöltődés, {{ version }} patch."
     }
   },
   "donate": {
     "title": "Támogasd a projektet",
-    "description": "Segíts, hogy a League Of Data Base ingyenes és gyors maradjon — támogasd a projektet adománnyal."
+    "description": "Támogasd a League Of Data Base-t: az adomány fedezi a tárhelyet, így ez a League of Legends enciklopédia gyors, ingyenes és reklámmentes marad."
   },
   "legal": {
     "notice": {
-      "description": "A League Of Data Base jogi közleménye: kiadó, tárhely és kapcsolat."
+      "description": "A League Of Data Base jogi közleménye: a nem hivatalos League of Legends enciklopédia kiadója, tárhelye, a Riot Games nyilatkozata és a kapcsolatfelvétel."
     },
     "privacy": {
-      "description": "A League Of Data Base adatvédelmi tájékoztatója: kezelt adatok, célok és jogaid."
+      "description": "A League Of Data Base adatvédelmi tájékoztatója: milyen személyes adatokat kezel ez a League of Legends enciklopédia, mire, meddig, és milyen jogaid vannak."
     },
     "terms": {
-      "description": "A League Of Data Base felhasználási feltételei."
+      "description": "A League Of Data Base, a nem hivatalos League of Legends enciklopédia felhasználási feltételei: böngészés, fiókok, buildek és tartalmak, adományok, felelősség."
     },
     "cookies": {
-      "description": "A League Of Data Base süti-szabályzata: használt sütik és kezelésük."
+      "description": "A League Of Data Base süti-szabályzata: nincsenek reklám- vagy követősütik, csak a működéshez szükséges saját sütik, mire valók és hogyan kezelheted őket."
     }
   },
   "error": {
@@ -82,15 +87,15 @@
   },
   "developers": {
     "title": "API fejlesztőknek",
-    "description": "Fizetős REST JSON API a League of Legends közösségi adatai felett: nyilvános profilok, megosztott buildek és trendek. Ingyenes szint, kreditcsomagok és előfizetések."
+    "description": "Fizetős REST JSON API a League of Legends közösségi adataihoz: nyilvános profilok, megosztott buildek, böngészési trendek. Ingyenes szint, kreditek, előfizetés."
   },
   "trends": {
     "title": "Felkapott LoL buildek",
-    "description": "Nyilvános League of Legends buildek a közösség szavazatai szerint rangsorolva — szűrhető hős és játékmód szerint."
+    "description": "Nyilvános League of Legends buildek a közösség szavazatai szerint rangsorolva, tárgyakkal, rúnákkal és varázslatokkal — szűrhető hős és játékmód szerint."
   },
   "about": {
     "title": "A projektről",
-    "description": "A League Of Data Base ingyenes League of Legends-enciklopédia: hősök, tárgyak, rúnák és megidézővarázslatok minden patchhez, 21 nyelven, a Riot hivatalos Data Dragon adataiból.",
+    "description": "League Of Data Base, ingyenes League of Legends-enciklopédia: hősök, tárgyak, rúnák és megidézővarázslatok minden patchhez, 21 nyelven, a Riot Data Dragonjából.",
     "data": {
       "title": "Adatok és források",
       "description": "Honnan származnak a League Of Data Base adatai: a Riot hivatalos Data Dragon exportja ({{ version }} patch) és a Community Dragon, milyen gyakran frissülnek, és mit nem fednek le."

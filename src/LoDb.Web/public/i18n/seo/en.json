@@ -3,69 +3,74 @@
   "state_range_suffix": "(patches {{ first }} to {{ last }})",
   "home": {
     "title": "League Of Data Base — League of Legends database",
-    "description": "The League of Legends (LoL) database: champions, items, runes and summoner spells for patch {{ version }} — stats, abilities and details in 21 languages."
+    "description": "League of Legends (LoL) database: champions, items, runes and summoner spells of patch {{ version }} and every past patch, in 21 languages, with their changes."
   },
   "champion": {
     "list": {
       "title": "League of Legends champions",
-      "description": "All {{ count }} League of Legends champions with roles, abilities and lore — data from patch {{ version }}."
+      "description": "All {{ count }} League of Legends champions with their roles, abilities, base stats, skins and lore, filterable by role and resource — data from patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, LoL champion",
-      "description": "{{ name }} in League of Legends: abilities, skins, lore and tips, up to date for patch {{ version }}."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): abilities, skins, lore, stats and balance changes of this League of Legends champion, patch {{ version }}.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), League of Legends champion. Abilities: {{ abilities }}. Skins, lore and tips, patch {{ version }}.",
+      "description_short": "{{ name }}, League of Legends champion: abilities, skins, lore and tips in patch {{ version }}."
     }
   },
   "item": {
     "list": {
       "title": "League of Legends items",
-      "description": "All {{ count }} League of Legends items with cost, stats and recipes — data from patch {{ version }}."
+      "description": "All {{ count }} League of Legends items with their cost, stats, recipe and upgrades, filterable by category and by map — data from patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, LoL item",
-      "description": "{{ name }} in League of Legends: stats, cost, recipe and upgrades, up to date for patch {{ version }}.",
-      "description_priced": "{{ name }} in League of Legends costs {{ gold }} gold: what it does, its recipe and upgrades, up to date for patch {{ version }}.",
-      "description_stats": "{{ name }} in League of Legends: {{ stats }} — effects, recipe and upgrades, up to date for patch {{ version }}.",
-      "description_full": "{{ name }} in League of Legends: {{ stats }} for {{ gold }} gold. Recipe and upgrades, up to date for patch {{ version }}.",
+      "description": "{{ name }}, League of Legends item: what it does, its stats, cost, recipe, upgrades and changes across patches — data from patch {{ version }}.",
+      "description_priced": "{{ name }}, League of Legends item for {{ gold }} gold: what it does, its recipe, upgrades and changes across patches — data from patch {{ version }}.",
+      "description_stats": "{{ name }}, League of Legends item: {{ stats }}. Effects, recipe, upgrades and changes, patch {{ version }}.",
+      "description_full": "{{ name }}, League of Legends item: {{ stats }} for {{ gold }} gold. Recipe, upgrades and changes, patch {{ version }}.",
+      "description_short": "{{ name }}, League of Legends item: stats, cost and recipe in patch {{ version }}.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "League of Legends runes",
-      "description": "The {{ count }} League of Legends rune paths with every keystone and minor rune — data from patch {{ version }}."
+      "description": "The {{ count }} League of Legends rune paths with every keystone and minor rune, their effects and their changes across patches — data from patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, LoL rune path",
-      "description": "The {{ name }} rune path in League of Legends: keystones, slots and effects, up to date for patch {{ version }}."
+      "description": "{{ name }}, League of Legends rune path: its keystones, minor runes, slots and effects in patch {{ version }}.",
+      "description_keystones": "{{ name }}, League of Legends rune path. Keystones: {{ keystones }}. Every rune and its effect — patch {{ version }}."
     }
   },
   "summoner": {
     "list": {
       "title": "League of Legends summoner spells",
-      "description": "All {{ count }} League of Legends summoner spells with cooldowns and effects — data from patch {{ version }}."
+      "description": "All {{ count }} League of Legends summoner spells with their effect, cooldown, range, unlock level and game modes — data from patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, LoL summoner spell",
-      "description": "The summoner spell {{ name }} in League of Legends: cooldown and effects, up to date for patch {{ version }}.",
-      "description_unlocked": "The summoner spell {{ name }} in League of Legends, unlocked at summoner level {{ level }}: cooldown and effects, up to date for patch {{ version }}."
+      "description": "{{ name }}, League of Legends summoner spell: its effect, cooldown, range, game modes and changes across patches — data from patch {{ version }}.",
+      "description_unlocked": "{{ name }}, League of Legends summoner spell unlocked at summoner level {{ level }}: effect, cooldown, range, game modes and changes across patches — patch {{ version }}.",
+      "description_short": "{{ name }}, League of Legends summoner spell: effect and cooldown in patch {{ version }}."
     }
   },
   "donate": {
     "title": "Support the project",
-    "description": "Help keep League Of Data Base free and fast — support the project with a donation."
+    "description": "Support League Of Data Base: a donation pays for the hosting and keeps this League of Legends encyclopedia fast, free and ad-free, with no in-game perk."
   },
   "legal": {
     "notice": {
-      "description": "Legal notice of League Of Data Base: publisher, hosting and contact."
+      "description": "Legal notice of League Of Data Base: publisher of this unofficial League of Legends encyclopedia, host, Riot Games disclaimer and how to get in touch."
     },
     "privacy": {
-      "description": "Privacy policy of League Of Data Base: processed data, purposes and your rights."
+      "description": "Privacy policy of League Of Data Base: what personal data this League of Legends encyclopedia processes, for what purposes, for how long, and your rights."
     },
     "terms": {
-      "description": "Terms of use of League Of Data Base."
+      "description": "Terms of use of League Of Data Base, an unofficial League of Legends encyclopedia: free browsing, accounts, builds and shared content, donations, liability."
     },
     "cookies": {
-      "description": "Cookie policy of League Of Data Base: which cookies are used and how to control them."
+      "description": "Cookie policy of League Of Data Base: no advertising or tracking cookies, only the first-party cookies the site needs, what each does and how to manage them."
     }
   },
   "error": {
@@ -82,15 +87,15 @@
   },
   "developers": {
     "title": "API for developers",
-    "description": "Paid REST JSON API over League of Legends community data: public profiles, shared builds and view trends. Free tier, credit packs and subscriptions."
+    "description": "Paid REST JSON API over League of Legends community data: public profiles, shared builds and browsing trends, with a free tier, credit packs and subscriptions."
   },
   "trends": {
     "title": "Trending LoL builds",
-    "description": "Public League of Legends builds ranked by community votes — filter by champion and game mode."
+    "description": "Public League of Legends builds ranked by community votes, each with its items, runes and summoner spells — filter them by champion and game mode."
   },
   "about": {
     "title": "About the project",
-    "description": "League Of Data Base is a free League of Legends encyclopedia: champions, items, runes and summoner spells for every patch, in 21 languages, from Riot's official Data Dragon data.",
+    "description": "League Of Data Base, a free League of Legends encyclopedia: champions, items, runes and summoner spells of every patch in 21 languages, from Riot's Data Dragon.",
     "data": {
       "title": "Data and sources",
       "description": "Where League Of Data Base data comes from: Riot's official Data Dragon export (patch {{ version }}) and Community Dragon, how often it is refreshed and what it does not cover."

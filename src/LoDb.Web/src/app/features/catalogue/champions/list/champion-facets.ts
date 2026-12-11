@@ -3,12 +3,11 @@ import { defineFacet } from '../../shared/facets/define-facet';
 import type { FacetDefinition } from '../../shared/facets/model/facet-definition';
 import { CHAMPION_BASE_STATS } from './champion-base-stats';
 import { CHAMPION_FACET_KEYS as KEYS } from './champion-facet-keys';
+import { CHAMPION_ROLES } from './champion-roles';
 import { resourceOptions } from './resource-options';
 
 type Translate = (key: string) => string;
 
-/** Data Dragon's roles, in the order players know them. */
-const ROLES = ['Fighter', 'Tank', 'Mage', 'Assassin', 'Marksman', 'Support'];
 const RANGES = ['melee', 'ranged'];
 /** The attack speed reads in hundredths (0.625); every other stat in units. */
 const ATTACK_SPEED_STEP = 0.01;
@@ -27,7 +26,7 @@ function profileFacets(translate: Translate, cards: readonly ChampionCard[]): Fa
   return [
     choice(
       KEYS.role,
-      ROLES.map((role) => ({
+      CHAMPION_ROLES.map((role) => ({
         value: role,
         label: translate(`facet.champion.roles.${role.toLowerCase()}`),
       })),

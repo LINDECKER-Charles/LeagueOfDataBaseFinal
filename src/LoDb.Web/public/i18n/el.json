@@ -251,9 +251,21 @@
     },
     "detail": "Δείτε λεπτομέρειες"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "Μαχητής",
+        "tank": "Τανκ",
+        "mage": "Μάγος",
+        "assassin": "Δολοφόνος",
+        "marksman": "Σκοπευτής",
+        "support": "Υποστηρικτής"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
-    "description": "Το League of Data Base είναι μια πλατφόρμα βασισμένη στην κοινότητα που παρέχει λεπτομερείς πληροφορίες, στατιστικά και πληροφορίες για το League of Legends. Γρήγορη, αξιόπιστη και πάντα ενημερωμένη."
+    "description": "League Of Data Base, δωρεάν εγκυκλοπαίδεια League of Legends: ήρωες, αντικείμενα, ρούνοι και ξόρκια κάθε patch, σε 21 γλώσσες, μαζί με τις αλλαγές τους."
   },
   "footer": {
     "copyright": "© 2025 LINDECKER Charles / Hexanti",

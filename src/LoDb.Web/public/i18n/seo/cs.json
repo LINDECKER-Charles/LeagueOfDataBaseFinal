@@ -3,69 +3,74 @@
   "state_range_suffix": "(patche {{ first }} až {{ last }})",
   "home": {
     "title": "League Of Data Base — encyklopedie League of Legends",
-    "description": "Šampioni, předměty, runy a kouzla vyvolávače League of Legends pro patch {{ version }} — statistiky, schopnosti a detaily ve 21 jazycích."
+    "description": "Databáze League of Legends (LoL): šampioni, předměty, runy a kouzla vyvolávače z patche {{ version }} i všech dřívějších patchů, ve 21 jazycích, se změnami."
   },
   "champion": {
     "list": {
       "title": "Šampioni League of Legends",
-      "description": "Všech {{ count }} šampionů League of Legends s rolemi, schopnostmi a příběhem — data z patche {{ version }}."
+      "description": "Všichni šampioni League of Legends ({{ count }}) s rolemi, schopnostmi, základními statistikami, skiny a příběhem, filtrovatelní podle role a zdroje — patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, šampion LoL",
-      "description": "{{ name }} v League of Legends: schopnosti, skiny, příběh a tipy, aktuální pro patch {{ version }}."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): schopnosti, skiny, příběh, statistiky a změny balancu tohoto šampiona League of Legends, patch {{ version }}.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), šampion League of Legends. Schopnosti: {{ abilities }}. Skiny, příběh a tipy, patch {{ version }}.",
+      "description_short": "{{ name }}, šampion League of Legends: schopnosti, skiny, příběh a tipy v patchi {{ version }}."
     }
   },
   "item": {
     "list": {
       "title": "Předměty League of Legends",
-      "description": "Všech {{ count }} předmětů League of Legends s cenou, statistikami a recepty — data z patche {{ version }}."
+      "description": "Všechny předměty League of Legends ({{ count }}) s cenou, statistikami, receptem a vylepšeními, s filtrem podle kategorie a mapy — data z patche {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, předmět LoL",
-      "description": "{{ name }} v League of Legends: statistiky, cena, recept a vylepšení, aktuální pro patch {{ version }}.",
-      "description_priced": "{{ name }} v League of Legends stojí {{ gold }} zlata: efekty, recept a vylepšení, aktuální pro patch {{ version }}.",
-      "description_stats": "{{ name }} v League of Legends: {{ stats }} — efekty, recept a vylepšení, aktuální pro patch {{ version }}.",
-      "description_full": "{{ name }} v League of Legends: {{ stats }} za {{ gold }} zlata. Recept a vylepšení, aktuální pro patch {{ version }}.",
+      "description": "{{ name }}, předmět League of Legends: co dělá, statistiky, cena, recept, vylepšení a změny napříč patchi — data z patche {{ version }}.",
+      "description_priced": "{{ name }}, předmět League of Legends (cena ve zlatě: {{ gold }}): co dělá, recept, vylepšení a změny napříč patchi — data z patche {{ version }}.",
+      "description_stats": "{{ name }}, předmět League of Legends: {{ stats }}. Efekty, recept, vylepšení a změny — patch {{ version }}.",
+      "description_full": "{{ name }}, předmět League of Legends: {{ stats }} (cena ve zlatě: {{ gold }}). Recept, vylepšení a změny — patch {{ version }}.",
+      "description_short": "{{ name }}, předmět League of Legends: statistiky, cena a recept v patchi {{ version }}.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "Runy League of Legends",
-      "description": "Všech {{ count }} runových větví League of Legends s klíčovými i vedlejšími runami — data z patche {{ version }}."
+      "description": "Runové větve League of Legends ({{ count }}) se všemi klíčovými i vedlejšími runami, jejich efekty a změnami napříč patchi — data z patche {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, runová větev LoL",
-      "description": "Runová větev {{ name }} v League of Legends: klíčové runy, sloty a efekty, aktuální pro patch {{ version }}."
+      "description": "{{ name }}, runová větev League of Legends: klíčové runy, vedlejší runy, sloty a efekty v patchi {{ version }}.",
+      "description_keystones": "{{ name }}, runová větev League of Legends. Klíčové runy: {{ keystones }}. Každá runa a její efekt — patch {{ version }}."
     }
   },
   "summoner": {
     "list": {
       "title": "Kouzla vyvolávače League of Legends",
-      "description": "Všech {{ count }} kouzel vyvolávače League of Legends s přebíjením a efekty — data z patche {{ version }}."
+      "description": "Všechna kouzla vyvolávače League of Legends ({{ count }}) s efektem, přebíjením, dosahem, úrovní odemčení a herními režimy — data z patche {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, kouzlo vyvolávače LoL",
-      "description": "Kouzlo vyvolávače {{ name }} v League of Legends: přebíjení a efekty, aktuální pro patch {{ version }}.",
-      "description_unlocked": "Kouzlo vyvolávače {{ name }} v League of Legends, odemčené na úrovni vyvolávače {{ level }}: přebíjení a efekty, aktuální pro patch {{ version }}."
+      "description": "{{ name }}, kouzlo vyvolávače League of Legends: efekt, přebíjení, dosah, herní režimy a změny napříč patchi — data z patche {{ version }}.",
+      "description_unlocked": "{{ name }}, kouzlo vyvolávače League of Legends (odemčeno na úrovni vyvolávače: {{ level }}): efekt, přebíjení, dosah, herní režimy a změny napříč patchi — patch {{ version }}.",
+      "description_short": "{{ name }}, kouzlo vyvolávače League of Legends: efekt a přebíjení v patchi {{ version }}."
     }
   },
   "donate": {
     "title": "Podpořte projekt",
-    "description": "Pomozte udržet League Of Data Base zdarma a rychlý — podpořte projekt darem."
+    "description": "Podpořte League Of Data Base: dar platí hosting a pomáhá udržet tuto encyklopedii League of Legends rychlou, bezplatnou a bez reklam, bez výhod ve hře."
   },
   "legal": {
     "notice": {
-      "description": "Právní informace League Of Data Base: vydavatel, hosting a kontakt."
+      "description": "Právní informace League Of Data Base: vydavatel této neoficiální encyklopedie League of Legends, hosting, upozornění Riot Games a jak nás kontaktovat."
     },
     "privacy": {
-      "description": "Zásady ochrany soukromí League Of Data Base: zpracovávaná data, účely a vaše práva."
+      "description": "Zásady ochrany soukromí League Of Data Base: jaké osobní údaje tato encyklopedie League of Legends zpracovává, k jakým účelům, jak dlouho, a vaše práva."
     },
     "terms": {
-      "description": "Podmínky použití League Of Data Base."
+      "description": "Podmínky použití League Of Data Base, neoficiální encyklopedie League of Legends: bezplatné procházení, účty, buildy a sdílený obsah, dary, odpovědnost."
     },
     "cookies": {
-      "description": "Zásady cookies League Of Data Base: jaké cookies používáme a jak je ovládat."
+      "description": "Zásady cookies League Of Data Base: žádné reklamní ani sledovací cookies, jen vlastní cookies nezbytné pro web, k čemu slouží a jak je spravovat."
     }
   },
   "error": {
@@ -82,15 +87,15 @@
   },
   "developers": {
     "title": "API pro vývojáře",
-    "description": "Placené REST JSON API nad komunitními daty League of Legends: veřejné profily, sdílené buildy a trendy návštěvnosti. Bezplatná úroveň, kreditové balíčky a předplatná."
+    "description": "Placené REST JSON API nad komunitními daty League of Legends: veřejné profily, sdílené buildy a trendy. Bezplatná úroveň, kreditové balíčky a předplatná."
   },
   "trends": {
     "title": "Populární buildy LoL",
-    "description": "Veřejné buildy League of Legends seřazené podle hlasů komunity — filtrujte podle šampiona a herního režimu."
+    "description": "Veřejné buildy League of Legends seřazené podle hlasů komunity, každý s předměty, runami a kouzly vyvolávače — filtrujte podle šampiona a herního režimu."
   },
   "about": {
     "title": "O projektu",
-    "description": "League Of Data Base je bezplatná encyklopedie League of Legends: šampioni, předměty, runy a vyvolávací kouzla pro každý patch, ve 21 jazycích, z oficiálních dat Data Dragon od Riotu.",
+    "description": "League Of Data Base, bezplatná encyklopedie League of Legends: šampioni, předměty, runy a kouzla vyvolávače z každého patche, ve 21 jazycích, z Data Dragon.",
     "data": {
       "title": "Data a zdroje",
       "description": "Odkud pocházejí data League Of Data Base: oficiální export Data Dragon od Riotu (patch {{ version }}) a Community Dragon, jak často se obnovují a co nepokrývají."

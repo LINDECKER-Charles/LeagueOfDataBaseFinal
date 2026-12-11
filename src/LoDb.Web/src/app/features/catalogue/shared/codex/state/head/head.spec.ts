@@ -16,6 +16,7 @@ const TEXTS: CatalogueTexts = {
 };
 const PATH = 'items/3078-trinity-force';
 const DESCRIPTION = 'Trinity Force in League of Legends.';
+const DESCRIPTIONS = [DESCRIPTION] as const;
 const PINNED: PageContext = { locale: 'en', version: '11.5.1', pinned: true, language: 'en_US' };
 
 function field(field: ChangedField['field']): ChangedField {
@@ -44,7 +45,7 @@ function entryOf(state: EntityState | null, context = PINNED): CatalogueEntry<St
 
 describe('stateHeadOf', () => {
   it('names the run of patches of a closed state on its opener, its changes first', () => {
-    const head = stateHeadOf(entryOf(stateOf('11.9.1')), TEXTS, DESCRIPTION);
+    const head = stateHeadOf(entryOf(stateOf('11.9.1')), TEXTS, DESCRIPTIONS);
 
     expect(head).toEqual({
       description: `Changed in patch 11.5.1: Total cost. ${DESCRIPTION}`,
@@ -53,7 +54,7 @@ describe('stateHeadOf', () => {
   });
 
   it('names the one patch of a state of one version, once', () => {
-    const head = stateHeadOf(entryOf(stateOf('11.5.1')), TEXTS, DESCRIPTION);
+    const head = stateHeadOf(entryOf(stateOf('11.5.1')), TEXTS, DESCRIPTIONS);
 
     expect(head.titlePatches).toEqual({ first: '11.5.1', last: '11.5.1' });
   });
@@ -65,7 +66,7 @@ describe('stateHeadOf', () => {
 
     const entry = entryOf(stateOf('11.9.1', { changedFields: fields }));
 
-    expect(stateHeadOf(entry, TEXTS, DESCRIPTION).description).toBe(
+    expect(stateHeadOf(entry, TEXTS, DESCRIPTIONS).description).toBe(
       `Changed in patch 11.5.1: Total cost, Purchase cost, Recipe… ${DESCRIPTION}`,
     );
   });
@@ -74,13 +75,13 @@ describe('stateHeadOf', () => {
     ['new', 'New in patch 11.5.1.'],
     ['returned', 'Back in patch 11.5.1.'],
   ] as const)('says that an entity is %s rather than its fields', (kind, summary) => {
-    const head = stateHeadOf(entryOf(stateOf('11.9.1', { kind })), TEXTS, DESCRIPTION);
+    const head = stateHeadOf(entryOf(stateOf('11.9.1', { kind })), TEXTS, DESCRIPTIONS);
 
     expect(head.description).toBe(`${summary} ${DESCRIPTION}`);
   });
 
   it('names the run of patches of a state opened at the start of the index, no change told', () => {
-    const head = stateHeadOf(entryOf(stateOf('11.9.1', { kind: 'baseline' })), TEXTS, DESCRIPTION);
+    const head = stateHeadOf(entryOf(stateOf('11.9.1', { kind: 'baseline' })), TEXTS, DESCRIPTIONS);
 
     expect(head).toEqual({
       description: DESCRIPTION,
@@ -94,6 +95,16 @@ describe('stateHeadOf', () => {
     ['a page outside the index', entryOf(null)],
     ['the latest version', entryOf(stateOf('11.9.1'), { ...PINNED, pinned: false })],
   ])('keeps the title and the description of %s', (_page, entry) => {
-    expect(stateHeadOf(entry, TEXTS, DESCRIPTION)).toEqual({ description: DESCRIPTION });
+    expect(stateHeadOf(entry, TEXTS, DESCRIPTIONS)).toEqual({ description: DESCRIPTION });
+  });
+
+  it('follows the changes with the richest description that still fits a result page', () => {
+    const rich = `${DESCRIPTION} ${'Effects, recipe and upgrades. '.repeat(4)}`;
+    const entry = entryOf(stateOf('11.9.1'));
+
+    expect(stateHeadOf(entry, TEXTS, [rich, DESCRIPTION]).description).toBe(
+      `Changed in patch 11.5.1: Total cost. ${DESCRIPTION}`,
+    );
+    expect(stateHeadOf(entryOf(null), TEXTS, [rich, DESCRIPTION]).description).toBe(rich);
   });
 });

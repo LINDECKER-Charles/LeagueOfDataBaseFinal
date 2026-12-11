@@ -3,69 +3,74 @@
   "state_range_suffix": "(patch {{ first }} έως {{ last }})",
   "home": {
     "title": "League Of Data Base — η εγκυκλοπαίδεια του League of Legends",
-    "description": "Ήρωες, αντικείμενα, ρούνοι και ξόρκια επικαλεστή του League of Legends για το patch {{ version }} — στατιστικά, ικανότητες και λεπτομέρειες σε 21 γλώσσες."
+    "description": "League of Legends (LoL): ήρωες, αντικείμενα, ρούνοι και ξόρκια επικαλεστή του patch {{ version }} και κάθε παλαιότερου patch, σε 21 γλώσσες, με τις αλλαγές τους."
   },
   "champion": {
     "list": {
       "title": "Ήρωες του League of Legends",
-      "description": "Και οι {{ count }} ήρωες του League of Legends με ρόλους, ικανότητες και ιστορία — δεδομένα του patch {{ version }}."
+      "description": "Και οι {{ count }} ήρωες του League of Legends με ρόλους, ικανότητες, βασικά στατιστικά, skins και ιστορία, με φίλτρα ρόλου και πόρου — δεδομένα του patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, ήρωας του LoL",
-      "description": "Ο/Η {{ name }} στο League of Legends: ικανότητες, skins, ιστορία και συμβουλές, ενημερωμένα για το patch {{ version }}."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): ικανότητες, skins, ιστορία, στατιστικά και αλλαγές ισορροπίας αυτού του ήρωα του League of Legends, patch {{ version }}.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), ήρωας του League of Legends. Ικανότητες: {{ abilities }}. Skins, ιστορία και συμβουλές, patch {{ version }}.",
+      "description_short": "{{ name }}, ήρωας του League of Legends: ικανότητες, skins, ιστορία και συμβουλές στο patch {{ version }}."
     }
   },
   "item": {
     "list": {
       "title": "Αντικείμενα του League of Legends",
-      "description": "Και τα {{ count }} αντικείμενα του League of Legends με κόστος, στατιστικά και συνταγές — δεδομένα του patch {{ version }}."
+      "description": "Και τα {{ count }} αντικείμενα του League of Legends με κόστος, στατιστικά, συνταγή και αναβαθμίσεις, με φίλτρα κατηγορίας και χάρτη — δεδομένα του patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, αντικείμενο του LoL",
-      "description": "Το {{ name }} στο League of Legends: στατιστικά, κόστος, συνταγή και αναβαθμίσεις, ενημερωμένα για το patch {{ version }}.",
-      "description_priced": "Το {{ name }} στο League of Legends κοστίζει {{ gold }} χρυσό: εφέ, συνταγή και αναβαθμίσεις, ενημερωμένα για το patch {{ version }}.",
-      "description_stats": "Το {{ name }} στο League of Legends: {{ stats }} — εφέ, συνταγή και αναβαθμίσεις, ενημερωμένα για το patch {{ version }}.",
-      "description_full": "Το {{ name }} στο League of Legends: {{ stats }} για {{ gold }} χρυσό. Συνταγή και αναβαθμίσεις, ενημερωμένα για το patch {{ version }}.",
+      "description": "{{ name }}, αντικείμενο του League of Legends: τι κάνει, στατιστικά, κόστος, συνταγή, αναβαθμίσεις και αλλαγές ανά patch — δεδομένα του patch {{ version }}.",
+      "description_priced": "{{ name }}, αντικείμενο του League of Legends με κόστος {{ gold }} χρυσό: τι κάνει, συνταγή, αναβαθμίσεις και αλλαγές ανά patch — δεδομένα του patch {{ version }}.",
+      "description_stats": "{{ name }}, αντικείμενο του League of Legends: {{ stats }}. Εφέ, συνταγή, αναβαθμίσεις και αλλαγές — patch {{ version }}.",
+      "description_full": "{{ name }}, αντικείμενο του League of Legends: {{ stats }}, κόστος {{ gold }} χρυσό. Συνταγή, αναβαθμίσεις, αλλαγές — patch {{ version }}.",
+      "description_short": "{{ name }}, αντικείμενο του League of Legends: στατιστικά, κόστος και συνταγή στο patch {{ version }}.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "Ρούνοι του League of Legends",
-      "description": "Τα {{ count }} μονοπάτια ρούνων του League of Legends με όλους τους βασικούς και δευτερεύοντες ρούνους — δεδομένα του patch {{ version }}."
+      "description": "Τα {{ count }} μονοπάτια ρούνων του League of Legends με κάθε βασικό και δευτερεύοντα ρούνο, τα εφέ και τις αλλαγές τους ανά patch — δεδομένα του patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, μονοπάτι ρούνων του LoL",
-      "description": "Το μονοπάτι ρούνων {{ name }} στο League of Legends: βασικοί ρούνοι, θέσεις και εφέ, ενημερωμένα για το patch {{ version }}."
+      "description": "{{ name }}, μονοπάτι ρούνων του League of Legends: βασικοί και δευτερεύοντες ρούνοι, θέσεις και εφέ στο patch {{ version }}.",
+      "description_keystones": "{{ name }}, μονοπάτι ρούνων του League of Legends. Βασικοί ρούνοι: {{ keystones }}. Κάθε ρούνος και το εφέ του — patch {{ version }}."
     }
   },
   "summoner": {
     "list": {
       "title": "Ξόρκια επικαλεστή του League of Legends",
-      "description": "Και τα {{ count }} ξόρκια επικαλεστή του League of Legends με χρόνους επαναφόρτισης και εφέ — δεδομένα του patch {{ version }}."
+      "description": "Και τα {{ count }} ξόρκια επικαλεστή του League of Legends με εφέ, επαναφόρτιση, εμβέλεια, επίπεδο ξεκλειδώματος και τρόπους παιχνιδιού — δεδομένα του patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, ξόρκι επικαλεστή του LoL",
-      "description": "Το ξόρκι επικαλεστή {{ name }} στο League of Legends: επαναφόρτιση και εφέ, ενημερωμένα για το patch {{ version }}.",
-      "description_unlocked": "Το ξόρκι επικαλεστή {{ name }} στο League of Legends, ξεκλειδώνεται στο επίπεδο επικαλεστή {{ level }}: επαναφόρτιση και εφέ, ενημερωμένα για το patch {{ version }}."
+      "description": "{{ name }}, ξόρκι επικαλεστή του League of Legends: εφέ, επαναφόρτιση, εμβέλεια, τρόποι παιχνιδιού και αλλαγές ανά patch — δεδομένα του patch {{ version }}.",
+      "description_unlocked": "{{ name }}, ξόρκι επικαλεστή του League of Legends, ξεκλειδώνει στο επίπεδο επικαλεστή {{ level }}: εφέ, επαναφόρτιση, εμβέλεια, τρόποι παιχνιδιού, αλλαγές — patch {{ version }}.",
+      "description_short": "{{ name }}, ξόρκι επικαλεστή του League of Legends: εφέ και επαναφόρτιση στο patch {{ version }}."
     }
   },
   "donate": {
     "title": "Στηρίξτε το έργο",
-    "description": "Βοηθήστε το League Of Data Base να παραμείνει δωρεάν και γρήγορο — στηρίξτε το έργο με μια δωρεά."
+    "description": "Στηρίξτε το League Of Data Base: η δωρεά πληρώνει τη φιλοξενία και κρατά την εγκυκλοπαίδεια του League of Legends γρήγορη, δωρεάν και χωρίς διαφημίσεις."
   },
   "legal": {
     "notice": {
-      "description": "Νομική σημείωση του League Of Data Base: εκδότης, φιλοξενία και επικοινωνία."
+      "description": "Νομική σημείωση του League Of Data Base: εκδότης της ανεπίσημης εγκυκλοπαίδειας του League of Legends, φιλοξενία, αποποίηση της Riot Games, επικοινωνία."
     },
     "privacy": {
-      "description": "Πολιτική απορρήτου του League Of Data Base: δεδομένα, σκοποί και τα δικαιώματά σας."
+      "description": "Πολιτική απορρήτου του League Of Data Base: ποια προσωπικά δεδομένα επεξεργάζεται η εγκυκλοπαίδεια του League of Legends, σκοποί, διάρκεια και δικαιώματά σας."
     },
     "terms": {
-      "description": "Όροι χρήσης του League Of Data Base."
+      "description": "Όροι χρήσης του League Of Data Base, ανεπίσημης εγκυκλοπαίδειας του League of Legends: δωρεάν περιήγηση, λογαριασμοί, builds, περιεχόμενο, δωρεές, ευθύνη."
     },
     "cookies": {
-      "description": "Πολιτική cookies του League Of Data Base: ποια cookies χρησιμοποιούνται και πώς να τα ελέγξετε."
+      "description": "Πολιτική cookies του League Of Data Base: χωρίς διαφημιστικά ή παρακολουθητικά cookies, μόνο όσα χρειάζεται ο ιστότοπος, τι κάνει το καθένα, πώς τα ελέγχετε."
     }
   },
   "error": {
@@ -82,22 +87,22 @@
   },
   "developers": {
     "title": "API για προγραμματιστές",
-    "description": "Επί πληρωμή REST JSON API πάνω στα κοινοτικά δεδομένα του League of Legends: δημόσια προφίλ, κοινόχρηστα builds και τάσεις. Δωρεάν βαθμίδα, πακέτα μονάδων και συνδρομές."
+    "description": "Πληρωμένο REST JSON API στα κοινοτικά δεδομένα του League of Legends: δημόσια προφίλ, κοινόχρηστα builds, τάσεις περιήγησης. Δωρεάν βαθμίδα, πακέτα, συνδρομές."
   },
   "trends": {
     "title": "Δημοφιλή builds του LoL",
-    "description": "Δημόσια builds του League of Legends ταξινομημένα με βάση τις ψήφους της κοινότητας — φιλτράρετε ανά ήρωα και λειτουργία παιχνιδιού."
+    "description": "Δημόσια builds του League of Legends με βάση τις ψήφους της κοινότητας, με αντικείμενα, ρούνους και ξόρκια — φιλτράρετε ανά ήρωα και τρόπο παιχνιδιού."
   },
   "about": {
     "title": "Σχετικά με το έργο",
-    "description": "Το League Of Data Base είναι μια δωρεάν εγκυκλοπαίδεια για το League of Legends: ήρωες, αντικείμενα, ρούνοι και ξόρκια για κάθε patch, σε 21 γλώσσες, από τα επίσημα δεδομένα Data Dragon της Riot.",
+    "description": "League Of Data Base, δωρεάν εγκυκλοπαίδεια League of Legends: ήρωες, αντικείμενα, ρούνοι και ξόρκια κάθε patch, σε 21 γλώσσες, από το Data Dragon της Riot.",
     "data": {
       "title": "Δεδομένα και πηγές",
       "description": "Από πού προέρχονται τα δεδομένα του League Of Data Base: η επίσημη εξαγωγή Data Dragon της Riot (patch {{ version }}) και το Community Dragon, πόσο συχνά ανανεώνονται και τι δεν καλύπτουν."
     },
     "faq": {
       "title": "Συχνές ερωτήσεις",
-      "description": "Απαντήσεις για το League Of Data Base: τι είναι, από πού προέρχονται τα δεδομένα του για το League of Legends, πόσο συχνά ενημερώνονται και αν χρειάζεται λογαριασμός."
+      "description": "Απαντήσεις για το League Of Data Base: τι είναι, από πού προέρχονται τα δεδομένα του για το League of Legends, πόσο συχνά ενημερώνεται και αν θέλει λογαριασμό."
     }
   },
   "state": {
