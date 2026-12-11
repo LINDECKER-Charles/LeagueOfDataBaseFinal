@@ -20,5 +20,5 @@ hasard), presque jamais en chinois, en japonais ou en coréen.
 
 - `pageTitle` (format `site`) n'ajoute le nom du site que si le tout tient en 70 caractères
   (`RESULT_TITLE_LENGTH`), la limite du rapport SEO de Bing.
-- Les anciens patchs servis du stockage gardent leur ancien titre jusqu'à une passe de
-  précalcul sur une nouvelle epoch.
+- Les anciens patchs servis du stockage gardent leur ancien titre jusqu'à ce qu'une passe de
+  précalcul les rende de nouveau.
