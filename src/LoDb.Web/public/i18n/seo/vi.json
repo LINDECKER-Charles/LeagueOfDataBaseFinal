@@ -87,7 +87,7 @@
   },
   "developers": {
     "title": "API cho lập trình viên",
-    "description": "API REST JSON trả phí trên dữ liệu cộng đồng League of Legends: hồ sơ công khai, build chia sẻ và xu hướng lượt xem. Bậc miễn phí, gói tín dụng và thuê bao."
+    "description": "API REST JSON trả phí trên dữ liệu cộng đồng League of Legends: hồ sơ công khai, bản build được chia sẻ, xu hướng xem. Có bậc miễn phí, gói tín dụng, thuê bao."
   },
   "trends": {
     "title": "Build LoL thịnh hành",
@@ -95,14 +95,14 @@
   },
   "about": {
     "title": "Giới thiệu dự án",
-    "description": "League Of Data Base là bách khoa toàn thư miễn phí về League of Legends: tướng, trang bị, ngọc và phép bổ trợ của mọi bản cập nhật, bằng 21 ngôn ngữ, từ dữ liệu Data Dragon chính thức của Riot.",
+    "description": "League Of Data Base, bách khoa toàn thư League of Legends miễn phí: tướng, trang bị, ngọc và phép bổ trợ của mọi bản cập nhật, 21 ngôn ngữ, từ Data Dragon Riot.",
     "data": {
       "title": "Dữ liệu và nguồn",
       "description": "Dữ liệu của League Of Data Base đến từ đâu: bản xuất Data Dragon chính thức của Riot (bản {{ version }}) và Community Dragon, tần suất cập nhật và những gì không bao gồm."
     },
     "faq": {
       "title": "Câu hỏi thường gặp",
-      "description": "Giải đáp về League Of Data Base: đây là gì, dữ liệu League of Legends lấy từ đâu, cập nhật bao lâu một lần và có cần tài khoản không."
+      "description": "Giải đáp về League Of Data Base: đây là gì, dữ liệu League of Legends lấy từ đâu, cập nhật bao lâu một lần và có cần tài khoản để sử dụng hay không."
     }
   },
   "state": {

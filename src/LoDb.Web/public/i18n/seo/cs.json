@@ -87,7 +87,7 @@
   },
   "developers": {
     "title": "API pro vývojáře",
-    "description": "Placené REST JSON API nad komunitními daty League of Legends: veřejné profily, sdílené buildy a trendy návštěvnosti. Bezplatná úroveň, kreditové balíčky a předplatná."
+    "description": "Placené REST JSON API nad komunitními daty League of Legends: veřejné profily, sdílené buildy a trendy. Bezplatná úroveň, kreditové balíčky a předplatná."
   },
   "trends": {
     "title": "Populární buildy LoL",
@@ -95,7 +95,7 @@
   },
   "about": {
     "title": "O projektu",
-    "description": "League Of Data Base je bezplatná encyklopedie League of Legends: šampioni, předměty, runy a vyvolávací kouzla pro každý patch, ve 21 jazycích, z oficiálních dat Data Dragon od Riotu.",
+    "description": "League Of Data Base, bezplatná encyklopedie League of Legends: šampioni, předměty, runy a kouzla vyvolávače z každého patche, ve 21 jazycích, z Data Dragon.",
     "data": {
       "title": "Data a zdroje",
       "description": "Odkud pocházejí data League Of Data Base: oficiální export Data Dragon od Riotu (patch {{ version }}) a Community Dragon, jak často se obnovují a co nepokrývají."

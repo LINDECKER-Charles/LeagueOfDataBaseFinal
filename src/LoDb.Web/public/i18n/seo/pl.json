@@ -95,7 +95,7 @@
   },
   "about": {
     "title": "O projekcie",
-    "description": "League Of Data Base to darmowa encyklopedia League of Legends: bohaterowie, przedmioty, runy i czary przywoływacza dla każdego patcha, w 21 językach, na podstawie oficjalnych danych Data Dragon od Riot.",
+    "description": "League Of Data Base, darmowa encyklopedia League of Legends: bohaterowie, przedmioty, runy i czary przywoływacza z każdego patcha, w 21 językach, z Data Dragon.",
     "data": {
       "title": "Dane i źródła",
       "description": "Skąd pochodzą dane League Of Data Base: oficjalny eksport Data Dragon od Riot (patch {{ version }}) oraz Community Dragon, jak często są odświeżane i czego nie obejmują."

@@ -87,7 +87,7 @@
   },
   "developers": {
     "title": "Geliştiriciler için API",
-    "description": "League of Legends topluluk verileri üzerinde ücretli REST JSON API: herkese açık profiller, paylaşılan buildler ve eğilimler. Ücretsiz katman, kredi paketleri ve abonelikler."
+    "description": "League of Legends topluluk verileri için ücretli REST JSON API: açık profiller, paylaşılan buildler, gezinme eğilimleri. Ücretsiz katman, kredi, abonelik."
   },
   "trends": {
     "title": "Trend LoL buildleri",
@@ -95,14 +95,14 @@
   },
   "about": {
     "title": "Proje hakkında",
-    "description": "League Of Data Base ücretsiz bir League of Legends ansiklopedisidir: her yama için şampiyonlar, eşyalar, rünler ve sihirdar büyüleri; 21 dilde, Riot’un resmî Data Dragon verilerinden.",
+    "description": "League Of Data Base, ücretsiz League of Legends ansiklopedisi: her yamanın şampiyonları, eşyaları, rünleri ve sihirdar büyüleri; 21 dilde, Riot Data Dragon’dan.",
     "data": {
       "title": "Veriler ve kaynaklar",
       "description": "League Of Data Base verilerinin kaynağı: Riot’un resmî Data Dragon dışa aktarımı ({{ version }} yaması) ve Community Dragon; ne sıklıkla yenilendiği ve neleri kapsamadığı."
     },
     "faq": {
       "title": "Sıkça sorulan sorular",
-      "description": "League Of Data Base hakkında yanıtlar: nedir, League of Legends verileri nereden gelir, ne sıklıkla güncellenir ve hesap gerekir mi."
+      "description": "League Of Data Base hakkında yanıtlar: nedir, League of Legends verileri nereden gelir, ne sıklıkla güncellenir ve kullanmak için hesap gerekir mi."
     }
   },
   "state": {

@@ -3,74 +3,74 @@
   "state_range_suffix": "(パッチ {{ first }}〜{{ last }})",
   "home": {
     "title": "League Of Data Base — リーグ・オブ・レジェンド百科事典",
-    "description": "リーグ・オブ・レジェンド（LoL）のチャンピオン、アイテム、ルーン、サモナースペルのデータベース。パッチ {{ version }} と過去の全パッチの内容と変更点を21言語で掲載。"
+    "description": "リーグ・オブ・レジェンド（LoL）のチャンピオン、アイテム、ルーン、サモナースペルを無料で調べられるデータベース。パッチ {{ version }} と最初期まで遡れる過去の全パッチの内容と変更点を、21言語で掲載しています（League Of Data Base）。"
   },
   "champion": {
     "list": {
       "title": "リーグ・オブ・レジェンドのチャンピオン一覧",
-      "description": "全{{ count }}体のLoLチャンピオンのロール、スキル、基本ステータス、スキン、ストーリーを掲載。ロールとリソースで絞り込み可能 — パッチ {{ version }} のデータ。"
+      "description": "全{{ count }}体のLoLチャンピオンのロール、パッシブとQ・W・E・Rのスキル、基本ステータス、スキン、ストーリーを掲載。ロール、リソース、攻撃レンジ、基本ステータスで絞り込め、各チャンピオンのページで詳細と変更点を確認可能 — パッチ {{ version }} のデータ。"
     },
     "detail": {
       "title": "{{ name }}（LoLチャンピオン）",
-      "description": "{{ title }}{{ name }}（{{ roles }}）：このLoLチャンピオンのスキル、スキン、ストーリー、ステータス、バランス調整の履歴。パッチ {{ version }} 対応。",
-      "description_abilities": "{{ title }}{{ name }}（{{ roles }}）、LoLのチャンピオン。スキル：{{ abilities }}。スキン、ストーリー、攻略のヒント。パッチ {{ version }} 対応。",
-      "description_short": "{{ name }}、LoLのチャンピオン：スキル、スキン、ストーリー、攻略のヒント。パッチ {{ version }} 対応。"
+      "description": "{{ title }}{{ name }}（{{ roles }}）：このLoLチャンピオンのパッシブとQ・W・E・Rスキルの効果、コスト、クールダウン、射程、スキンとクロマ、ストーリー、基本ステータス、攻略のヒント、対策、パッチごとのバランス調整の履歴。パッチ {{ version }} 対応。",
+      "description_abilities": "{{ title }}{{ name }}（{{ roles }}）、LoLのチャンピオン。スキル：{{ abilities }}。各スキルの効果、コスト、クールダウン、射程、スキン、クロマ、ストーリー、基本ステータス、攻略のヒント。パッチ {{ version }} 対応。",
+      "description_short": "{{ name }}、LoLのチャンピオン：パッチ {{ version }} のスキルの効果・クールダウン・射程、基本ステータス、スキンとクロマ、ストーリー、攻略のヒント、パッチごとの調整履歴。"
     }
   },
   "item": {
     "list": {
       "title": "リーグ・オブ・レジェンドのアイテム一覧",
-      "description": "全{{ count }}個のLoLアイテムの価格、ステータス、レシピ、派生アイテムを掲載。カテゴリとマップで絞り込み可能 — パッチ {{ version }} のデータ。"
+      "description": "全{{ count }}個のLoLアイテムの価格、ステータス、レシピ、派生アイテムを掲載。カテゴリとマップで絞り込め、各アイテムのページで効果とパッチごとの変更点を確認可能。合成ルートも一覧で比べられます — パッチ {{ version }} のデータ（League Of Data Base）。"
     },
     "detail": {
       "title": "{{ name }}（LoLアイテム）",
-      "description": "{{ name }}、LoLのアイテム：効果、ステータス、価格、レシピ、派生アイテムとパッチごとの変更点 — パッチ {{ version }} のデータ。",
-      "description_priced": "{{ name }}、LoLのアイテム（{{ gold }}ゴールド）：効果、レシピ、派生アイテムとパッチごとの変更点 — パッチ {{ version }} のデータ。",
-      "description_stats": "{{ name }}、LoLのアイテム：{{ stats }}。効果、レシピ、派生アイテム、変更点 — パッチ {{ version }}。",
-      "description_full": "{{ name }}、LoLのアイテム：{{ stats }}、価格{{ gold }}ゴールド。レシピ、派生アイテム、変更点 — パッチ {{ version }}。",
-      "description_short": "{{ name }}、LoLのアイテム：パッチ {{ version }} のステータス、価格、レシピ。",
+      "description": "{{ name }}、LoLのアイテム：パッシブとアクティブの効果、ステータス、価格、レシピ（必要な素材アイテム）、派生アイテム、使えるマップ、パッチごとの変更点を掲載。パッチ間の数値の違いも比較できます — パッチ {{ version }} のデータ（League Of Data Base）。",
+      "description_priced": "{{ name }}、LoLのアイテム（{{ gold }}ゴールド）：パッシブとアクティブの効果、ステータス、レシピ（必要な素材アイテム）、派生アイテム、使えるマップ、パッチごとの変更点。パッチ間の数値の違いも比較できます — パッチ {{ version }} のデータ。",
+      "description_stats": "{{ name }}、LoLのアイテム：{{ stats }}。パッシブとアクティブの効果、価格、レシピ（必要な素材アイテム）、派生アイテム、使えるマップ、パッチごとの変更点。パッチ間の数値の違いも比較可能 — パッチ {{ version }}（League Of Data Base）。",
+      "description_full": "{{ name }}、LoLのアイテム：{{ stats }}、価格{{ gold }}ゴールド。パッシブとアクティブの効果、レシピ（必要な素材アイテム）、派生アイテム、使えるマップ、パッチごとの変更点。パッチ間の数値の違いも比較可能 — パッチ {{ version }}。",
+      "description_short": "{{ name }}、LoLのアイテム：パッチ {{ version }} のステータス、価格、パッシブとアクティブの効果、レシピ、派生アイテム、パッチごとの変更点。",
       "stat": "{{ label }}{{ value }}"
     }
   },
   "rune": {
     "list": {
       "title": "リーグ・オブ・レジェンドのルーン一覧",
-      "description": "全{{ count }}系統のLoLルーンパスと、すべてのキーストーン・サブルーンの効果、パッチごとの変更点を掲載 — パッチ {{ version }} のデータ。"
+      "description": "全{{ count }}系統のLoLルーンパスと、各パスのキーストーンおよびサブルーンを段ごとに掲載。すべてのルーンの効果とパッチごとの変更点を確認でき、各ルーンパスのページで一覧を比較できます — パッチ {{ version }} のデータ（League Of Data Base）。"
     },
     "detail": {
       "title": "{{ name }}（LoLルーンパス）",
-      "description": "{{ name }}、LoLのルーンパス：パッチ {{ version }} のキーストーン、サブルーン、スロット、効果。",
-      "description_keystones": "{{ name }}、LoLのルーンパス。キーストーン：{{ keystones }}。すべてのルーンと効果 — パッチ {{ version }}。"
+      "description": "{{ name }}、LoLのルーンパス：パッチ {{ version }} のキーストーン、段ごとのサブルーン、スロット、各ルーンの詳しい効果、そしてパッチごとの変更点。最新パッチも過去のパッチも閲覧でき、パッチ間の違いを比較できます（League Of Data Base）。",
+      "description_keystones": "{{ name }}、LoLのルーンパス。キーストーン：{{ keystones }}。サブルーンを段ごとに掲載し、すべてのルーンの詳しい効果とパッチごとの変更点も確認できます — パッチ {{ version }}（League Of Data Base）。"
     }
   },
   "summoner": {
     "list": {
       "title": "リーグ・オブ・レジェンドのサモナースペル一覧",
-      "description": "全{{ count }}種のLoLサモナースペルの効果、クールダウン、射程、解放レベル、対応ゲームモードを掲載 — パッチ {{ version }} のデータ。"
+      "description": "全{{ count }}種のLoLサモナースペルについて、効果、クールダウン、射程、解放に必要なサモナーレベル、対応ゲームモードを掲載。パッチごとの変更点も確認でき、スペル同士を比較できます — パッチ {{ version }} のデータ（League Of Data Base）。"
     },
     "detail": {
       "title": "{{ name }}（LoLサモナースペル）",
-      "description": "{{ name }}、LoLのサモナースペル：効果、クールダウン、射程、対応ゲームモードとパッチごとの変更点 — パッチ {{ version }} のデータ。",
-      "description_unlocked": "{{ name }}、サモナーレベル{{ level }}で解放されるLoLのサモナースペル：効果、クールダウン、射程、対応ゲームモードとパッチごとの変更点 — パッチ {{ version }}。",
-      "description_short": "{{ name }}、LoLのサモナースペル：パッチ {{ version }} の効果とクールダウン。"
+      "description": "{{ name }}、LoLのサモナースペル：効果、クールダウン、射程、解放に必要なサモナーレベル、対応ゲームモード、そしてパッチごとの変更点。最新パッチも過去のパッチも閲覧できます — パッチ {{ version }} のデータ（League Of Data Base）。",
+      "description_unlocked": "{{ name }}、サモナーレベル{{ level }}で解放されるLoLのサモナースペル：効果、クールダウン、射程、対応ゲームモード、そしてパッチごとの変更点。最新パッチも過去のパッチも閲覧できます — パッチ {{ version }}（League Of Data Base）。",
+      "description_short": "{{ name }}、LoLのサモナースペル：パッチ {{ version }} の効果、クールダウン、射程、解放レベル、対応ゲームモード、パッチごとの変更点。"
     }
   },
   "donate": {
     "title": "プロジェクトを支援する",
-    "description": "League Of Data Baseを支援：寄付はホスティング費用に充てられ、このLoL百科事典を高速・無料・広告なしで維持します。ゲーム内特典はありません。"
+    "description": "League Of Data Baseを支援：寄付はホスティング費用に充てられ、このLoL百科事典を高速・無料・広告なしで維持します。ゲーム内特典はありません。いただいた寄付はすべてサイトの運営を続けるために使われます。ご支援ありがとうございます。"
   },
   "legal": {
     "notice": {
-      "description": "League Of Data Baseの法的表記：非公式のLoL百科事典の運営者、ホスティング先、Riot Gamesの免責事項、連絡方法。"
+      "description": "League Of Data Baseの法的表記：非公式のLoL百科事典の運営者情報、ホスティング先、Riot Gamesの免責事項（Riot Gamesとは無関係で、公認も受けていません）、お問い合わせやご意見・ご要望、ご連絡の方法を掲載しています。"
     },
     "privacy": {
-      "description": "League Of Data Baseのプライバシーポリシー：このLoL百科事典が取り扱う個人データ、利用目的、保存期間、あなたの権利。"
+      "description": "League Of Data Baseのプライバシーポリシー：この非公式LoL百科事典が取り扱う個人データ、利用目的、保存期間、あなたが持つ権利（開示・訂正・削除など）と、その権利を行使するための連絡方法を項目ごとに分かりやすく説明します。"
     },
     "terms": {
-      "description": "League Of Data Baseの利用規約（非公式のLoL百科事典）：無料での閲覧、アカウント、ビルドと共有コンテンツ、寄付、責任。"
+      "description": "League Of Data Baseの利用規約（非公式のLoL百科事典）：無料での閲覧、アカウント、ビルドと共有コンテンツ、寄付、責任の範囲など、本サイトを利用する際のルールを掲載。アカウント登録、ビルドの投稿、コンテンツの共有、寄付の前にご確認ください。"
     },
     "cookies": {
-      "description": "League Of Data BaseのCookieポリシー：広告・追跡Cookieは使用せず、サイトに必要なファーストパーティCookieのみ。用途と管理方法を説明。"
+      "description": "League Of Data BaseのCookieポリシー：広告・追跡Cookieは使用せず、サイトの動作に必要なファーストパーティCookieのみを使用します。各Cookieの用途と保存期間、ブラウザーでの管理方法や削除方法を一つずつ説明します。"
     }
   },
   "error": {
@@ -87,22 +87,22 @@
   },
   "developers": {
     "title": "開発者向けAPI",
-    "description": "League of Legendsのコミュニティデータを扱う有料REST JSON API:公開プロフィール、共有ビルド、閲覧トレンド。無料枠、クレジットパック、サブスクリプション。"
+    "description": "League of Legendsのコミュニティデータを扱う有料REST JSON API：公開プロフィール、共有ビルド、閲覧トレンドをJSONで取得できます。無料枠、クレジットパック、サブスクリプションを用意しているので、無料枠から始めて、必要に応じて有料プランへ切り替えられます。"
   },
   "trends": {
     "title": "LoLのトレンドビルド",
-    "description": "コミュニティの投票でランク付けされたLoLの公開ビルド。アイテム、ルーン、サモナースペルを掲載 — チャンピオンやゲームモードで絞り込めます。"
+    "description": "コミュニティの投票でランク付けされたLoLの公開ビルド。投票数の多い順に、アイテム、ルーン、サモナースペルを掲載 — チャンピオンやゲームモードで絞り込めるので、他のプレイヤーに支持されているビルドをすぐに見つけられます（League Of Data Base）。"
   },
   "about": {
     "title": "プロジェクトについて",
-    "description": "League Of Data Base は無料の League of Legends 百科事典です。すべてのパッチのチャンピオン、アイテム、ルーン、サモナースペルを、Riot 公式の Data Dragon データから 21 言語で提供します。",
+    "description": "League Of Data Base は無料の League of Legends 百科事典です。すべてのパッチのチャンピオン、アイテム、ルーン、サモナースペルを、Riot 公式の Data Dragon データから 21 言語で提供し、パッチごとの変更点も確認できます。",
     "data": {
       "title": "データと出典",
       "description": "League Of Data Base のデータの出典: Riot 公式の Data Dragon エクスポート（パッチ {{ version }}）と Community Dragon、更新頻度、そして対象外の内容について。"
     },
     "faq": {
       "title": "よくある質問",
-      "description": "League Of Data Base についての回答: 何ができるサイトか、League of Legends のデータの出典、更新頻度、アカウントが必要かどうか。"
+      "description": "League Of Data Base についての回答: 何ができるサイトか、League of Legends のデータの出典、更新頻度、アカウントが必要かどうか。この無料百科事典のよくある質問にお答えします。サイトの使い方や、利用を始める前に知っておきたい点がひと目で分かります。"
     }
   },
   "state": {

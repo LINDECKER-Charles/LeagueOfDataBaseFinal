@@ -3,74 +3,74 @@
   "state_range_suffix": "(版本 {{ first }} 至 {{ last }})",
   "home": {
     "title": "League Of Data Base — 英雄聯盟百科全書",
-    "description": "英雄聯盟百科：英雄、裝備、符文與召喚師技能資料庫，收錄版本 {{ version }} 及歷代版本的資料與改動，支援 21 種語言。"
+    "description": "英雄聯盟百科 League Of Data Base：免費查詢英雄、裝備、符文與召喚師技能，收錄當前版本 {{ version }} 與歷代所有版本的完整資料，並列出每個版本的變更；資料來自拳頭官方 Data Dragon，支援繁體中文等 21 種語言，無廣告、免註冊。"
   },
   "champion": {
     "list": {
       "title": "英雄聯盟英雄大全",
-      "description": "英雄聯盟英雄大全：全部 {{ count }} 位英雄的定位、技能、基礎屬性、造型與背景故事，可依定位和資源類型篩選 — 版本 {{ version }} 資料。"
+      "description": "英雄聯盟英雄大全：全部 {{ count }} 位英雄的定位、被動與 Q、W、E、R 技能、基礎數值、造型與背景故事，可依定位、資源類型、攻擊距離與基礎數值篩選，點開英雄即可查看技能詳解與歷代平衡性改動 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。"
     },
     "detail": {
       "title": "{{ name }}（LoL 英雄）",
-      "description": "{{ title }}{{ name }}（{{ roles }}）：這位英雄聯盟英雄的技能、造型、背景故事、屬性與平衡性改動，版本 {{ version }}。",
-      "description_abilities": "{{ title }}{{ name }}（{{ roles }}），英雄聯盟英雄。技能：{{ abilities }}。造型、背景故事與實用技巧，版本 {{ version }}。",
-      "description_short": "{{ name }}，英雄聯盟英雄：技能、造型、背景故事與實用技巧，版本 {{ version }}。"
+      "description": "{{ title }}{{ name }}（{{ roles }}）：英雄聯盟英雄資料，被動與 Q、W、E、R 技能的效果、消耗、冷卻、射程與示範影片，1 至 18 級的基礎數值，造型與炫彩，背景故事，使用與對抗技巧，以及歷代版本的平衡性改動，可逐版本查看與比較 — 版本 {{ version }}。",
+      "description_abilities": "{{ title }}{{ name }}（{{ roles }}），英雄聯盟英雄。技能：{{ abilities }}。各技能的效果、消耗、冷卻、射程與示範影片，1 至 18 級的基礎數值，造型與炫彩，背景故事，使用與對抗技巧，以及歷代平衡性改動，可逐版本查看與比較 — 版本 {{ version }}。",
+      "description_short": "{{ name }}，英雄聯盟英雄：版本 {{ version }} 的技能效果、冷卻與射程，基礎數值，造型與炫彩，背景故事與使用技巧，並附歷代平衡性改動。"
     }
   },
   "item": {
     "list": {
       "title": "英雄聯盟裝備大全",
-      "description": "英雄聯盟裝備大全（LOL裝備）：全部 {{ count }} 件裝備的價格、屬性、合成配方與升級路線，可依類別和地圖篩選 — 版本 {{ version }} 資料。"
+      "description": "英雄聯盟裝備大全（LOL 裝備）：全部 {{ count }} 件裝備的價格、數值、合成配方與升級路線，可依分類與地圖篩選，點開任一件裝備即可查看被動與主動效果、賣出價格以及歷代版本的改動 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。"
     },
     "detail": {
       "title": "{{ name }}（LoL 裝備）",
-      "description": "{{ name }}，英雄聯盟裝備：效果、屬性、價格、合成配方、升級路線與歷代版本改動 — 版本 {{ version }} 資料。",
-      "description_priced": "{{ name }}，英雄聯盟裝備，售價 {{ gold }} 金幣：效果、合成配方、升級路線與歷代版本改動 — 版本 {{ version }} 資料。",
-      "description_stats": "{{ name }}，英雄聯盟裝備：{{ stats }}。效果、合成配方、升級路線與版本改動 — 版本 {{ version }}。",
-      "description_full": "{{ name }}，英雄聯盟裝備：{{ stats }}，售價 {{ gold }} 金幣。合成配方、升級路線與版本改動 — 版本 {{ version }}。",
-      "description_short": "{{ name }}，英雄聯盟裝備：版本 {{ version }} 的屬性、價格與合成配方。",
+      "description": "{{ name }}，英雄聯盟裝備：被動與主動效果、數值、價格與賣出價格、合成配方（所需的基礎裝備）、升級路線、適用地圖與分類，以及這件裝備在歷代版本中的每一次改動，可逐版本查看與比較 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。",
+      "description_priced": "{{ name }}，英雄聯盟裝備，售價 {{ gold }} 金幣：被動與主動效果、數值、賣出價格、合成配方（所需的基礎裝備）、升級路線、適用地圖與分類，以及歷代版本中的每一次改動，可逐版本查看與比較 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。",
+      "description_stats": "{{ name }}，英雄聯盟裝備：{{ stats }}。被動與主動效果、價格與賣出價格、合成配方（所需的基礎裝備）、升級路線、適用地圖，以及歷代版本中的每一次改動，可逐版本查看與比較 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。",
+      "description_full": "{{ name }}，英雄聯盟裝備：{{ stats }}，售價 {{ gold }} 金幣。被動與主動效果、賣出價格、合成配方（所需的基礎裝備）、升級路線、適用地圖，以及歷代版本中的每一次改動，可逐版本查看與比較 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。",
+      "description_short": "{{ name }}，英雄聯盟裝備：版本 {{ version }} 的數值、價格、被動與主動效果、合成配方與升級路線，並附歷代版本改動。",
       "stat": "{{ label }}{{ value }}"
     }
   },
   "rune": {
     "list": {
       "title": "英雄聯盟符文大全",
-      "description": "全部 {{ count }} 系英雄聯盟符文，含每個基石符文與次要符文的效果及歷代版本改動 — 版本 {{ version }} 資料。"
+      "description": "英雄聯盟符文大全：全部 {{ count }} 系符文，每系的基石符文與逐行排列的次要符文，附每個符文的效果與歷代版本的改動，可逐版本查看與比較，點開符文系即可查看完整的符文欄位與詳細說明 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。"
     },
     "detail": {
       "title": "{{ name }}（LoL 符文系）",
-      "description": "{{ name }}，英雄聯盟符文系：版本 {{ version }} 的基石符文、次要符文、符文槽位、效果與歷代版本的改動。",
-      "description_keystones": "{{ name }}，英雄聯盟符文系。基石符文：{{ keystones }}。每個符文及其效果 — 版本 {{ version }}。"
+      "description": "{{ name }}，英雄聯盟（LOL）符文系：版本 {{ version }} 的基石符文、逐行排列的次要符文與符文欄位，每個符文的完整說明與詳細效果，以及這一系符文在歷代版本中的每一次改動，舊版本的符文配置也能逐版查看與比較，資料來自拳頭官方 Data Dragon。",
+      "description_keystones": "{{ name }}，英雄聯盟符文系。基石符文：{{ keystones }}。逐行列出次要符文與符文欄位、每個符文的詳細效果，以及這一系符文在歷代版本中的改動，舊版本也能逐版查看與比較 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。"
     }
   },
   "summoner": {
     "list": {
       "title": "英雄聯盟召喚師技能大全",
-      "description": "全部 {{ count }} 個英雄聯盟召喚師技能的效果、冷卻時間、施放範圍、解鎖等級與適用模式 — 版本 {{ version }} 資料。"
+      "description": "英雄聯盟召喚師技能大全：全部 {{ count }} 個召喚師技能（閃現、點燃、傳送等）的效果、冷卻時間、施放範圍、解鎖所需的召喚師等級與適用的遊戲模式，並附歷代版本的改動，可逐版本查看與比較 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。"
     },
     "detail": {
       "title": "{{ name }}（LoL 召喚師技能）",
-      "description": "{{ name }}，英雄聯盟召喚師技能：效果、冷卻時間、施放範圍、適用模式與歷代版本改動 — 版本 {{ version }} 資料。",
-      "description_unlocked": "{{ name }}，英雄聯盟召喚師技能，召喚師等級 {{ level }} 解鎖：效果、冷卻時間、施放範圍、適用模式與歷代版本改動 — 版本 {{ version }}。",
-      "description_short": "{{ name }}，英雄聯盟召喚師技能：版本 {{ version }} 的效果與冷卻時間。"
+      "description": "{{ name }}，英雄聯盟（LOL）召喚師技能：技能效果、冷卻時間、施放範圍、解鎖所需的召喚師等級、適用的遊戲模式，以及這個技能在歷代版本中的每一次改動，舊版本的資料也能逐版查看與比較 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。",
+      "description_unlocked": "{{ name }}，英雄聯盟（LOL）召喚師技能，召喚師等級 {{ level }} 解鎖：技能效果、冷卻時間、施放範圍、適用的遊戲模式，以及這個技能在歷代版本中的每一次改動，舊版本的資料也能逐版查看與比較 — 版本 {{ version }}，資料來自拳頭官方 Data Dragon。",
+      "description_short": "{{ name }}，英雄聯盟召喚師技能：版本 {{ version }} 的效果、冷卻時間、施放範圍、解鎖等級與適用的遊戲模式，並附歷代版本改動。"
     }
   },
   "donate": {
     "title": "支持本專案",
-    "description": "支持 League Of Data Base：捐款用於支付伺服器費用，讓這個英雄聯盟百科保持快速、免費、無廣告，且不提供任何遊戲內獎勵。"
+    "description": "支持 League Of Data Base：捐款用於支付伺服器代管費用，讓這個英雄聯盟百科繼續保持快速、免費、無廣告；可選擇火花、寶石、紋章、聖物四個級距或自訂金額，透過 Stripe 安全付款，卡片資料不會經過本站，也不附帶任何遊戲內獎勵。"
   },
   "legal": {
     "notice": {
-      "description": "League Of Data Base 法律聲明：這個非官方英雄聯盟百科的發布者、代管方、Riot Games 免責聲明與聯絡方式。"
+      "description": "League Of Data Base 法律聲明：這個非官方英雄聯盟百科的發布者資訊、主機代管服務商、智慧財產權、Riot Games 免責聲明（本站不隸屬於 Riot Games，也未獲其認可）、個人資料與 Cookie 說明，以及聯絡我們的方式。"
     },
     "privacy": {
-      "description": "League Of Data Base 隱私權政策：這個英雄聯盟百科處理哪些個人資料、處理目的、保存期限以及您的權利。"
+      "description": "League Of Data Base 隱私權政策：這個英雄聯盟百科處理哪些個人資料（帳號、出裝與不使用 Cookie 的流量統計）、出於什麼目的、保存多長時間，Umami 與自有統計如何運作以及如何拒絕，資料處理者與安全措施，以及您依法享有的權利與行使方式。"
     },
     "terms": {
-      "description": "League Of Data Base 使用條款，一個非官方英雄聯盟百科：免費瀏覽、帳號、出裝與分享內容、捐款及責任。"
+      "description": "League Of Data Base 使用條款：這個非官方英雄聯盟百科的服務目的與條款接受、服務存取、使用者帳號、使用者發布的內容與出裝可見性、捐款、智慧財產權、服務可用性與責任限制、帳號終止、準據法與條款變更，適用於本站的所有訪客與註冊使用者。"
     },
     "cookies": {
-      "description": "League Of Data Base Cookie 政策：不使用廣告或追蹤 Cookie，僅使用網站必需的第一方 Cookie，說明各自用途及管理方式。"
+      "description": "League Of Data Base Cookie 政策：不使用任何廣告或追蹤 Cookie，僅使用網站運作所必需的第一方 Cookie，逐一說明每個 Cookie 的用途與保存時間、Stripe 捐款付款與可安裝應用程式（PWA）的相關儲存，以及如何管理或清除。"
     }
   },
   "error": {
@@ -87,22 +87,22 @@
   },
   "developers": {
     "title": "開發者 API",
-    "description": "基於英雄聯盟社群資料的付費 REST JSON API:公開檔案、共享出裝與瀏覽趨勢。提供免費額度、點數包與訂閱。"
+    "description": "基於英雄聯盟社群資料的付費 REST JSON API：提供玩家公開檔案、共享出裝與瀏覽趨勢等資料，以 JSON 格式回傳，附 OpenAPI 文件與 API 金鑰管理，適合開發工具、機器人與資料分析；可從免費額度起步，再依用量選擇點數包或訂閱方案。"
   },
   "trends": {
     "title": "LoL 熱門配裝",
-    "description": "依社群投票排名的英雄聯盟公開出裝（Build），每套都含裝備、符文與召喚師技能 — 可依英雄和遊戲模式進行篩選。"
+    "description": "英雄聯盟熱門出裝排行：依社群投票排名的玩家公開出裝（Build），每套都列出裝備、符文與召喚師技能，可依英雄和遊戲模式（召喚峽谷、隨機單中等）篩選，免費瀏覽、無需註冊；也可以在軍械庫編輯器中建立出裝、透過連結分享給隊友，並為喜歡的出裝投票。"
   },
   "about": {
     "title": "關於本專案",
-    "description": "League Of Data Base 是免費的《英雄聯盟》資料庫：涵蓋每個版本的英雄、裝備、符文與召喚師技能，支援 21 種語言，資料來自拳頭官方的 Data Dragon。",
+    "description": "League Of Data Base 是免費的《英雄聯盟》資料庫：收錄每個版本的英雄、裝備、符文與召喚師技能，支援繁體中文等 21 種語言，資料來自拳頭官方的 Data Dragon，每個條目都附有歷代版本的改動，可逐版本比較，無廣告、免註冊。",
     "data": {
       "title": "資料與來源",
       "description": "League Of Data Base 的資料來源：拳頭官方 Data Dragon 匯出（版本 {{ version }}）與 Community Dragon、更新頻率，以及未涵蓋的內容。"
     },
     "faq": {
       "title": "常見問題",
-      "description": "關於 League Of Data Base 的解答：這是什麼、《英雄聯盟》資料從何而來、多久更新一次，以及是否需要帳號。"
+      "description": "關於 League Of Data Base 的常見問題解答：它是什麼，《英雄聯盟》資料從哪裡來、多久更新一次，支援哪些語言，能否查看舊版本，是否免費、是否需要帳號，能否建立並分享裝備配置，有沒有 API，能否離線使用，以及本站與拳頭遊戲的關係。"
     }
   },
   "state": {

@@ -13,7 +13,7 @@ const REFERENCE = 'en';
 const PATCHES = 'patches';
 const SEO = 'seo';
 const ROOT = '';
-const ROOT_KEYS = ['footer.navigation.patches', 'detail.history.title'];
+const ROOT_KEYS = ['footer.navigation.patches', 'detail.history.title', 'base.description'];
 // Every key of en under these, in every locale: the blocks of a detail and their field labels.
 const ROOT_GROUPS = ['detail.history', 'detail.changes', 'detail.field'];
 const SEO_KEYS = [
@@ -46,6 +46,9 @@ const SEO_KEYS = [
   'legal.privacy.description',
   'legal.terms.description',
   'legal.cookies.description',
+  'developers.description',
+  'about.description',
+  'about.faq.description',
 ];
 const ANY_TEXT = /\S/;
 const PARAMETER = /{{\s*\w+\s*}}/g;

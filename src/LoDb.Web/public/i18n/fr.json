@@ -376,7 +376,7 @@
   },
   "base": {
     "title": "League of Data Base",
-    "description": "League of Data Base est une plateforme communautaire qui fournit des informations détaillées, statistiques et analyses sur League of Legends. Rapide, fiable et toujours à jour."
+    "description": "League Of Data Base, encyclopédie League of Legends gratuite : champions, objets, runes et sorts d'invocateur par patch en 21 langues, et leurs changements."
   },
   "footer": {
     "copyright": "© 2025 LINDECKER Charles / Hexanti",
@@ -505,7 +505,7 @@
     "empty": "Aucune version publiée pour le moment.",
     "meta": {
       "title": "Journal des versions",
-      "description": "L'histoire complète des versions de LeagueOfDataBase — nouvelles fonctionnalités, améliorations et correctifs, version par version."
+      "description": "Nouveautés de League Of Data Base, version par version : fonctionnalités, améliorations et correctifs de l'encyclopédie League of Legends, de ses apps et API."
     },
     "type": {
       "major": "Majeure",
@@ -706,7 +706,7 @@
     },
     "public": {
       "eyebrow": "Carte d'invocateur",
-      "description": "Carte d'invocateur de {{ username }} — favoris et builds publics sur League Of Data Base.",
+      "description": "Carte d'invocateur de {{ username }} sur League Of Data Base : champion, objet, rune et sort d'invocateur favoris, et les builds League of Legends que ce joueur partage.",
       "builds_count": "Builds publics",
       "builds_title": "Builds publics",
       "no_builds": "Aucun build public pour l'instant."

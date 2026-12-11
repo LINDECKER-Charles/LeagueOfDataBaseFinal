@@ -87,7 +87,7 @@
   },
   "developers": {
     "title": "API pentru dezvoltatori",
-    "description": "API REST JSON cu plată peste datele comunitare League of Legends: profiluri publice, builduri partajate și tendințe. Nivel gratuit, pachete de credite și abonamente."
+    "description": "API REST JSON cu plată peste datele comunitare League of Legends: profiluri publice, builduri și tendințe. Nivel gratuit, pachete de credite și abonamente."
   },
   "trends": {
     "title": "Builduri LoL în tendințe",
@@ -95,7 +95,7 @@
   },
   "about": {
     "title": "Despre proiect",
-    "description": "League Of Data Base este o enciclopedie gratuită League of Legends: campioni, obiecte, rune și vrăji de invocator pentru fiecare patch, în 21 de limbi, din datele oficiale Data Dragon de la Riot.",
+    "description": "League Of Data Base, enciclopedie League of Legends gratuită: campioni, obiecte, rune și vrăji de invocator din fiecare patch, în 21 de limbi, din Data Dragon.",
     "data": {
       "title": "Date și surse",
       "description": "De unde provin datele League Of Data Base: exportul oficial Data Dragon de la Riot (patch {{ version }}) și Community Dragon, cât de des sunt actualizate și ce nu acoperă."

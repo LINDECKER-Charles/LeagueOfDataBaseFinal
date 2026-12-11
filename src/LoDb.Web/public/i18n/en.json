@@ -376,7 +376,7 @@
   },
   "base": {
     "title": "League of Data Base",
-    "description": "League of Data Base is a community-driven platform that provides detailed information, stats, and insights about League of Legends. Fast, reliable, and always up to date."
+    "description": "League Of Data Base, a free League of Legends encyclopedia: champions, items, runes and summoner spells of every patch, in 21 languages, with their changes."
   },
   "footer": {
     "copyright": "© 2025 LINDECKER Charles / Hexanti",
@@ -505,7 +505,7 @@
     "empty": "No release published yet.",
     "meta": {
       "title": "Changelog",
-      "description": "The full version history of LeagueOfDataBase — new features, improvements and fixes, release by release."
+      "description": "What's new on League Of Data Base, release by release: new features, improvements and fixes to the League of Legends encyclopedia, its apps and its API."
     },
     "type": {
       "major": "Major",
@@ -706,7 +706,7 @@
     },
     "public": {
       "eyebrow": "Summoner card",
-      "description": "{{ username }}'s summoner card — favorites and public builds on League Of Data Base.",
+      "description": "{{ username }}'s summoner card on League Of Data Base: favorite champion, item, rune and summoner spell, and the League of Legends builds this player shares.",
       "builds_count": "Public builds",
       "builds_title": "Public builds",
       "no_builds": "No public builds yet."

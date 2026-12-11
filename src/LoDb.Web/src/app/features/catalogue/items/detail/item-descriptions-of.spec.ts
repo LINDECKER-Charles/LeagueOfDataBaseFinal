@@ -132,8 +132,9 @@ describe('itemDescriptionsOf', () => {
 
   it('reads each stat and the list in the order of the locale', () => {
     expect(descriptionOf({}, CARD.name, 'ja')).toBe(
-      'リーグ・オブ・レジェンドのTrinity Force：攻撃力+36、攻撃速度+30 %、体力+333、' +
-        '価格3333ゴールド。レシピと派生アイテム。パッチ16.20.1対応。',
+      'Trinity Force、LoLのアイテム：攻撃力+36、攻撃速度+30 %、体力+333、価格3333ゴールド。' +
+        'パッシブとアクティブの効果、レシピ（必要な素材アイテム）、派生アイテム、使えるマップ、' +
+        'パッチごとの変更点。パッチ間の数値の違いも比較可能 — パッチ 16.20.1。',
     );
   });
 });

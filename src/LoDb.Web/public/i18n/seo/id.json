@@ -87,7 +87,7 @@
   },
   "developers": {
     "title": "API untuk developer",
-    "description": "API REST JSON berbayar di atas data komunitas League of Legends: profil publik, build yang dibagikan, dan tren kunjungan. Tingkat gratis, paket kredit, dan langganan."
+    "description": "REST JSON API berbayar atas data komunitas League of Legends: profil publik, build yang dibagikan, tren penelusuran. Tingkat gratis, paket kredit, langganan."
   },
   "trends": {
     "title": "Build LoL yang sedang tren",
@@ -95,14 +95,14 @@
   },
   "about": {
     "title": "Tentang proyek",
-    "description": "League Of Data Base adalah ensiklopedia League of Legends gratis: juara, item, rune, dan mantra summoner untuk setiap patch, dalam 21 bahasa, dari data Data Dragon resmi Riot.",
+    "description": "League Of Data Base, ensiklopedia League of Legends gratis: champion, item, rune, dan summoner spell setiap patch, dalam 21 bahasa, dari Data Dragon milik Riot.",
     "data": {
       "title": "Data dan sumber",
       "description": "Dari mana data League Of Data Base berasal: ekspor Data Dragon resmi Riot (patch {{ version }}) dan Community Dragon, seberapa sering diperbarui, dan apa yang tidak dicakup."
     },
     "faq": {
       "title": "Pertanyaan umum",
-      "description": "Jawaban seputar League Of Data Base: apa itu, dari mana data League of Legends-nya berasal, seberapa sering diperbarui, dan apakah perlu akun."
+      "description": "Jawaban seputar League Of Data Base: apa itu, dari mana data League of Legends-nya berasal, seberapa sering diperbarui, dan apakah perlu akun untuk memakainya."
     }
   },
   "state": {

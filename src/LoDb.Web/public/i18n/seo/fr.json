@@ -87,7 +87,7 @@
   },
   "developers": {
     "title": "API pour développeurs",
-    "description": "API REST JSON payante sur les données communautaires League of Legends : profils publics, builds partagés et tendances de consultation. Offre gratuite, packs de crédits et abonnements."
+    "description": "API REST JSON payante sur les données communautaires League of Legends : profils publics, builds et tendances. Offre gratuite, packs de crédits, abonnements."
   },
   "trends": {
     "title": "Builds LoL en tendance",
@@ -95,14 +95,14 @@
   },
   "about": {
     "title": "À propos du projet",
-    "description": "League Of Data Base est une encyclopédie League of Legends gratuite : champions, objets, runes et sorts d'invocateur pour chaque patch, en 21 langues, depuis les données officielles Data Dragon de Riot.",
+    "description": "League Of Data Base, encyclopédie League of Legends gratuite : champions, objets, runes et sorts d'invocateur de chaque patch en 21 langues, via Data Dragon.",
     "data": {
       "title": "Données et sources",
       "description": "D'où viennent les données de League Of Data Base : l'export officiel Data Dragon de Riot (patch {{ version }}) et Community Dragon, leur fréquence de mise à jour et ce qu'elles ne couvrent pas."
     },
     "faq": {
       "title": "Questions fréquentes",
-      "description": "Réponses sur League Of Data Base : ce que c'est, d'où viennent ses données League of Legends, à quelle fréquence elles sont mises à jour et si un compte est nécessaire."
+      "description": "Réponses sur League Of Data Base : ce que c'est, d'où viennent ses données League of Legends, leur fréquence de mise à jour, et si un compte est requis."
     }
   },
   "state": {
