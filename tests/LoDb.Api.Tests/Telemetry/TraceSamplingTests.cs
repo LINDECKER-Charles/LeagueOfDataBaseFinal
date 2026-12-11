@@ -18,6 +18,7 @@ namespace LoDb.Api.Tests.Telemetry;
 /// is recorded, chosen by their id whatever the caller's sampled flag.
 /// </summary>
 [Collection(TraceSamplingGroup.Name)]
+[TestMethodOrderer(typeof(TraceSamplingOrder))]
 public sealed class TraceSamplingTests
 {
     private const string TraceParentHeader = "traceparent";
