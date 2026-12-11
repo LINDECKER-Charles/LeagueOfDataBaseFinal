@@ -6,8 +6,10 @@
   leurs amendements ; pour les canoniques, les sitemaps et les anciennes URL,
   **l'amendement du 2026-10-22** (une page indexée par état), en prod depuis le 2026-10-22 à
   16:55 UTC, d'un seul coup et sans interrupteur, à la place de l'amendement du 2026-10-14,
-  complété le 2026-10-16. Le CDN de l'amendement du 2026-10-20 n'est pas construit. Règle en
-  vigueur et avancement : [`seo-indexabilite.md`](../../produit/seo-indexabilite.md).
+  complété le 2026-10-16. Pour l'index des sitemaps, **l'amendement du 2026-12-11**
+  (l'historique de chaque langue), en vigueur à son déploiement. Le CDN de l'amendement du
+  2026-10-20 n'est pas construit. Règle en vigueur et avancement :
+  [`seo-indexabilite.md`](../../produit/seo-indexabilite.md).
 - **Amendements** :
   - le 2026-10-10, les pages des anciens patchs ont leur propre cache, dont la clé ne contient
     plus la révision de déploiement (voir § « Amendement du 2026-10-10 ») ;
@@ -31,6 +33,9 @@
     2026-10-22 »).
     Il remplace l'amendement du 2026-10-14 pour les canoniques et les sitemaps : en vigueur
     en prod **depuis le 2026-10-22**.
+  - le 2026-12-11, l'index des sitemaps annonce l'historique de chaque langue, quelques gros
+    fichiers à la place d'un fichier par version passée et par langue ; `/sitemaps/` passe à
+    10 requêtes par seconde (voir § « Amendement du 2026-12-11 »).
 
 ## Contexte
 
@@ -128,8 +133,9 @@ nginx. Le mode de rendu est choisi route par route :
   page, une liste est sa propre canonique avec `?page=N` (`catalogue-list-seo.ts`).*
 - **hreflang** entre les 21 locales + `x-default` (nouveau).
 - **Sitemaps par locale**. Depuis l'amendement du 2026-10-22 (en prod le 2026-10-22), celui
-  d'une version passée liste sa page de changements et les fiches indexées chez elle, et
-  l'index annonce, après les `latest.xml` des 21 langues, tous ceux qui ne sont pas vides.
+  d'une version passée liste sa page de changements et les fiches indexées chez elle. Depuis
+  l'amendement du 2026-12-11, l'index annonce, après les `latest.xml` des 21 langues,
+  l'historique de chaque langue (`history-{n}.xml`), qui reprend ces fichiers bout à bout.
 - JSON-LD conservé à l'identique : `@graph` du site, BreadcrumbList, VideoGame,
   PropertyValue pour les stats (jamais Product ou Offer), ItemList, ProfilePage, FAQPage,
   Dataset… Encodage sûr contre la XSS, champs vides retirés.
@@ -493,7 +499,9 @@ détail : [spécification](../../produit/seo-une-page-par-etat.md).
   fichier de version liste sa page de patch et les ouvreurs de ses états clos ; il se calcule
   depuis l'index seul, sans catalogue. `lastmod` donne le moment où une page est devenue
   indexable ; aucune date de sortie de patch n'est devinée.
-  `LoDb__Seo__SitemapVersionWindow` disparaît.
+  `LoDb__Seo__SitemapVersionWindow` disparaît. *Remplacé le 2026-12-11 (amendement du
+  2026-12-11) : l'index annonce l'historique de chaque langue à la place des `{version}.xml`,
+  toujours servis.*
 - **Pages figées et révisables** : une page d'un état clos ne lie que des URL versionnées
   (sauf « Dans le dernier patch ») et ne change plus (classe `archived`). Une page d'ancien
   patch de l'état ouvert prend la classe `revisable` (une heure) et se pré-calcule de
@@ -533,3 +541,41 @@ détail : [spécification](../../produit/seo-une-page-par-etat.md).
   URL canonique que l'utilisateur » gonfle entre deux états voisins, l'empreinte devient
   moins fine (sans les skins, puis sans les champs mineurs) : nouveau schéma, index
   reconstruit, pages changées pré-calculées de nouveau.
+
+## Amendement du 2026-12-11 — l'historique des sitemaps par langue
+
+- **Constat** (Search Console, relevé du 2026-12-11) : l'index, lu par Google le 2026-12-05,
+  annonçait 7 581 fichiers (21 `latest.xml` et 21 × 360 `{version}.xml`, 937 Ko, certains de
+  13 URL). La Search Console n'en compte aucun de lu et aucune page découverte, `latest.xml`
+  compris. Au 2026-12-05, 778 pages indexées, dont 12 seulement de la grammaire actuelle.
+- **Cause non établie.** `/sitemaps/` était borné à 1 requête par seconde et par adresse
+  (rafale de 20, amendement du 2026-10-10) : 30 lectures d'affilée donnent 24 × 200, puis des
+  429. Mais les 21 `latest.xml`, en tête de l'index, tenaient dans la rafale et ne sont pas lus
+  non plus. Que Googlebot ait reçu ces 429 n'est pas vérifié (journal des robots).
+- **Décision** :
+  - `/sitemap.xml` annonce les 21 `latest.xml`, puis l'historique de chaque langue,
+    `/sitemaps/{locale}/history-{n}.xml` (`n` depuis 1), soit 42 entrées tant qu'une langue
+    tient en un fichier (≈ 20 000 URL aujourd'hui). L'historique liste, des versions couvertes
+    passées de la plus ancienne à la plus récente, ce que listait leur `{version}.xml` : la
+    page de patch si la version a changé quelque chose, puis les ouvreurs de ses états clos.
+    50 000 URL au plus par fichier (limite du protocole), un fichier de plus au-delà ; toutes
+    les langues ont les mêmes coupes.
+  - Dans l'index, un fichier d'historique est daté par sa page la plus récente. Une promotion
+    qui clôt un état place son ouvreur à sa version, pas à la fin : elle peut changer
+    n'importe quel fichier.
+  - `{version}.xml` reste servi avec les mêmes réponses, sans être annoncé. Un
+    `history-{n}.xml` au-delà du dernier fichier ou mal formé (`history-0.xml`,
+    `history-01.xml`) répond 404, et 503 tant que la copie de l'index n'est pas chargée.
+  - nginx : `LODB_SITEMAPS_RATE` passe de `1r/s` à `10r/s` et `LODB_SITEMAPS_BURST` de `20` à
+    `50`, assez pour lire l'index et ses 42 fichiers d'un coup. Les fichiers se calculent en
+    mémoire et nginx les garde une heure : la borne ne retient plus qu'un client qui balaierait
+    tous les `{version}.xml`. Sa raison du 2026-10-10 (un fichier de version chargeait un
+    catalogue) ne tient plus depuis le 2026-10-22.
+- **Pourquoi** : quelques gros fichiers plutôt que des milliers de petits, un état lisible par
+  fichier dans la Search Console (42 au lieu de 7 581), un index qui tient dans la rafale.
+  Mêmes pages, mêmes canoniques, même `lastmod` par page ; `latest.xml` et IndexNow ne
+  changent pas.
+- **Mesure** (propriétaire) : soumettre de nouveau `/sitemap.xml` dans la Search Console, et
+  `/sitemaps/en/history-1.xml` à part ; suivre les pages découvertes par fichier et les 429 de
+  `/sitemaps/` au journal des robots. Un fichier d'historique qui reste non lu donne sa raison
+  dans la Search Console. Relevés : spécification « une page par état », § 12.6.

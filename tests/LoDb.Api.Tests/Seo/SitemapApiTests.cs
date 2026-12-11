@@ -9,10 +9,9 @@ using LoDb.Testing.States;
 namespace LoDb.Api.Tests.Seo;
 
 /// <summary>
-/// The sitemaps as a crawler gets them: the index of the latest version and of every covered
-/// past version with something to index, the primary sitemap of each locale with the paths the
-/// catalog answers, and the sitemap of a past version read in the index of states alone
-/// (<see cref="SeoStates"/>).
+/// The sitemaps as a crawler gets them: the index of each locale's primary sitemap and
+/// history, the primary sitemap with the paths the catalog answers, and the history and the
+/// sitemap of a past version, both read in the index of states alone (<see cref="SeoStates"/>).
 /// </summary>
 [Collection(SeoApiGroup.Name)]
 public sealed class SitemapApiTests(SeoApiFixture api)
@@ -24,7 +23,7 @@ public sealed class SitemapApiTests(SeoApiFixture api)
     private static readonly string[] Lists = ["champions", "items", "runes", "summoners"];
 
     [Fact]
-    public async Task IndexListsTheLatestThenEveryPastFileThatListsSomething()
+    public async Task IndexListsTheLatestThenTheHistoryOfEachLocale()
     {
         using var response = await api.GetAsync("/sitemap.xml");
         var index = SitemapXmlTests.Parse(await BodyAsync(response));
@@ -35,16 +34,37 @@ public sealed class SitemapApiTests(SeoApiFixture api)
         Assert.Equal(XmlType, response.Content.Headers.ContentType?.MediaType);
         Assert.Equal(Hour, CacheHeaderTests.CacheControlOf(response));
         Assert.Equal(SitemapXmlTests.Sitemaps + "sitemapindex", index.Root!.Name);
-        Assert.Equal(4 * UiLocales.All.Count, locations.Count);
+        Assert.Equal(2 * UiLocales.All.Count, locations.Count);
         Assert.Equal($"{Origin}/sitemaps/ar/latest.xml", locations[0]);
-        Assert.Equal($"{Origin}/sitemaps/ar/{SeoStates.Previous}.xml", locations[21]);
-        Assert.Equal($"{Origin}/sitemaps/zh-hant/{SeoStates.Start}.xml", locations[^1]);
-        Assert.Contains($"{Origin}/sitemaps/de/{SeoStates.Archived}.xml", locations);
-        Assert.DoesNotContain($"{Origin}/sitemaps/en/{SeoStates.Unchanged}.xml", locations);
-        Assert.DoesNotContain($"{Origin}/sitemaps/en/{SeoStates.Latest}.xml", locations);
+        Assert.Equal($"{Origin}/sitemaps/ar/history-1.xml", locations[21]);
+        Assert.Equal($"{Origin}/sitemaps/zh-hant/history-1.xml", locations[^1]);
+        Assert.DoesNotContain($"{Origin}/sitemaps/de/{SeoStates.Archived}.xml", locations);
         Assert.Equal(
             Lastmod(SeoStates.TrinityClosedAt),
-            dates[$"{Origin}/sitemaps/fr/{SeoStates.Previous}.xml"]);
+            dates[$"{Origin}/sitemaps/fr/history-1.xml"]);
+    }
+
+    [Fact]
+    public async Task HistoryListsThePagesOfEveryPastVersionOldestFirst()
+    {
+        using var response = await api.GetAsync("/sitemaps/fr/history-1.xml");
+        var document = SitemapXmlTests.Parse(await BodyAsync(response));
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(XmlType, response.Content.Headers.ContentType?.MediaType);
+        Assert.Equal(Hour, CacheHeaderTests.CacheControlOf(response));
+        Assert.Equal(
+            [
+                $"{Origin}/fr/{SeoStates.Start}/items/1001-boots",
+                $"{Origin}/fr/{SeoStates.Archived}/changes",
+                $"{Origin}/fr/{SeoStates.Archived}/items/3371-molten-edge",
+                $"{Origin}/fr/{SeoStates.Previous}/changes",
+                $"{Origin}/fr/{SeoStates.Previous}/items/3078-trinity-force",
+            ],
+            SitemapXmlTests.Locations(document));
+        Assert.Equal(
+            Lastmod(SeoStates.TrinityClosedAt),
+            DatesOf(document)[$"{Origin}/fr/{SeoStates.Previous}/items/3078-trinity-force"]);
     }
 
     [Fact]
@@ -146,6 +166,9 @@ public sealed class SitemapApiTests(SeoApiFixture api)
     [InlineData("/sitemaps/de/3.13.24.xml")]
     [InlineData("/sitemaps/xx/latest.xml")]
     [InlineData("/sitemaps/sitemap.xml")]
+    [InlineData("/sitemaps/en/history-2.xml")]
+    [InlineData("/sitemaps/en/history-01.xml")]
+    [InlineData("/sitemaps/history-1.xml")]
     public async Task NewerUncoveredOrUnknownFilesAreMissing(string path)
     {
         using var response = await api.GetAsync(path);
@@ -156,6 +179,7 @@ public sealed class SitemapApiTests(SeoApiFixture api)
     [Theory]
     [InlineData("/sitemap.xml")]
     [InlineData("/sitemaps/fr/latest.xml")]
+    [InlineData("/sitemaps/fr/history-1.xml")]
     [InlineData("/sitemaps/fr/8.7.1.xml")]
     public async Task UnavailableIndexAnswersLater(string path)
     {
@@ -187,7 +211,7 @@ public sealed class SitemapApiTests(SeoApiFixture api)
 
             Assert.Equal(
                 Lastmod(SeoStates.LatestPromotedAt),
-                dates[$"{Origin}/sitemaps/fr/{SeoStates.Previous}.xml"]);
+                dates[$"{Origin}/sitemaps/fr/history-1.xml"]);
             Assert.Equal(HttpStatusCode.OK, latest.StatusCode);
             Assert.Contains($"{Origin}/fr/patches", pages);
             Assert.DoesNotContain($"{Origin}/fr/changes", pages);

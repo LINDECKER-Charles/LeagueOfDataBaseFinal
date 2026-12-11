@@ -7,27 +7,28 @@ using LoDb.Ingestion.Catalog.States.Snapshots;
 namespace LoDb.Api.Modules.Seo.Sitemaps;
 
 /// <summary>
-/// What each sitemap lists, as absolute URLs: the index, a locale's primary sitemap and a
-/// locale's sitemap of one past version. Only indexable pages, each dated by the moment it
-/// last changed when that moment is known.
+/// What each sitemap lists, as absolute URLs: the index, a locale's primary sitemap, a part of
+/// a locale's history and a locale's sitemap of one past version. Only indexable pages, each
+/// dated by the moment it last changed when that moment is known.
 /// </summary>
 /// <remarks>
 /// Entity pages come from canonical paths, never rebuilt here: the latest catalog's for the
 /// short URLs, the index of states' for a past version, the path its opener version gave the
-/// entity. A past version's sitemap reads the index alone, so that announcing every patch
-/// costs no catalog load.
+/// entity. The history and a past version's sitemap read the index alone, so that announcing
+/// every patch costs no catalog load.
 /// </remarks>
 internal static class SitemapLocations
 {
     /// <summary>
-    /// Every locale's primary sitemap, dated by the latest promotion, then, version by version
-    /// from the newest, every locale's sitemap of each covered version older than the latest
-    /// one that lists something, dated by its newest page.
+    /// Every locale's primary sitemap, dated by the latest promotion, then every locale's
+    /// history parts, each dated by its newest page.
     /// </summary>
     /// <remarks>
-    /// An empty version file is still served, but not announced: a patch that changed nothing
-    /// and whose states are all open has no page of its own to index. Before any promotion,
-    /// no version is a past one.
+    /// The history replaces one announced file per past version and locale (7 560 on
+    /// 2026-12-11, of which Google had read none in seven weeks): a crawler reads a few large
+    /// files sooner than thousands of small ones. Every locale lists the same pages below its
+    /// own prefix, so one locale's parts date them all. Before any promotion, no version is a
+    /// past one, and there is no history.
     /// </remarks>
     public static IEnumerable<SitemapEntry> Index(
         string origin,
@@ -39,14 +40,43 @@ internal static class SitemapLocations
         var primary = UiLocales.All.Select(locale => new SitemapEntry(
             origin + SitemapFile.PathOf(locale, null),
             latest.PromotedAt));
-        var past = PastVersions(latest.Version, index)
-            .Select(version => (Version: version, Modified: index.VersionFileModifiedAt(version)))
-            .Where(static file => file.Modified is not null)
-            .SelectMany(file => UiLocales.All.Select(locale => new SitemapEntry(
-                origin + SitemapFile.PathOf(locale, file.Version),
-                file.Modified)));
-        return primary.Concat(past);
+        var pages = History(
+            version => SitePages.Prefix(origin, UiLocales.Fallback, version),
+            latest.Version,
+            index);
+        var history = Parts(pages).SelectMany((part, at) => UiLocales.All.Select(locale =>
+            new SitemapEntry(
+                origin + SitemapFile.HistoryPathOf(locale, SitemapFile.FirstPart + at),
+                part.Max(static page => page.LastModified))));
+        return primary.Concat(history);
     }
+
+    /// <summary>
+    /// The pages of every covered version older than <paramref name="latest"/>, oldest version
+    /// first, each below its version's prefix (<paramref name="prefixOf"/>): what
+    /// <see cref="Version"/> lists for each.
+    /// </summary>
+    /// <remarks>
+    /// In the order of the coverage. A state enters at its opener version once it closes, so a
+    /// promotion may add pages anywhere: a part is dated by its newest page, never by its rank.
+    /// </remarks>
+    public static IEnumerable<SitemapEntry> History(
+        Func<PatchVersion, string> prefixOf,
+        PatchVersion? latest,
+        EntityStateSnapshot index)
+    {
+        ArgumentNullException.ThrowIfNull(prefixOf);
+        ArgumentNullException.ThrowIfNull(index);
+        return PastVersions(latest, index)
+            .SelectMany(version => Version(prefixOf(version), version, index));
+    }
+
+    /// <summary>
+    /// <paramref name="pages"/> in files the protocol accepts, in order: the first part is
+    /// numbered <see cref="SitemapFile.FirstPart"/>; none without a page.
+    /// </summary>
+    public static IReadOnlyList<SitemapEntry[]> Parts(IEnumerable<SitemapEntry> pages) =>
+        [.. pages.Chunk(SitemapXml.MaxUrls)];
 
     /// <summary>
     /// The pages of the latest version, under their short URLs below
@@ -96,13 +126,11 @@ internal static class SitemapLocations
         return patchPage.Concat(openers);
     }
 
-    // The covered versions older than the latest one, newest first.
+    // The covered versions older than the latest one, oldest first.
     private static IEnumerable<PatchVersion> PastVersions(
         PatchVersion? latest,
         EntityStateSnapshot index) =>
-        latest is null
-            ? []
-            : index.Coverage.All.Where(version => version < latest).Reverse();
+        latest is null ? [] : index.Coverage.All.Where(version => version < latest);
 
     private static IEnumerable<string> EntityPaths(CatalogSnapshot? catalog) =>
         catalog is null

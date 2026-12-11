@@ -100,8 +100,10 @@ Les règles de code et les invariants font foi dans [`AGENTS.md`](../../AGENTS.m
   courte si le dernier patch tient l'entité, sinon la page elle-même. Index illisible et pas
   de copie en mémoire : la fiche et `…/changes` répondent 503 avec `Retry-After`. Le
   `{version}.xml` d'un ancien patch ne liste que sa page de changements et les ouvreurs de
-  ses états clos : un `urlset` vide reste servi, mais l'index des sitemaps ne l'annonce
-  pas. Le bloc « Historique » se lit dans l'index seul ; l'ouvreur lit en plus le catalogue
+  ses états clos ; il reste servi, même vide, mais l'index des sitemaps ne l'annonce plus
+  (amendement du 2026-12-11) : l'historique de chaque langue (`history-{n}.xml`) reprend ces
+  fichiers bout à bout, des versions passées de la plus ancienne à la plus récente, 50 000 URL
+  au plus par fichier. Le bloc « Historique » se lit dans l'index seul ; l'ouvreur lit en plus le catalogue
   de la dernière version de l'état précédent, dans sa langue : épinglé, il répond 503 tant
   que ce catalogue n'est pas stocké, jamais rendu sans son bloc ; l'URL courte sort alors
   sans le bloc. Le bloc liste toujours les champs que l'index marque changés, même sans
@@ -115,9 +117,10 @@ Les règles de code et les invariants font foi dans [`AGENTS.md`](../../AGENTS.m
   absente du dernier patch garde la règle du 2026-10-16 (sa page épinglée de la version
   nommée, 404 sans version) : l'ancien site la nommait par sa clé, que seul le catalogue du
   dernier patch traduit en id pour l'index (amendements du 2026-10-16 et du 2026-10-22).
-  L'index des sitemaps n'annonce, après les `latest.xml`, que les sitemaps des versions
-  couvertes passées dont le fichier n'est pas vide (~8 440 entrées au plus), lus dans la copie
-  de l'index sans catalogue ; une version pas encore couverte (index en retard), plus récente
+  L'index des sitemaps annonce, après les `latest.xml`, l'historique de chaque langue, lu dans
+  la copie de l'index sans catalogue, chaque fichier daté par sa page la plus récente : une
+  promotion qui clôt un état place son ouvreur à sa version, pas à la fin, et peut changer
+  n'importe quel fichier ; une version pas encore couverte (index en retard), plus récente
   que le dernier patch ou d'avant toute promotion répond 404, et `latest.xml` n'ajoute
   `/{locale}/changes` que si l'index couvre le dernier patch et qu'il a changé quelque chose.
   Une page figée (état clos) ne lie que des URL versionnées, sauf « Dans le dernier patch »,
@@ -420,7 +423,9 @@ Les règles de code et les invariants font foi dans [`AGENTS.md`](../../AGENTS.m
   site : tout nouveau chemin hors locale se vérifie contre cette liste. `server.d/seo.conf`
   possède `/sitemap.xml`, `/sitemaps/`, `/robots.txt` et `/llms.txt`.
 - nginx, bornes (`sites/site.conf`) : `limit_req` par adresse sur les pages, les lectures
-  publiques de l'API, l'ancien site, `/sitemaps/` et `/readyz` ; **jamais** sur les autres
+  publiques de l'API, l'ancien site, `/sitemaps/` et `/readyz` ; la rafale de `/sitemaps/`
+  (`LODB_SITEMAPS_BURST`) couvre les fichiers que l'index annonce (42), qu'un robot lit d'un
+  coup ; **jamais** sur les autres
   `/api/` (actions d'un compte, ADR 0009), `/v1/`, `/webhooks/`, `/build/`, `/cdn/`. Une
   location qui vise une route de l'API se compare **sans casse** (`~*`) : l'API route
   `/api/Catalog/…` comme `/api/catalog/…`, que `location /api/` laisserait passer. Le 429
@@ -690,7 +695,8 @@ L'index qui décide la page indexée de chaque fiche d'ancien patch
   (1 min) : un autre processus voit une promotion jusqu'à une minute après celui qui a écrit.
   Base injoignable : la copie tenue reste servie, revérifiée une durée plus tard. Aucune copie :
   503 `state-index-unavailable` avec `Retry-After` (fiche, `…/changes`, anciennes URL,
-  `/sitemap.xml`, `latest.xml` et `{version}.xml`), ligne `states.copy.failed` et compteur
+  `/sitemap.xml`, `latest.xml`, `history-{n}.xml` et `{version}.xml`), ligne
+  `states.copy.failed` et compteur
   `lodb_states_unavailable_total` ; `/api/meta` répond quand même, sans `oldestChangesVersion`
   ni `newestChangesVersion` (`catalog.meta.degraded`).
 - **Première construction dans l'API** : sans aucune génération (pile locale neuve, E2E), la
