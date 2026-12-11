@@ -1,4 +1,4 @@
-import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
+import { HttpContext, HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { inject } from '@angular/core';
 import type { ResolveFn } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -7,6 +7,7 @@ import { ProfileService } from '../../../core/api/generated/services/profile.ser
 import { ApiMeta } from '../../../core/api/meta/api-meta';
 import { pageContextOf } from '../../../core/context/page-context-of';
 import { DEFAULT_LOCALE } from '../../../core/i18n/default-locale';
+import { HYDRATION_FALLBACK } from '../../../core/http/interceptors/hydration-fallback';
 import { isLocale } from '../../../core/i18n/is-locale';
 import { injectOutcomeCommand } from '../../../core/routing/outcome/inject-outcome-command';
 import { NOT_FOUND } from '../../../core/routing/outcome/not-found';
@@ -21,7 +22,9 @@ const NO_CARD: readonly number[] = [HttpStatusCode.NotFound, HttpStatusCode.BadR
  * Resolver of a public profile (`profile`): its card, read anonymously in the context of
  * `?version=` and `?lang=` like any page outside the catalogue (the server reads no cookie);
  * a version the owner pinned wins over them on the API's side. Its proxy cache lasts a
- * minute only: the owner may make the card private at any time.
+ * minute only: the owner may make the card private at any time. The answer is never stored
+ * (`no-store`): the hydrating browser asks again, and falls back on the server's when it
+ * cannot reach the API, as a crawler that obeys `robots.txt`.
  */
 export const resolvePublicProfile: ResolveFn<PublicProfile> = async (route, state) => {
   const meta$ = inject(ApiMeta).meta();
@@ -35,7 +38,10 @@ export const resolvePublicProfile: ResolveFn<PublicProfile> = async (route, stat
   const context = pageContextOf(sources, await firstValueFrom(meta$));
   const query = context === null ? {} : { version: context.version, lang: context.language };
   try {
-    const profile = await firstValueFrom(profiles.getPublicProfile({ username, ...query }));
+    const context = new HttpContext().set(HYDRATION_FALLBACK, true);
+    const profile = await firstValueFrom(
+      profiles.getPublicProfile({ username, ...query }, context),
+    );
     response.cache('transient');
     return profile;
   } catch (error) {

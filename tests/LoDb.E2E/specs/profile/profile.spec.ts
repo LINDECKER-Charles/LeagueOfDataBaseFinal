@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { readHead } from '../../support/head';
 import { expect, test } from '../../support/worker-account';
 
 // The editor saves to the real API, then the public card is rendered by the server for anyone
@@ -36,6 +37,7 @@ test('makes a profile public, previews it and shows it to anyone', async ({
   member: page,
   workerAccount: account,
   request,
+  page: crawler,
 }) => {
   const publicPath = `/en/u/${account.username}`;
 
@@ -71,6 +73,18 @@ test('makes a profile public, previews it and shows it to anyone', async ({
     expect(html).toContain(`${publicPath}"`);
     expect(html).toContain(CHAMPION);
     expect(response.headers()['x-robots-tag'] ?? '').not.toContain('noindex');
+  });
+
+  // A crawler that obeys robots.txt (`Disallow: /api/`) hydrates the card without the API.
+  await test.step('keeps the card indexable for a browser that cannot reach the API', async () => {
+    await crawler.route('**/api/**', (route) => route.abort());
+    await crawler.goto(publicPath);
+    await crawler.waitForLoadState('networkidle');
+
+    const head = await readHead(crawler);
+    expect(head.robots).toBe('index, follow');
+    expect(head.canonicals.map((href) => new URL(href).pathname)).toEqual([publicPath]);
+    await expect(crawler.getByRole('heading', { level: 1 })).toContainText(account.username);
   });
 
   await test.step('hides it again once private', async () => {

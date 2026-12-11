@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { nodesOfType, readHead } from '../../support/head';
+import { hydrated } from '../../support/hydration';
 import { expect, test } from '../../support/worker-account';
 import { createBuild } from '../builds-share/builds';
 
@@ -33,4 +34,19 @@ test('ranks a public build under its filters', async ({
   await expect(page.locator('lodb-trend-filters').getByLabel('Language')).toHaveValue('de_DE');
   const itemList = nodesOfType((await readHead(page)).jsonLd, 'ItemList');
   expect(JSON.stringify(itemList)).toContain(`/b/${build.shareToken}`);
+});
+
+// A crawler that obeys robots.txt (`Disallow: /api/`) hydrates the page without the API: the
+// server's answer stands in for the browser's, and the page stays the one the server rendered.
+test('stays indexable for a browser that cannot reach the API', async ({ page }) => {
+  await page.route('**/api/**', (route) => route.abort());
+
+  await page.goto('/en/trends');
+  await page.waitForLoadState('networkidle');
+  await hydrated(page.locator('lodb-trend-filters'));
+
+  const head = await readHead(page);
+  expect(head.robots).toBe('index, follow');
+  expect(head.canonicals.map((href) => new URL(href).pathname)).toEqual(['/en/trends']);
+  await expect(page.locator('lodb-trend-filters')).toBeVisible();
 });
