@@ -1,0 +1,8 @@
+# Vulnerabilities the image scan of .github/workflows/_build.yml accepts. Each entry is dated,
+# says why it cannot be reached, and expires (`exp:`): past that day the scan blocks again.
+
+# 2026-12-11. glibc 2.39-0ubuntu8.12 of mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra
+# (api image), fixed in 2.39-0ubuntu8.13, which no published image of the tag carries yet. Only
+# a program run with AT_SECURE (setuid, setgid or file capabilities) is exposed: the chiseled
+# image ships none, and the API runs as a non-root user. Goes with the next base image digest.
+CVE-2026-136270 exp:2026-12-26
