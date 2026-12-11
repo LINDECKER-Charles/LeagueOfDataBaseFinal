@@ -251,6 +251,18 @@
     },
     "detail": "查看詳情"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "鬥士",
+        "tank": "坦克",
+        "mage": "法師",
+        "assassin": "刺客",
+        "marksman": "射手",
+        "support": "輔助"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
     "description": "League of Data Base 是一個由社群共同打造的平台，提供 League of Legends 的詳細資訊、數值與深度分析。快速、可靠，並隨時保持最新。"

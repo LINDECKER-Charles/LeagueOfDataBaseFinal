@@ -251,6 +251,18 @@
     },
     "detail": "Details ansehen"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "Kämpfer",
+        "tank": "Tank",
+        "mage": "Magier",
+        "assassin": "Assassine",
+        "marksman": "Schütze",
+        "support": "Supporter"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
     "description": "League of Data Base ist eine von der Community getragene Plattform, die detaillierte Informationen, Statistiken und Einblicke zu League of Legends bietet. Schnell, zuverlässig und immer aktuell."

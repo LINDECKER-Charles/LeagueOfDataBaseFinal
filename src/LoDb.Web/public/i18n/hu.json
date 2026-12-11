@@ -251,6 +251,18 @@
     },
     "detail": "Részletek megtekintése"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "Harcos",
+        "tank": "Tank",
+        "mage": "Mágus",
+        "assassin": "Orgyilkos",
+        "marksman": "Lövész",
+        "support": "Támogató"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
     "description": "A League of Data Base egy közösség által vezérelt platform, amely részletes információkat, statisztikákat és elemzéseket nyújt a League of Legendsről. Gyors, megbízható és mindig naprakész."

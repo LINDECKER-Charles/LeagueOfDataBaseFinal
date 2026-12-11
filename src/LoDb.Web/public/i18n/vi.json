@@ -251,6 +251,18 @@
     },
     "detail": "Xem chi tiết"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "Đấu Sĩ",
+        "tank": "Đỡ Đòn",
+        "mage": "Pháp Sư",
+        "assassin": "Sát Thủ",
+        "marksman": "Xạ Thủ",
+        "support": "Hỗ Trợ"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
     "description": "League of Data Base là nền tảng do cộng đồng xây dựng, cung cấp thông tin chi tiết, chỉ số và thông tin chuyên sâu về League of Legends. Nhanh chóng, đáng tin cậy và luôn được cập nhật."

@@ -251,6 +251,18 @@
     },
     "detail": "ดูรายละเอียด"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "ดาเมจกึ่งแทงค์",
+        "tank": "แทงค์",
+        "mage": "นักเวทย์",
+        "assassin": "มือสังหาร",
+        "marksman": "เอดี ยิงไกล",
+        "support": "ซัพพอร์ต"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
     "description": "League of Data Base เป็นแพลตฟอร์มที่ขับเคลื่อนโดยชุมชน ให้ข้อมูลโดยละเอียด สถิติ และข้อมูลเชิงลึกเกี่ยวกับ League of Legends รวดเร็ว เชื่อถือได้ และอัปเดตอยู่เสมอ"

@@ -251,6 +251,18 @@
     },
     "detail": "詳細を見る"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "ファイター",
+        "tank": "タンク",
+        "mage": "メイジ",
+        "assassin": "アサシン",
+        "marksman": "マークスマン",
+        "support": "サポート"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
     "description": "League of Data Baseは、League of Legendsに関する詳細な情報、ステータス、分析を提供するコミュニティ主導のプラットフォームです。高速で信頼性が高く、常に最新の情報をお届けします。"
