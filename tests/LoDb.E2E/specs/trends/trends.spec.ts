@@ -36,10 +36,16 @@ test('ranks a public build under its filters', async ({
   expect(JSON.stringify(itemList)).toContain(`/b/${build.shareToken}`);
 });
 
-// A crawler that obeys robots.txt (`Disallow: /api/`) hydrates the page without the API: the
-// server's answer stands in for the browser's, and the page stays the one the server rendered.
-test('stays indexable for a browser that cannot reach the API', async ({ page }) => {
-  await page.route('**/api/**', (route) => route.abort());
+// A crawler that obeys robots.txt (`Disallow: /api/`) never gets the trends, an answer the
+// transfer cache leaves out (`no-store`): the server's stands in for the browser's, and the
+// page stays the one the server rendered. Only that request is cut: here the server keys its
+// transfer cache by an origin without the port (pieges.md), so the browser asks again for the
+// answers a crawler in production reads from the page.
+test('stays indexable for a browser the trends never reach', async ({ page }) => {
+  await page.route(
+    (url) => url.pathname === '/api/trends',
+    (route) => route.abort(),
+  );
 
   await page.goto('/en/trends');
   await page.waitForLoadState('networkidle');

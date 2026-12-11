@@ -75,9 +75,14 @@ test('makes a profile public, previews it and shows it to anyone', async ({
     expect(response.headers()['x-robots-tag'] ?? '').not.toContain('noindex');
   });
 
-  // A crawler that obeys robots.txt (`Disallow: /api/`) hydrates the card without the API.
-  await test.step('keeps the card indexable for a browser that cannot reach the API', async () => {
-    await crawler.route('**/api/**', (route) => route.abort());
+  // A crawler that obeys robots.txt (`Disallow: /api/`) never gets the profile (`no-store`).
+  // Only that request is cut, as in trends.spec.ts: the other answers come from the page in
+  // production, not here.
+  await test.step('keeps the card indexable for a browser the profile never reaches', async () => {
+    await crawler.route(
+      (url) => url.pathname === `/api/profiles/${account.username}`,
+      (route) => route.abort(),
+    );
     await crawler.goto(publicPath);
     await crawler.waitForLoadState('networkidle');
 
