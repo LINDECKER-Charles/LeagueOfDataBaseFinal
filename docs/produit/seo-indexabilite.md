@@ -124,7 +124,7 @@ résultats s'écrivent dans la spécification et dans l'amendement de l'ADR 0005
 | 2026-10-21/22 | SSR dédié et régulateur de la passe, file de la demande, vitesse réglable | ADR 0011, amendements | Oui |
 | **2026-10-22** | **Une page indexée par état** : un ouvreur indexé par état d'entité, une page par patch, sitemaps des versions passées, pages révisables | ADR 0005, 0003 et 0011, am. 10-22 ; [spécification](seo-une-page-par-etat.md) | **Oui** : en prod depuis le 2026-10-22 |
 | 2026-10-22, 16:55 UTC | Bascule de la prod sur la règle par état (PR #102, `9b94ddec`), epoch 2 servie | [spécification](seo-une-page-par-etat.md), § 12 | — |
-| 2026-12-11 | Index des sitemaps : l'historique de chaque langue (`history-{n}.xml`) à la place d'un fichier par version passée ; `/sitemaps/` à `10r/s`, rafale `50` | ADR 0005, am. 12-11 ; [spécification](seo-une-page-par-etat.md), § 12.6 | À son déploiement |
+| 2026-12-11 | Index des sitemaps : l'historique de chaque langue (`history-{n}.xml`) à la place d'un fichier par version passée ; `/sitemaps/` à `10r/s`, rafale `50` | ADR 0005, am. 12-11 ; [spécification](seo-une-page-par-etat.md), § 12.6 | Oui : en prod depuis le 2026-12-11 (PR #167) |
 
 Diagnostic de la désindexation d'août et demande du 2026-10-14 :
 [`seo-anciens-patchs.md`](seo-anciens-patchs.md).
