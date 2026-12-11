@@ -18,6 +18,9 @@ internal static class SitemapXml
 {
     public const string ContentType = "application/xml; charset=utf-8";
 
+    /// <summary>The most URLs one <c>urlset</c> may list, by the protocol.</summary>
+    public const int MaxUrls = 50_000;
+
     private const string Namespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
 
     // W3C Datetime in UTC, the form the protocol recommends.
