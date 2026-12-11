@@ -68,7 +68,7 @@ function descriptionOf(
     context: { ...CONTEXT, locale },
     details: { ...DETAILS, profile: { ...CARD, ...card } },
   };
-  return fitDescription(itemDescriptionsOf(entry, textsOf(locale), name), null);
+  return fitDescription(itemDescriptionsOf(entry, textsOf(locale), name), []);
 }
 
 describe('itemDescriptionsOf', () => {
