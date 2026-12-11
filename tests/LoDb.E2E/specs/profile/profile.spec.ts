@@ -79,13 +79,18 @@ test('makes a profile public, previews it and shows it to anyone', async ({
   // Only that request is cut, as in trends.spec.ts: the other answers come from the page in
   // production, not here.
   await test.step('keeps the card indexable for a browser the profile never reaches', async () => {
+    let cut = 0;
     await crawler.route(
       (url) => url.pathname === `/api/profiles/${account.username}`,
-      (route) => route.abort(),
+      (route) => {
+        cut += 1;
+        return route.abort();
+      },
     );
     await crawler.goto(publicPath);
     await crawler.waitForLoadState('networkidle');
 
+    expect(cut).toBeGreaterThan(0);
     const head = await readHead(crawler);
     expect(head.robots).toBe('index, follow');
     expect(head.canonicals.map((href) => new URL(href).pathname)).toEqual([publicPath]);

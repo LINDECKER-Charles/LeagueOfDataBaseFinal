@@ -42,15 +42,20 @@ test('ranks a public build under its filters', async ({
 // transfer cache by an origin without the port (pieges.md), so the browser asks again for the
 // answers a crawler in production reads from the page.
 test('stays indexable for a browser the trends never reach', async ({ page }) => {
+  let cut = 0;
   await page.route(
     (url) => url.pathname === '/api/trends',
-    (route) => route.abort(),
+    (route) => {
+      cut += 1;
+      return route.abort();
+    },
   );
 
   await page.goto('/en/trends');
   await page.waitForLoadState('networkidle');
   await hydrated(page.locator('lodb-trend-filters'));
 
+  expect(cut).toBeGreaterThan(0);
   const head = await readHead(page);
   expect(head.robots).toBe('index, follow');
   expect(head.canonicals.map((href) => new URL(href).pathname)).toEqual(['/en/trends']);
