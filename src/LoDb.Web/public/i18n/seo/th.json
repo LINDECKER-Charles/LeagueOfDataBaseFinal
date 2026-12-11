@@ -3,69 +3,74 @@
   "state_range_suffix": "(แพตช์ {{ first }} ถึง {{ last }})",
   "home": {
     "title": "League Of Data Base — สารานุกรม League of Legends",
-    "description": "แชมเปี้ยน ไอเทม รูน และเวทอัญเชิญของ League of Legends สำหรับแพตช์ {{ version }} — ค่าสถานะ สกิล และรายละเอียดใน 21 ภาษา"
+    "description": "ฐานข้อมูล League of Legends (LoL): แชมเปี้ยน ไอเทม รูน และเวทอัญเชิญของแพตช์ {{ version }} และทุกแพตช์ที่ผ่านมา พร้อมการเปลี่ยนแปลง ใน 21 ภาษา"
   },
   "champion": {
     "list": {
       "title": "แชมเปี้ยน League of Legends",
-      "description": "แชมเปี้ยน League of Legends ทั้ง {{ count }} ตัว พร้อมบทบาท สกิล และเรื่องราว — ข้อมูลจากแพตช์ {{ version }}"
+      "description": "แชมเปี้ยน League of Legends ทั้ง {{ count }} ตัว พร้อมบทบาท สกิล ค่าสถานะพื้นฐาน สกิน และเรื่องราว กรองตามบทบาทและทรัพยากรได้ — ข้อมูลจากแพตช์ {{ version }}"
     },
     "detail": {
       "title": "{{ name }} แชมเปี้ยน LoL",
-      "description": "{{ name }} ใน League of Legends: สกิล สกิน เรื่องราว และเคล็ดลับ อัปเดตสำหรับแพตช์ {{ version }}"
+      "description": "{{ name }}, {{ title }} ({{ roles }}): สกิล สกิน เรื่องราว ค่าสถานะ และการปรับบาลานซ์ของแชมเปี้ยน League of Legends ตัวนี้ แพตช์ {{ version }}",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}) แชมเปี้ยน League of Legends สกิล: {{ abilities }} พร้อมสกิน เรื่องราว และเคล็ดลับ แพตช์ {{ version }}",
+      "description_short": "{{ name }} แชมเปี้ยน League of Legends: สกิล สกิน เรื่องราว และเคล็ดลับในแพตช์ {{ version }}"
     }
   },
   "item": {
     "list": {
       "title": "ไอเทม League of Legends",
-      "description": "ไอเทม League of Legends ทั้ง {{ count }} ชิ้น พร้อมราคา ค่าสถานะ และสูตรผสม — ข้อมูลจากแพตช์ {{ version }}"
+      "description": "ไอเทม League of Legends ทั้ง {{ count }} ชิ้น พร้อมราคา ค่าสถานะ สูตรผสม และการอัปเกรด กรองตามหมวดหมู่และแผนที่ได้ — ข้อมูลจากแพตช์ {{ version }}"
     },
     "detail": {
       "title": "{{ name }} ไอเทม LoL",
-      "description": "{{ name }} ใน League of Legends: ค่าสถานะ ราคา สูตรผสม และการอัปเกรด อัปเดตสำหรับแพตช์ {{ version }}",
-      "description_priced": "{{ name }} ใน League of Legends ราคา {{ gold }} ทอง: เอฟเฟกต์ สูตรผสม และการอัปเกรด อัปเดตสำหรับแพตช์ {{ version }}",
-      "description_stats": "{{ name }} ใน League of Legends: {{ stats }} เอฟเฟกต์ สูตรผสม และการอัปเกรด อัปเดตสำหรับแพตช์ {{ version }}",
-      "description_full": "{{ name }} ใน League of Legends: {{ stats }} ราคา {{ gold }} ทอง สูตรผสมและการอัปเกรด อัปเดตสำหรับแพตช์ {{ version }}",
+      "description": "{{ name }} ไอเทม League of Legends: ความสามารถ ค่าสถานะ ราคา สูตรผสม การอัปเกรด และการเปลี่ยนแปลงในแต่ละแพตช์ — ข้อมูลจากแพตช์ {{ version }}",
+      "description_priced": "{{ name }} ไอเทม League of Legends ราคา {{ gold }} ทอง: ความสามารถ สูตรผสม การอัปเกรด และการเปลี่ยนแปลงในแต่ละแพตช์ — ข้อมูลจากแพตช์ {{ version }}",
+      "description_stats": "{{ name }} ไอเทม League of Legends: {{ stats }} ความสามารถ สูตรผสม การอัปเกรด และการเปลี่ยนแปลง — แพตช์ {{ version }}",
+      "description_full": "{{ name }} ไอเทม League of Legends: {{ stats }} ราคา {{ gold }} ทอง สูตรผสม การอัปเกรด และการเปลี่ยนแปลง — แพตช์ {{ version }}",
+      "description_short": "{{ name }} ไอเทม League of Legends: ค่าสถานะ ราคา และสูตรผสมในแพตช์ {{ version }}",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "รูน League of Legends",
-      "description": "สายรูน League of Legends ทั้ง {{ count }} สาย พร้อมรูนหลักและรูนรองครบทุกตัว — ข้อมูลจากแพตช์ {{ version }}"
+      "description": "สายรูน League of Legends ทั้ง {{ count }} สาย พร้อมรูนหลักและรูนรองทุกตัว เอฟเฟกต์ และการเปลี่ยนแปลงในแต่ละแพตช์ — ข้อมูลจากแพตช์ {{ version }}"
     },
     "detail": {
       "title": "{{ name }} สายรูน LoL",
-      "description": "สายรูน {{ name }} ใน League of Legends: รูนหลัก ช่องรูน และเอฟเฟกต์ อัปเดตสำหรับแพตช์ {{ version }}"
+      "description": "{{ name }} สายรูน League of Legends: รูนหลัก รูนรอง ช่องรูน เอฟเฟกต์ และการเปลี่ยนแปลงในแต่ละแพตช์ ข้อมูลจากแพตช์ {{ version }}",
+      "description_keystones": "{{ name }} สายรูน League of Legends รูนหลัก: {{ keystones }} พร้อมทุกรูนและเอฟเฟกต์ — แพตช์ {{ version }}"
     }
   },
   "summoner": {
     "list": {
       "title": "เวทอัญเชิญ League of Legends",
-      "description": "เวทอัญเชิญ League of Legends ทั้ง {{ count }} เวท พร้อมคูลดาวน์และเอฟเฟกต์ — ข้อมูลจากแพตช์ {{ version }}"
+      "description": "เวทอัญเชิญ League of Legends ทั้ง {{ count }} เวท พร้อมเอฟเฟกต์ คูลดาวน์ ระยะ เลเวลที่ปลดล็อก และโหมดเกม — ข้อมูลจากแพตช์ {{ version }}"
     },
     "detail": {
       "title": "{{ name }} เวทอัญเชิญ LoL",
-      "description": "เวทอัญเชิญ {{ name }} ใน League of Legends: คูลดาวน์และเอฟเฟกต์ อัปเดตสำหรับแพตช์ {{ version }}",
-      "description_unlocked": "เวทอัญเชิญ {{ name }} ใน League of Legends ปลดล็อกที่เลเวลผู้อัญเชิญ {{ level }}: คูลดาวน์และเอฟเฟกต์ อัปเดตสำหรับแพตช์ {{ version }}"
+      "description": "เวทอัญเชิญ {{ name }} ของ League of Legends: เอฟเฟกต์ คูลดาวน์ ระยะ โหมดเกม และการเปลี่ยนแปลงในแต่ละแพตช์ — ข้อมูลจากแพตช์ {{ version }}",
+      "description_unlocked": "เวทอัญเชิญ {{ name }} ของ League of Legends ปลดล็อกที่เลเวลผู้อัญเชิญ {{ level }}: เอฟเฟกต์ คูลดาวน์ ระยะ โหมดเกม และการเปลี่ยนแปลงในแต่ละแพตช์ — แพตช์ {{ version }}",
+      "description_short": "เวทอัญเชิญ {{ name }} ของ League of Legends: เอฟเฟกต์และคูลดาวน์ในแพตช์ {{ version }}"
     }
   },
   "donate": {
     "title": "สนับสนุนโปรเจกต์",
-    "description": "ช่วยให้ League Of Data Base ฟรีและรวดเร็วต่อไป — สนับสนุนโปรเจกต์ด้วยการบริจาค"
+    "description": "สนับสนุน League Of Data Base: เงินบริจาคช่วยจ่ายค่าโฮสติ้ง ทำให้สารานุกรม League of Legends นี้เร็ว ฟรี และไม่มีโฆษณา โดยไม่มีสิทธิพิเศษในเกม"
   },
   "legal": {
     "notice": {
-      "description": "ประกาศทางกฎหมายของ League Of Data Base: ผู้จัดทำ โฮสติ้ง และช่องทางติดต่อ"
+      "description": "ประกาศทางกฎหมายของ League Of Data Base: ผู้จัดทำสารานุกรม League of Legends ที่ไม่เป็นทางการนี้ โฮสติ้ง ข้อสงวนสิทธิ์ของ Riot Games และช่องทางติดต่อ"
     },
     "privacy": {
-      "description": "นโยบายความเป็นส่วนตัวของ League Of Data Base: ข้อมูลที่ประมวลผล วัตถุประสงค์ และสิทธิ์ของคุณ"
+      "description": "นโยบายความเป็นส่วนตัวของ League Of Data Base: ข้อมูลส่วนบุคคลที่สารานุกรม League of Legends นี้ประมวลผล วัตถุประสงค์ ระยะเวลาเก็บ และสิทธิ์ของคุณ"
     },
     "terms": {
-      "description": "ข้อกำหนดการใช้งานของ League Of Data Base"
+      "description": "ข้อกำหนดการใช้งานของ League Of Data Base สารานุกรม League of Legends ที่ไม่เป็นทางการ: การเข้าชมฟรี บัญชี บิลด์และเนื้อหาที่แชร์ การบริจาค ความรับผิด"
     },
     "cookies": {
-      "description": "นโยบายคุกกี้ของ League Of Data Base: คุกกี้ที่ใช้และวิธีจัดการ"
+      "description": "นโยบายคุกกี้ของ League Of Data Base: ไม่มีคุกกี้โฆษณาหรือติดตาม ใช้เฉพาะคุกกี้ของเว็บไซต์เองที่จำเป็น พร้อมหน้าที่ของแต่ละตัวและวิธีจัดการ"
     }
   },
   "error": {
@@ -86,7 +91,7 @@
   },
   "trends": {
     "title": "บิลด์ LoL ยอดนิยม",
-    "description": "บิลด์สาธารณะของ League of Legends จัดอันดับตามโหวตของคอมมูนิตี้ — กรองตามแชมเปี้ยนและโหมดเกม"
+    "description": "บิลด์สาธารณะของ League of Legends จัดอันดับตามโหวตของคอมมูนิตี้ พร้อมไอเทม รูน และเวทอัญเชิญ — กรองตามแชมเปี้ยนและโหมดเกมได้"
   },
   "about": {
     "title": "เกี่ยวกับโปรเจกต์",

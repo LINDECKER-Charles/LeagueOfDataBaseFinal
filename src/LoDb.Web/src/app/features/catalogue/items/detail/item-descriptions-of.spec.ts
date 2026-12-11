@@ -4,7 +4,8 @@ import type { PageContext } from '../../../../core/context/page-context';
 import { ROOT_CATALOGUES } from '../../../../core/testing/root-catalogues';
 import { SEO_CATALOGUES } from '../../../../core/testing/seo-catalogues';
 import type { CatalogueTexts } from '../../shared/codex/head/catalogue-texts';
-import { itemDescriptionOf } from './item-description-of';
+import { fitDescription } from '../../shared/codex/head/fit-description';
+import { itemDescriptionsOf } from './item-descriptions-of';
 import { detailStateOf } from '../../../../core/testing/detail-state-of';
 
 const MAX_LENGTH = 160;
@@ -67,15 +68,32 @@ function descriptionOf(
     context: { ...CONTEXT, locale },
     details: { ...DETAILS, profile: { ...CARD, ...card } },
   };
-  return itemDescriptionOf(entry, textsOf(locale), name);
+  return fitDescription(itemDescriptionsOf(entry, textsOf(locale), name), null);
 }
 
-describe('itemDescriptionOf', () => {
+describe('itemDescriptionsOf', () => {
   it('states the price and the first three stats as the page shows them', () => {
     expect(descriptionOf({})).toBe(
-      'Trinity Force in League of Legends: +36 Attack damage, +30 % Attack speed, and +333 ' +
-        'Health for 3333 gold. Recipe and upgrades, up to date for patch 16.20.1.',
+      'Trinity Force, League of Legends item: +36 Attack damage, +30 % Attack speed, and +333 ' +
+        'Health for 3333 gold. Recipe, upgrades and changes, patch 16.20.1.',
     );
+  });
+
+  it('offers fewer stats, then the price alone, then the name alone', () => {
+    const entry = { context: CONTEXT, details: DETAILS };
+    const descriptions = itemDescriptionsOf(entry, textsOf('en'), CARD.name);
+
+    const item = 'Trinity Force, League of Legends item';
+    const tail = 'for 3333 gold. Recipe, upgrades and changes, patch 16.20.1.';
+
+    expect(descriptions).toEqual([
+      `${item}: +36 Attack damage, +30 % Attack speed, and +333 Health ${tail}`,
+      `${item}: +36 Attack damage and +30 % Attack speed ${tail}`,
+      `${item}: +36 Attack damage ${tail}`,
+      `${item} for 3333 gold: what it does, its recipe, upgrades and changes across patches — ` +
+        'data from patch 16.20.1.',
+      `${item}: stats, cost and recipe in patch 16.20.1.`,
+    ]);
   });
 
   it('names fewer stats when all of them would run past what a result page shows', () => {
@@ -86,29 +104,29 @@ describe('itemDescriptionOf', () => {
 
     expect(description.length).toBeLessThanOrEqual(MAX_LENGTH);
     expect(description).toBe(
-      'Mercurial Scimitar (LoL Classic) in League of Legends: +36 Attack damage for 3333 gold. ' +
-        'Recipe and upgrades, up to date for patch 16.20.1.',
+      'Mercurial Scimitar (LoL Classic), League of Legends item: +36 Attack damage and +30 % ' +
+        'Attack speed for 3333 gold. Recipe, upgrades and changes, patch 16.20.1.',
     );
   });
 
   it('states no price for an item that cannot be bought', () => {
     expect(descriptionOf({ gold: NOT_FOR_SALE, stats: CARD.stats.slice(1, 2) })).toBe(
-      'Trinity Force in League of Legends: +30 % Attack speed — effects, recipe and upgrades, ' +
-        'up to date for patch 16.20.1.',
+      'Trinity Force, League of Legends item: +30 % Attack speed. Effects, recipe, upgrades and ' +
+        'changes, patch 16.20.1.',
     );
   });
 
   it('states the price alone for an item without a stat block, such as a consumable', () => {
     expect(descriptionOf({ name: 'Elixir of Sorcery', consumable: true, stats: [] })).toBe(
-      'Elixir of Sorcery in League of Legends costs 3333 gold: what it does, its recipe and ' +
-        'upgrades, up to date for patch 16.20.1.',
+      'Elixir of Sorcery, League of Legends item for 3333 gold: what it does, its recipe, ' +
+        'upgrades and changes across patches — data from patch 16.20.1.',
     );
   });
 
   it('keeps the plain description for an item with neither a price nor stats', () => {
     expect(descriptionOf({ name: 'Poro-Snax', gold: NOT_FOR_SALE, stats: [] })).toBe(
-      'Poro-Snax in League of Legends: stats, cost, recipe and upgrades, up to date for patch ' +
-        '16.20.1.',
+      'Poro-Snax, League of Legends item: what it does, its stats, cost, recipe, upgrades and ' +
+        'changes across patches — data from patch 16.20.1.',
     );
   });
 

@@ -3,69 +3,74 @@
   "state_range_suffix": "(bản {{ first }} đến {{ last }})",
   "home": {
     "title": "League Of Data Base — bách khoa toàn thư Liên Minh Huyền Thoại",
-    "description": "Tướng, trang bị, ngọc bổ trợ và phép bổ trợ Liên Minh Huyền Thoại cho phiên bản {{ version }} — chỉ số, kỹ năng và chi tiết bằng 21 ngôn ngữ."
+    "description": "Cơ sở dữ liệu Liên Minh Huyền Thoại: tướng, trang bị, ngọc bổ trợ và phép bổ trợ của phiên bản {{ version }} và mọi phiên bản trước, 21 ngôn ngữ, kèm thay đổi."
   },
   "champion": {
     "list": {
       "title": "Danh sách tướng Liên Minh Huyền Thoại",
-      "description": "Toàn bộ {{ count }} tướng Liên Minh Huyền Thoại với vai trò, kỹ năng và cốt truyện — dữ liệu phiên bản {{ version }}."
+      "description": "Toàn bộ {{ count }} tướng Liên Minh Huyền Thoại với vai trò, kỹ năng, chỉ số cơ bản, trang phục, cốt truyện, lọc theo vai trò và tài nguyên — dữ liệu phiên bản {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, tướng LMHT",
-      "description": "{{ name }} trong Liên Minh Huyền Thoại: kỹ năng, trang phục, cốt truyện và mẹo chơi, cập nhật cho phiên bản {{ version }}."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): kỹ năng, trang phục, cốt truyện, chỉ số và thay đổi cân bằng của tướng Liên Minh Huyền Thoại này, phiên bản {{ version }}.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), tướng Liên Minh Huyền Thoại. Kỹ năng: {{ abilities }}. Trang phục, cốt truyện và mẹo chơi, phiên bản {{ version }}.",
+      "description_short": "{{ name }}, tướng Liên Minh Huyền Thoại: kỹ năng, trang phục, cốt truyện, mẹo chơi ở phiên bản {{ version }}."
     }
   },
   "item": {
     "list": {
       "title": "Danh sách trang bị Liên Minh Huyền Thoại",
-      "description": "Toàn bộ {{ count }} trang bị Liên Minh Huyền Thoại với giá, chỉ số và công thức ghép — dữ liệu phiên bản {{ version }}."
+      "description": "Toàn bộ {{ count }} trang bị Liên Minh Huyền Thoại với giá, chỉ số, công thức ghép và nâng cấp, lọc theo loại và bản đồ — dữ liệu phiên bản {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, trang bị LMHT",
-      "description": "{{ name }} trong Liên Minh Huyền Thoại: chỉ số, giá, công thức ghép và nâng cấp, cập nhật cho phiên bản {{ version }}.",
-      "description_priced": "{{ name }} trong Liên Minh Huyền Thoại có giá {{ gold }} vàng: hiệu ứng, công thức ghép và nâng cấp, cập nhật cho phiên bản {{ version }}.",
-      "description_stats": "{{ name }} trong Liên Minh Huyền Thoại: {{ stats }} — hiệu ứng, công thức ghép và nâng cấp, cập nhật cho phiên bản {{ version }}.",
-      "description_full": "{{ name }} trong Liên Minh Huyền Thoại: {{ stats }}, giá {{ gold }} vàng. Công thức ghép và nâng cấp, cập nhật phiên bản {{ version }}.",
+      "description": "{{ name }}, trang bị Liên Minh Huyền Thoại: tác dụng, chỉ số, giá, công thức ghép, nâng cấp và thay đổi qua các phiên bản — dữ liệu phiên bản {{ version }}.",
+      "description_priced": "{{ name }}, trang bị Liên Minh Huyền Thoại giá {{ gold }} vàng: tác dụng, công thức ghép, nâng cấp và thay đổi qua các phiên bản — dữ liệu phiên bản {{ version }}.",
+      "description_stats": "{{ name }}, trang bị Liên Minh Huyền Thoại: {{ stats }}. Hiệu ứng, công thức ghép, nâng cấp và thay đổi — bản {{ version }}.",
+      "description_full": "{{ name }}, trang bị Liên Minh Huyền Thoại: {{ stats }}, giá {{ gold }} vàng. Công thức ghép, nâng cấp, thay đổi — bản {{ version }}.",
+      "description_short": "{{ name }}, trang bị Liên Minh Huyền Thoại: chỉ số, giá và công thức ghép ở phiên bản {{ version }}.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "Danh sách ngọc bổ trợ Liên Minh Huyền Thoại",
-      "description": "{{ count }} nhánh ngọc bổ trợ Liên Minh Huyền Thoại với đầy đủ ngọc siêu cấp và ngọc phụ — dữ liệu phiên bản {{ version }}."
+      "description": "{{ count }} nhánh ngọc bổ trợ Liên Minh Huyền Thoại với mọi ngọc siêu cấp và ngọc phụ, hiệu ứng và thay đổi qua các phiên bản — dữ liệu phiên bản {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, nhánh ngọc LMHT",
-      "description": "Nhánh ngọc {{ name }} trong Liên Minh Huyền Thoại: ngọc siêu cấp, ô ngọc và hiệu ứng, cập nhật cho phiên bản {{ version }}."
+      "description": "{{ name }}, nhánh ngọc bổ trợ Liên Minh Huyền Thoại: ngọc siêu cấp, ngọc phụ, ô ngọc và hiệu ứng ở phiên bản {{ version }}.",
+      "description_keystones": "{{ name }}, nhánh ngọc bổ trợ Liên Minh Huyền Thoại. Ngọc siêu cấp: {{ keystones }}. Mọi ngọc và hiệu ứng của chúng — phiên bản {{ version }}."
     }
   },
   "summoner": {
     "list": {
       "title": "Danh sách phép bổ trợ Liên Minh Huyền Thoại",
-      "description": "Toàn bộ {{ count }} phép bổ trợ Liên Minh Huyền Thoại với thời gian hồi và hiệu ứng — dữ liệu phiên bản {{ version }}."
+      "description": "Toàn bộ {{ count }} phép bổ trợ Liên Minh Huyền Thoại với hiệu ứng, thời gian hồi, tầm xa, cấp mở khóa và chế độ chơi — dữ liệu phiên bản {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, phép bổ trợ LMHT",
-      "description": "Phép bổ trợ {{ name }} trong Liên Minh Huyền Thoại: thời gian hồi và hiệu ứng, cập nhật cho phiên bản {{ version }}.",
-      "description_unlocked": "Phép bổ trợ {{ name }} trong Liên Minh Huyền Thoại, mở khóa ở cấp người triệu hồi {{ level }}: thời gian hồi và hiệu ứng, cập nhật cho phiên bản {{ version }}."
+      "description": "{{ name }}, phép bổ trợ Liên Minh Huyền Thoại: hiệu ứng, thời gian hồi, tầm xa, chế độ chơi và thay đổi qua các phiên bản — dữ liệu phiên bản {{ version }}.",
+      "description_unlocked": "{{ name }}, phép bổ trợ Liên Minh Huyền Thoại mở khóa ở cấp người triệu hồi {{ level }}: hiệu ứng, thời gian hồi, tầm xa, chế độ chơi, thay đổi — phiên bản {{ version }}.",
+      "description_short": "{{ name }}, phép bổ trợ Liên Minh Huyền Thoại: hiệu ứng và thời gian hồi ở phiên bản {{ version }}."
     }
   },
   "donate": {
     "title": "Ủng hộ dự án",
-    "description": "Giúp League Of Data Base luôn miễn phí và nhanh chóng — ủng hộ dự án bằng một khoản quyên góp."
+    "description": "Ủng hộ League Of Data Base: quyên góp trả phí lưu trữ, giữ bách khoa Liên Minh Huyền Thoại nhanh, miễn phí, không quảng cáo, không đặc quyền trong game."
   },
   "legal": {
     "notice": {
-      "description": "Thông tin pháp lý của League Of Data Base: đơn vị phát hành, lưu trữ và liên hệ."
+      "description": "Thông tin pháp lý của League Of Data Base: đơn vị phát hành bách khoa toàn thư Liên Minh Huyền Thoại không chính thức, lưu trữ, miễn trừ Riot Games, liên hệ."
     },
     "privacy": {
-      "description": "Chính sách quyền riêng tư của League Of Data Base: dữ liệu xử lý, mục đích và quyền của bạn."
+      "description": "Chính sách quyền riêng tư của League Of Data Base: bách khoa toàn thư Liên Minh Huyền Thoại này xử lý dữ liệu cá nhân nào, mục đích, thời hạn và quyền của bạn."
     },
     "terms": {
-      "description": "Điều khoản sử dụng của League Of Data Base."
+      "description": "Điều khoản sử dụng của League Of Data Base, bách khoa toàn thư Liên Minh Huyền Thoại không chính thức: duyệt miễn phí, tài khoản, build, quyên góp, trách nhiệm."
     },
     "cookies": {
-      "description": "Chính sách cookie của League Of Data Base: cookie nào được dùng và cách quản lý."
+      "description": "Chính sách cookie của League Of Data Base: không cookie quảng cáo hay theo dõi, chỉ cookie bên thứ nhất mà trang cần, chức năng của từng loại và cách quản lý."
     }
   },
   "error": {
@@ -86,7 +91,7 @@
   },
   "trends": {
     "title": "Build LoL thịnh hành",
-    "description": "Các build công khai của League of Legends xếp hạng theo bình chọn của cộng đồng — lọc theo tướng và chế độ chơi."
+    "description": "Các build công khai của Liên Minh Huyền Thoại xếp hạng theo bình chọn của cộng đồng, kèm trang bị, ngọc bổ trợ và phép bổ trợ — lọc theo tướng và chế độ chơi."
   },
   "about": {
     "title": "Giới thiệu dự án",

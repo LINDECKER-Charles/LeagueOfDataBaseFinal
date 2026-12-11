@@ -73,10 +73,12 @@ function nodesOf(page: SeoPage): unknown[] {
 }
 
 describe('championSeo', () => {
-  it('names the champion and the version in the texts of the seo scope', () => {
+  it('names the champion, its title, its roles and the version in the texts of the seo scope', () => {
     expect(championSeo({ context: CONTEXT, details: DETAILS }, translate)).toMatchObject({
       title: 'seo.champion.detail.title {"name":"Annie"}',
-      description: 'seo.champion.detail.description {"name":"Annie","version":"16.19.1"}',
+      description:
+        'seo.champion.detail.description {"name":"Annie","title":"the Dark Child",' +
+        '"roles":"facet.champion.roles.mage","version":"16.19.1"}',
       locale: 'en',
       image: {
         url: 'splash.jpg',
@@ -97,7 +99,7 @@ describe('championSeo', () => {
   });
 
   // The opener of a closed state: the page search engines index for that run of patches.
-  it('names the run of patches of the closed state it opens, and what its patch changed', () => {
+  it('names the run of patches of the closed state it opens, then what its patch changed', () => {
     const opener = { version: '15.14.1', path: 'champions/Annie' };
     const state = {
       openerVersion: '15.14.1',
@@ -119,7 +121,7 @@ describe('championSeo', () => {
       titlePatches: { first: '15.14.1', last: '15.16.1' },
       description:
         'seo.state.summary_new {"version":"15.14.1"} ' +
-        'seo.champion.detail.description {"name":"Annie","version":"15.14.1"}',
+        'seo.champion.detail.description_short {"name":"Annie","version":"15.14.1"}',
     });
   });
 

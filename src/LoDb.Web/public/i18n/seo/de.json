@@ -3,69 +3,74 @@
   "state_range_suffix": "(Patches {{ first }} bis {{ last }})",
   "home": {
     "title": "League Of Data Base — die League-of-Legends-Enzyklopädie",
-    "description": "Champions, Gegenstände, Runen und Beschwörerzauber von League of Legends für Patch {{ version }} — Werte, Fähigkeiten und Details in 21 Sprachen."
+    "description": "League-of-Legends-Datenbank (LoL): Champions, Gegenstände, Runen und Beschwörerzauber aus Patch {{ version }} und allen früheren, in 21 Sprachen, mit Änderungen."
   },
   "champion": {
     "list": {
       "title": "League-of-Legends-Champions",
-      "description": "Alle {{ count }} Champions von League of Legends mit Rollen, Fähigkeiten und Hintergrundgeschichte — Daten aus Patch {{ version }}."
+      "description": "Alle Champions von League of Legends ({{ count }}) mit Rollen, Fähigkeiten, Grundwerten, Skins und Geschichte, filterbar nach Rolle und Ressource — Patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, LoL-Champion",
-      "description": "{{ name }} in League of Legends: Fähigkeiten, Skins, Geschichte und Tipps, aktuell für Patch {{ version }}."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): Fähigkeiten, Skins, Geschichte, Werte und Balance-Änderungen dieses League-of-Legends-Champions, Patch {{ version }}.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), Champion in League of Legends. Fähigkeiten: {{ abilities }}. Skins, Hintergrundgeschichte und Tipps, Patch {{ version }}.",
+      "description_short": "{{ name }}, Champion in League of Legends: Fähigkeiten, Skins, Geschichte, Tipps, Patch {{ version }}."
     }
   },
   "item": {
     "list": {
       "title": "League-of-Legends-Gegenstände",
-      "description": "Alle {{ count }} Gegenstände von League of Legends mit Kosten, Werten und Rezepten — Daten aus Patch {{ version }}."
+      "description": "Alle Gegenstände von League of Legends ({{ count }}) mit Kosten, Werten, Rezept und Ausbaustufen, filterbar nach Kategorie und Karte — Daten aus Patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, LoL-Gegenstand",
-      "description": "{{ name }} in League of Legends: Werte, Kosten, Rezept und Ausbaustufen, aktuell für Patch {{ version }}.",
-      "description_priced": "{{ name }} in League of Legends kostet {{ gold }} Gold: Effekte, Rezept und Ausbaustufen, aktuell für Patch {{ version }}.",
-      "description_stats": "{{ name }} in League of Legends: {{ stats }} — Effekte, Rezept und Ausbaustufen, aktuell für Patch {{ version }}.",
-      "description_full": "{{ name }} in League of Legends: {{ stats }} für {{ gold }} Gold. Rezept und Ausbaustufen, aktuell für Patch {{ version }}.",
+      "description": "{{ name }}, Gegenstand in League of Legends: Wirkung, Werte, Kosten, Rezept, Ausbaustufen und Änderungen über die Patches — Daten aus Patch {{ version }}.",
+      "description_priced": "{{ name }}, Gegenstand in League of Legends für {{ gold }} Gold: Wirkung, Rezept, Ausbaustufen und Änderungen über die Patches — Daten aus Patch {{ version }}.",
+      "description_stats": "{{ name }}, Gegenstand in League of Legends: {{ stats }}. Effekte, Rezept, Ausbaustufen und Änderungen — Patch {{ version }}.",
+      "description_full": "{{ name }}, Gegenstand in League of Legends: {{ stats }} für {{ gold }} Gold. Rezept, Ausbaustufen und Änderungen — Patch {{ version }}.",
+      "description_short": "{{ name }}, Gegenstand in League of Legends: Werte, Kosten und Rezept in Patch {{ version }}.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "League-of-Legends-Runen",
-      "description": "Die {{ count }} Runenpfade von League of Legends mit allen Schlüssel- und Nebenrunen — Daten aus Patch {{ version }}."
+      "description": "Die Runenpfade von League of Legends ({{ count }}) mit allen Schlüssel- und Nebenrunen, ihren Effekten und ihren Änderungen über die Patches — Daten aus Patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, LoL-Runenpfad",
-      "description": "Der Runenpfad {{ name }} in League of Legends: Schlüsselrunen, Slots und Effekte, aktuell für Patch {{ version }}."
+      "description": "{{ name }}, Runenpfad in League of Legends: Schlüsselrunen, Nebenrunen, Slots und Effekte in Patch {{ version }}.",
+      "description_keystones": "{{ name }}, Runenpfad in League of Legends. Schlüsselrunen: {{ keystones }}. Alle Runen und ihre Effekte — Patch {{ version }}."
     }
   },
   "summoner": {
     "list": {
       "title": "League-of-Legends-Beschwörerzauber",
-      "description": "Alle {{ count }} Beschwörerzauber von League of Legends mit Abklingzeiten und Effekten — Daten aus Patch {{ version }}."
+      "description": "Alle Beschwörerzauber von League of Legends ({{ count }}) mit Effekt, Abklingzeit, Reichweite, Freischaltstufe und Spielmodi — Daten aus Patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, LoL-Beschwörerzauber",
-      "description": "Der Beschwörerzauber {{ name }} in League of Legends: Abklingzeit und Effekte, aktuell für Patch {{ version }}.",
-      "description_unlocked": "Der Beschwörerzauber {{ name }} in League of Legends, freigeschaltet ab Beschwörerstufe {{ level }}: Abklingzeit und Effekte, aktuell für Patch {{ version }}."
+      "description": "{{ name }}, Beschwörerzauber in League of Legends: Effekt, Abklingzeit, Reichweite, Spielmodi und Änderungen über die Patches — Daten aus Patch {{ version }}.",
+      "description_unlocked": "{{ name }}, Beschwörerzauber in League of Legends, freigeschaltet auf Beschwörerstufe {{ level }}: Effekt, Abklingzeit, Reichweite, Spielmodi, Änderungen — Patch {{ version }}.",
+      "description_short": "{{ name }}, Beschwörerzauber in League of Legends: Effekt und Abklingzeit in Patch {{ version }}."
     }
   },
   "donate": {
     "title": "Das Projekt unterstützen",
-    "description": "Hilf mit, League Of Data Base kostenlos und schnell zu halten — unterstütze das Projekt mit einer Spende."
+    "description": "Unterstütze League Of Data Base: Eine Spende zahlt das Hosting und hält diese League-of-Legends-Enzyklopädie schnell, kostenlos und werbefrei."
   },
   "legal": {
     "notice": {
-      "description": "Impressum von League Of Data Base: Herausgeber, Hosting und Kontakt."
+      "description": "Impressum von League Of Data Base: Herausgeber dieser inoffiziellen League-of-Legends-Enzyklopädie, Hosting, Haftungsausschluss von Riot Games und Kontakt."
     },
     "privacy": {
-      "description": "Datenschutzerklärung von League Of Data Base: verarbeitete Daten, Zwecke und deine Rechte."
+      "description": "Datenschutzerklärung von League Of Data Base: welche Daten diese League-of-Legends-Enzyklopädie verarbeitet, wozu, wie lange, und deine Rechte."
     },
     "terms": {
-      "description": "Nutzungsbedingungen von League Of Data Base."
+      "description": "Nutzungsbedingungen von League Of Data Base, einer inoffiziellen League-of-Legends-Enzyklopädie: Browsen, Konten, Builds, geteilte Inhalte, Spenden, Haftung."
     },
     "cookies": {
-      "description": "Cookie-Richtlinie von League Of Data Base: verwendete Cookies und wie du sie steuerst."
+      "description": "Cookie-Richtlinie von League Of Data Base: keine Werbe- oder Tracking-Cookies, nur die notwendigen eigenen Cookies, wofür jedes dient und wie du sie verwaltest."
     }
   },
   "error": {
@@ -86,7 +91,7 @@
   },
   "trends": {
     "title": "Angesagte LoL-Builds",
-    "description": "Öffentliche League-of-Legends-Builds, sortiert nach Community-Stimmen — filterbar nach Champion und Spielmodus."
+    "description": "Öffentliche League-of-Legends-Builds nach Community-Stimmen sortiert, mit Gegenständen, Runen und Beschwörerzaubern — filterbar nach Champion und Spielmodus."
   },
   "about": {
     "title": "Über das Projekt",

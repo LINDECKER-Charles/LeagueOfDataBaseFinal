@@ -6,6 +6,7 @@ import { breadcrumbList } from '../../../../core/seo/json-ld/site/breadcrumb-lis
 import type { SeoPage } from '../../../../core/seo/seo-page';
 import type { CatalogueTexts } from '../../shared/codex/head/catalogue-texts';
 import { stateHeadOf } from '../../shared/codex/state/head/state-head-of';
+import { championDescriptionsOf } from './champion-descriptions-of';
 import type { Translate } from './translate';
 
 /** The scope the champions' head texts are read under (`public/i18n/seo/`). */
@@ -24,10 +25,9 @@ export function championSeo(entry: CatalogueEntry<ChampionDetails>, translate: T
     seo: (key, params) => translate(`${SEO_PREFIX}${key}`, params),
     main: translate,
   };
-  const description = texts.seo('champion.detail.description', { name, version: context.version });
   return {
     title: texts.seo('champion.detail.title', { name }),
-    ...stateHeadOf(entry, texts, description),
+    ...stateHeadOf(entry, texts, championDescriptionsOf(entry, texts)),
     locale: context.locale,
     image: splashImage(details.art.splash, translate('champion.detail.splash_alt', { name })),
     path: details.canonicalPath,

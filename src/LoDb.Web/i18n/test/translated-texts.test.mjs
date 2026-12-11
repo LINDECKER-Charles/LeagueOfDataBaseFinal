@@ -1,7 +1,8 @@
 // The texts no locale may leave to the `en` fallback: the patch history and the pages of each
 // patch's changes, the links that lead to them from every page of the catalogue (the footer,
-// the history of a detail), and what a detail and its head say of its entity's states. The
-// other scopes are not all translated yet (`npm run i18n:report`), hence a list of keys.
+// the history of a detail), what a detail and its head say of its entity's states, and the
+// description each page gives search engines. The other scopes are not all translated yet
+// (`npm run i18n:report`), hence a list of keys.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
@@ -21,6 +22,30 @@ const SEO_KEYS = [
   'state.summary_more',
   'state.summary_new',
   'state.summary_returned',
+  'home.description',
+  'champion.list.description',
+  'champion.detail.description',
+  'champion.detail.description_abilities',
+  'champion.detail.description_short',
+  'item.list.description',
+  'item.detail.description',
+  'item.detail.description_priced',
+  'item.detail.description_stats',
+  'item.detail.description_full',
+  'item.detail.description_short',
+  'rune.list.description',
+  'rune.detail.description',
+  'rune.detail.description_keystones',
+  'summoner.list.description',
+  'summoner.detail.description',
+  'summoner.detail.description_unlocked',
+  'summoner.detail.description_short',
+  'trends.description',
+  'donate.description',
+  'legal.notice.description',
+  'legal.privacy.description',
+  'legal.terms.description',
+  'legal.cookies.description',
 ];
 const ANY_TEXT = /\S/;
 const PARAMETER = /{{\s*\w+\s*}}/g;
@@ -97,7 +122,7 @@ describe('the texts translated in every locale', () => {
     }
   });
 
-  test("the head of a state's opener, with the same parameters", () => {
+  test("the descriptions of the pages and the head of a state's opener, same parameters", () => {
     const reference = scopes.get(SEO).get(REFERENCE);
     for (const locale of locales) {
       const catalogue = scopes.get(SEO).get(locale);

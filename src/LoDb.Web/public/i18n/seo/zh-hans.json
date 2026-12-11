@@ -3,69 +3,74 @@
   "state_range_suffix": "(版本 {{ first }} 至 {{ last }})",
   "home": {
     "title": "League Of Data Base — 英雄联盟百科全书",
-    "description": "版本 {{ version }} 的英雄联盟英雄、装备、符文与召唤师技能 — 21 种语言的属性、技能与详细资料。"
+    "description": "英雄联盟百科：英雄、装备、符文与召唤师技能数据库，收录版本 {{ version }} 及历代版本的资料与改动，支持 21 种语言。"
   },
   "champion": {
     "list": {
       "title": "英雄联盟英雄大全",
-      "description": "全部 {{ count }} 位英雄联盟英雄的定位、技能与背景故事 — 版本 {{ version }} 数据。"
+      "description": "英雄联盟英雄大全：全部 {{ count }} 位英雄的定位、技能、基础属性、皮肤与背景故事，可按定位和资源类型筛选 — 版本 {{ version }} 数据。"
     },
     "detail": {
       "title": "{{ name }}（LoL 英雄）",
-      "description": "英雄联盟的 {{ name }}：技能、皮肤、背景故事与实用技巧，已更新至版本 {{ version }}。"
+      "description": "{{ name }} {{ title }}（{{ roles }}）：这位英雄联盟英雄的技能、皮肤、背景故事、属性与平衡性改动，版本 {{ version }}。",
+      "description_abilities": "{{ name }} {{ title }}（{{ roles }}），英雄联盟英雄。技能：{{ abilities }}。皮肤、背景故事与实用技巧，版本 {{ version }}。",
+      "description_short": "{{ name }}，英雄联盟英雄：技能、皮肤、背景故事与实用技巧，版本 {{ version }}。"
     }
   },
   "item": {
     "list": {
       "title": "英雄联盟装备大全",
-      "description": "全部 {{ count }} 件英雄联盟装备的价格、属性与合成配方 — 版本 {{ version }} 数据。"
+      "description": "英雄联盟装备大全（LOL装备）：全部 {{ count }} 件装备的价格、属性、合成配方与升级路线，可按类别和地图筛选 — 版本 {{ version }} 数据。"
     },
     "detail": {
       "title": "{{ name }}（LoL 装备）",
-      "description": "英雄联盟的 {{ name }}：属性、价格、合成配方与升级路线，已更新至版本 {{ version }}。",
-      "description_priced": "英雄联盟的 {{ name }}：售价 {{ gold }} 金币。效果、合成配方与升级路线，已更新至版本 {{ version }}。",
-      "description_stats": "英雄联盟的 {{ name }}：{{ stats }}。效果、合成配方与升级路线，已更新至版本 {{ version }}。",
-      "description_full": "英雄联盟的 {{ name }}：{{ stats }}，售价 {{ gold }} 金币。合成配方与升级路线，已更新至版本 {{ version }}。",
+      "description": "{{ name }}，英雄联盟装备：效果、属性、价格、合成配方、升级路线与历代版本改动 — 版本 {{ version }} 数据。",
+      "description_priced": "{{ name }}，英雄联盟装备，售价 {{ gold }} 金币：效果、合成配方、升级路线与历代版本改动 — 版本 {{ version }} 数据。",
+      "description_stats": "{{ name }}，英雄联盟装备：{{ stats }}。效果、合成配方、升级路线与版本改动 — 版本 {{ version }}。",
+      "description_full": "{{ name }}，英雄联盟装备：{{ stats }}，售价 {{ gold }} 金币。合成配方、升级路线与版本改动 — 版本 {{ version }}。",
+      "description_short": "{{ name }}，英雄联盟装备：版本 {{ version }} 的属性、价格与合成配方。",
       "stat": "{{ label }}{{ value }}"
     }
   },
   "rune": {
     "list": {
       "title": "英雄联盟符文大全",
-      "description": "全部 {{ count }} 系英雄联盟符文及所有基石符文与次级符文 — 版本 {{ version }} 数据。"
+      "description": "全部 {{ count }} 系英雄联盟符文，含每个基石符文与次要符文的效果及历代版本改动 — 版本 {{ version }} 数据。"
     },
     "detail": {
       "title": "{{ name }}（LoL 符文系）",
-      "description": "英雄联盟的 {{ name }} 符文系：基石符文、符文槽与效果，已更新至版本 {{ version }}。"
+      "description": "{{ name }}，英雄联盟符文系：版本 {{ version }} 的基石符文、次要符文、符文槽位、效果与历代版本的改动。",
+      "description_keystones": "{{ name }}，英雄联盟符文系。基石符文：{{ keystones }}。每个符文及其效果 — 版本 {{ version }}。"
     }
   },
   "summoner": {
     "list": {
       "title": "英雄联盟召唤师技能大全",
-      "description": "全部 {{ count }} 个英雄联盟召唤师技能的冷却时间与效果 — 版本 {{ version }} 数据。"
+      "description": "全部 {{ count }} 个英雄联盟召唤师技能的效果、冷却时间、施放范围、解锁等级与适用模式 — 版本 {{ version }} 数据。"
     },
     "detail": {
       "title": "{{ name }}（LoL 召唤师技能）",
-      "description": "英雄联盟的召唤师技能 {{ name }}：冷却时间与效果，已更新至版本 {{ version }}。",
-      "description_unlocked": "英雄联盟的召唤师技能 {{ name }}：在召唤师等级 {{ level }} 解锁；冷却时间与效果，已更新至版本 {{ version }}。"
+      "description": "{{ name }}，英雄联盟召唤师技能：效果、冷却时间、施放范围、适用模式与历代版本改动 — 版本 {{ version }} 数据。",
+      "description_unlocked": "{{ name }}，英雄联盟召唤师技能，召唤师等级 {{ level }} 解锁：效果、冷却时间、施放范围、适用模式与历代版本改动 — 版本 {{ version }}。",
+      "description_short": "{{ name }}，英雄联盟召唤师技能：版本 {{ version }} 的效果与冷却时间。"
     }
   },
   "donate": {
     "title": "支持本项目",
-    "description": "帮助 League Of Data Base 保持免费与快速 — 通过捐赠支持这个项目。"
+    "description": "支持 League Of Data Base：捐赠用于支付服务器费用，让这个英雄联盟百科保持快速、免费、无广告，且不提供任何游戏内奖励。"
   },
   "legal": {
     "notice": {
-      "description": "League Of Data Base 法律声明：发布者、托管与联系方式。"
+      "description": "League Of Data Base 法律声明：这个非官方英雄联盟百科的发布者、托管方、Riot Games 免责声明与联系方式。"
     },
     "privacy": {
-      "description": "League Of Data Base 隐私政策：处理的数据、目的与您的权利。"
+      "description": "League Of Data Base 隐私政策：这个英雄联盟百科处理哪些个人数据、处理目的、保存期限以及您的权利。"
     },
     "terms": {
-      "description": "League Of Data Base 使用条款。"
+      "description": "League Of Data Base 使用条款，一个非官方英雄联盟百科：免费浏览、账号、出装与分享内容、捐赠及责任。"
     },
     "cookies": {
-      "description": "League Of Data Base Cookie 政策：使用哪些 Cookie 以及如何管理。"
+      "description": "League Of Data Base Cookie 政策：不使用广告或跟踪 Cookie，仅使用网站必需的第一方 Cookie，说明各自用途及管理方式。"
     }
   },
   "error": {
@@ -86,7 +91,7 @@
   },
   "trends": {
     "title": "LoL 热门出装",
-    "description": "按社区投票排序的 League of Legends 公开出装 — 可按英雄和游戏模式筛选。"
+    "description": "按社区投票排名的英雄联盟公开出装（Build），每套都含装备、符文与召唤师技能 — 可按英雄和游戏模式进行筛选。"
   },
   "about": {
     "title": "关于本项目",
