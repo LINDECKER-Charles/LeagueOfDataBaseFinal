@@ -278,10 +278,12 @@ création d'une base, sur un volume vide.
 | `COMPOSE_FILE` | — | — | — | **Jamais dans `ENV_*`** : le job l'écrit dans le `.env` de l'hôte, avec les calques de l'environnement (§ 4.5 à 4.7), pour qu'une commande `docker compose` lancée à la main depuis le dossier les applique aussi. |
 | `LODB_STAGING_BASIC_AUTH_USER`, `LODB_STAGING_BASIC_AUTH_HASH` 🔒 | ➖ | **jamais** | ➖ | Identifiant demandé sur les pages du staging (§ 4.5). Les deux ou aucun ; en prod, le job refuse de déployer. |
 
-**Monter l'epoch des anciens patchs.** Les pages d'une version épinglée dans l'URL sont
-gardées par nginx à travers les déploiements, avec le chrome, la CSP et les bundles du build
-qui les a rendues : un an pour une page d'état clos (`archived`), une heure pour une page de
-l'état ouvert (`revisable`, § 4.13). Monter `LODB_ARCHIVE_EPOCH` (`3` → `4`…) dans
+**Monter l'epoch des anciens patchs.** Les rendus du SSR d'une version épinglée dans l'URL
+(page absente du stockage, query ; une page lue dans le stockage n'est jamais gardée, ADR 0011,
+amendement du 2026-10-27) sont gardés par nginx à travers les déploiements, avec le chrome, la
+CSP et les bundles du build qui les a rendus : un an pour une page d'état clos (`archived`),
+une heure pour une page de l'état ouvert (`revisable`, § 4.13). Monter `LODB_ARCHIVE_EPOCH`
+(`3` → `4`…) dans
 `ENV_STAGING` / `ENV_PROD` quand le chrome (en-tête, pied, puce de release), la CSP ou le
 contrat `/api` changent de façon visible, **après tout correctif de sécurité du front**, et
 après des pages recalculées en place dans l'epoch servie (nouveau schéma d'empreinte, § 4.13) ; le déploiement suivant
@@ -1019,6 +1021,13 @@ les pages.
 qui le porte (§ 4.12). Peu de pages changent d'état : les recalculer dans l'epoch servie, puis
 monter `LODB_ARCHIVE_EPOCH` (§ 4.1). Beaucoup : une passe sur une epoch neuve, puis la bascule
 de `LODB_ARCHIVE_SERVE_EPOCH` (§ 4.8). Une page figée ne l'est que pour un schéma.
+
+**Tête seule** (titre, description) : une passe dans l'epoch servie, « Ouvreurs d'abord » pour
+les seules pages indexables, « Ignorer… » décoché (coché, il écarte toute unité complète : rien
+à rendre). nginx lit le stockage avant tout : chaque page est servie dès qu'elle est
+réécrite, sans epoch neuve ni bascule, et l'epoch reste complète (une passe d'ouvreurs ne
+décide d'aucun type de page). Seuls les rendus du SSR gardés (page absente du stockage, query)
+gardent l'ancienne tête jusqu'à une montée de `LODB_ARCHIVE_EPOCH` (§ 4.1).
 
 Une epoch qu'une passe terminée a remplie, plus récente que l'epoch servie, reçoit les pages
 des états clos jusqu'à sa bascule : rien à rattraper avant de basculer. Une epoch laissée en
