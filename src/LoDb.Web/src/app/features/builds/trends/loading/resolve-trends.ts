@@ -1,4 +1,4 @@
-import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
+import { HttpContext, HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { inject } from '@angular/core';
 import type { ResolveFn } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -7,6 +7,7 @@ import { TrendsService } from '../../../../core/api/generated/services/trends.se
 import { ApiMeta } from '../../../../core/api/meta/api-meta';
 import { pageContextOf } from '../../../../core/context/page-context-of';
 import { DEFAULT_LOCALE } from '../../../../core/i18n/default-locale';
+import { HYDRATION_FALLBACK } from '../../../../core/http/interceptors/hydration-fallback';
 import { isLocale } from '../../../../core/i18n/is-locale';
 import { injectOutcomeCommand } from '../../../../core/routing/outcome/inject-outcome-command';
 import { NOT_FOUND } from '../../../../core/routing/outcome/not-found';
@@ -33,6 +34,8 @@ function requestOf(query: ReturnType<typeof trendsQueryOf>): ListTrends$Params {
  * Resolver of the trends (`trends`): a page of public builds for the filters of the URL,
  * read anonymously, their names in the context of `?version=` and `?lang=` like any page
  * outside the catalogue. Its proxy cache lasts a minute: the ranking moves with every vote.
+ * The answer is personal (`no-store`): the hydrating browser asks again, and falls back on
+ * the server's when it cannot reach the API, as a crawler that obeys `robots.txt`.
  */
 export const resolveTrends: ResolveFn<TrendsView> = async (route, state) => {
   const meta$ = inject(ApiMeta).meta();
@@ -47,7 +50,8 @@ export const resolveTrends: ResolveFn<TrendsView> = async (route, state) => {
   const names = context === null ? {} : { version: context.version, lang: context.language };
   const request = { ...requestOf(trendsQueryOf(route.queryParamMap)), ...names };
   try {
-    const page = await firstValueFrom(trends.listTrends(request));
+    const context = new HttpContext().set(HYDRATION_FALLBACK, true);
+    const page = await firstValueFrom(trends.listTrends(request, context));
     response.cache('transient');
     return { locale, page, modes: meta.gameModes.map((entry) => entry.mode), request };
   } catch (error) {

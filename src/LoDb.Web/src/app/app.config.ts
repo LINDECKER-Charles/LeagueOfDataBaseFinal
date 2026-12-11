@@ -14,6 +14,7 @@ import { provideNavigationBeacon } from './core/analytics/provide-navigation-bea
 import { API_BASE_URL } from './core/api/api-base-url';
 import { authInterceptor } from './core/auth/auth-interceptor';
 import { bypassTransferCacheInterceptor } from './core/http/interceptors/bypass-transfer-cache-interceptor';
+import { hydrationFallbackInterceptor } from './core/http/interceptors/hydration-fallback-interceptor';
 import { provideAuth } from './core/auth/provide-auth';
 import { clientHeaderInterceptor } from './core/http/interceptors/client-header-interceptor';
 import { serverApiTimeoutInterceptor } from './core/http/interceptors/server-api-timeout-interceptor';
@@ -75,6 +76,7 @@ export const appConfig: ApplicationConfig = {
         updateInterceptor,
         serverApiTimeoutInterceptor,
         traceContextInterceptor,
+        hydrationFallbackInterceptor,
         bypassTransferCacheInterceptor,
       ]),
     ),
