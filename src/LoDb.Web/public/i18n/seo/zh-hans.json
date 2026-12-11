@@ -11,7 +11,7 @@
       "description": "英雄联盟英雄大全：全部 {{ count }} 位英雄的定位、技能、基础属性、皮肤与背景故事，可按定位和资源类型筛选 — 版本 {{ version }} 数据。"
     },
     "detail": {
-      "title": "{{ name }}（LoL 英雄）",
+      "title": "{{ name }} {{ title }}（LoL 英雄）",
       "description": "{{ name }} {{ title }}（{{ roles }}）：这位英雄联盟英雄的技能、皮肤、背景故事、属性与平衡性改动，版本 {{ version }}。",
       "description_abilities": "{{ name }} {{ title }}（{{ roles }}），英雄联盟英雄。技能：{{ abilities }}。皮肤、背景故事与实用技巧，版本 {{ version }}。",
       "description_short": "{{ name }}，英雄联盟英雄：技能、皮肤、背景故事与实用技巧，版本 {{ version }}。"

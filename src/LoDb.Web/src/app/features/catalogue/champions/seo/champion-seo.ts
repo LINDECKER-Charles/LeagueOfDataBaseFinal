@@ -26,7 +26,8 @@ export function championSeo(entry: CatalogueEntry<ChampionDetails>, translate: T
     main: translate,
   };
   return {
-    title: texts.seo('champion.detail.title', { name }),
+    // zh_CN swaps a champion's name and title: its title is the name players search.
+    title: texts.seo('champion.detail.title', { name, title: details.profile.title }),
     ...stateHeadOf(entry, texts, championDescriptionsOf(entry, texts)),
     locale: context.locale,
     image: splashImage(details.art.splash, translate('champion.detail.splash_alt', { name })),

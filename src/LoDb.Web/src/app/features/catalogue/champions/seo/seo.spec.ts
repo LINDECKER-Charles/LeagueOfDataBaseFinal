@@ -75,7 +75,7 @@ function nodesOf(page: SeoPage): unknown[] {
 describe('championSeo', () => {
   it('names the champion, its title, its roles and the version in the texts of the seo scope', () => {
     expect(championSeo({ context: CONTEXT, details: DETAILS }, translate)).toMatchObject({
-      title: 'seo.champion.detail.title {"name":"Annie"}',
+      title: 'seo.champion.detail.title {"name":"Annie","title":"the Dark Child"}',
       description:
         'seo.champion.detail.description {"name":"Annie","title":"the Dark Child",' +
         '"roles":"facet.champion.roles.mage","version":"16.19.1"}',
