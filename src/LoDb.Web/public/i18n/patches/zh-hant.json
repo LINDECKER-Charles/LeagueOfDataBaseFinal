@@ -8,7 +8,7 @@
   "changes_link": "變更",
   "changes": {
     "title": "版本 {{ version }} 變更",
-    "description": "英雄聯盟版本 {{ version }} 相對於版本 {{ previous }} 的變更：被變更、新增、回歸或移除的英雄、裝備、符文和召喚師技能，包括更新公告未提及的資料變更，一頁看清這次更新的全部變化，點開任一條目即可查看具體的數值變更與它在這個版本的完整資料。",
+    "description": "英雄聯盟版本 {{ version }} 相對於版本 {{ previous }} 的變更：根據拳頭官方 Data Dragon 資料逐項比對，被變更、新增、回歸或移除的英雄、裝備、符文和召喚師技能，一頁看清這次更新的全部變化，點開任一條目即可查看具體的數值變更與它在這個版本的完整資料。",
     "description_empty": "英雄聯盟版本 {{ version }} 相對於版本 {{ previous }} 沒有變更任何英雄、物品、符文或召喚師技能。",
     "intro": "根據 Riot 的 Data Dragon 資料，版本 {{ version }} 相對於版本 {{ previous }} 的變更。",
     "empty": "此版本沒有變更百科中顯示的任何內容。",

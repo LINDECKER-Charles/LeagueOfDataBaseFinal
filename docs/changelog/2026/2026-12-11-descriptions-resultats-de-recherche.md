@@ -36,9 +36,11 @@ clics.
   `developers`, `about` et `about.faq` ; le journal (`changelog.meta`) et le profil public
   n'existent qu'en anglais et en français.
 - Bing compte les caractères quelle que soit l'écriture : chinois, japonais et coréen visent
-  aussi 120 caractères, avec des faits de la page plutôt que du remplissage. Leurs variantes
-  courtes passent de 34-53 à 56-90 caractères, pour l'ancien patch dont l'amorce ne laisse
-  place qu'à elles.
+  aussi 120 caractères, en nommant ce que la page contient (filtres, sources, versions).
+  Leurs variantes courtes passent de 34-53 à 82-99 caractères, pour l'ancien patch dont
+  l'amorce ne laisse place qu'à elles. Sur 30 ouvreurs par langue tirés des sitemaps de
+  l'historique, avec leur amorce réelle, la description finale tient entre 125 et 160
+  caractères en chinois, japonais et coréen, entre 117 et 160 en anglais.
 - Mesuré sur le patch courant : description médiane de 146 caractères pour les champions
   (158 au plus), de 145 pour les objets ; deux à trois statistiques tiennent pour la plupart
   des objets.
