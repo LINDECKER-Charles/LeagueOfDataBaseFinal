@@ -28,6 +28,18 @@ public sealed class SitemapFileTests
     {
         Assert.True(SitemapFile.TryRead("16.18.1.xml", out var file));
         Assert.Equal(PatchVersion.Parse("16.18.1"), file.Version);
+        Assert.Null(file.HistoryPart);
+    }
+
+    [Theory]
+    [InlineData("history-1.xml", 1)]
+    [InlineData("history-12.xml", 12)]
+    public void ReadsAHistoryPart(string name, int part)
+    {
+        Assert.True(SitemapFile.TryRead(name, out var file));
+        Assert.Equal(part, file.HistoryPart);
+        Assert.Null(file.Version);
+        Assert.False(file.IsLatest);
     }
 
     [Theory]
@@ -39,6 +51,14 @@ public sealed class SitemapFileTests
     [InlineData("16.18.1.2a.xml")]
     [InlineData("lolpatch_7.20.xml")]
     [InlineData("../16.18.1.xml")]
+    [InlineData("history.xml")]
+    [InlineData("history-.xml")]
+    [InlineData("history-0.xml")]
+    [InlineData("history-01.xml")]
+    [InlineData("history-+1.xml")]
+    [InlineData("history- 1.xml")]
+    [InlineData("history-99999999999.xml")]
+    [InlineData("History-1.xml")]
     public void RefusesAnyOtherName(string? name)
     {
         Assert.False(SitemapFile.TryRead(name, out var file));
@@ -52,6 +72,9 @@ public sealed class SitemapFileTests
         Assert.Equal(
             "/sitemaps/zh-hant/16.18.1.xml",
             SitemapFile.PathOf(UiLocale.ZhHant, PatchVersion.Parse("16.18.1")));
+        Assert.Equal("/sitemaps/fr/history-2.xml", SitemapFile.HistoryPathOf(UiLocale.Fr, 2));
+        Assert.Throws<ArgumentOutOfRangeException>(
+            static () => SitemapFile.HistoryPathOf(UiLocale.Fr, 0));
     }
 
     [Fact]

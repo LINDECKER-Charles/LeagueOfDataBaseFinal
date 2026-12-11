@@ -8,9 +8,9 @@ using LoDb.Testing.States;
 namespace LoDb.Api.Tests.Seo.States;
 
 /// <summary>
-/// What the sitemap index and a past version's sitemap list, read in the index of states
-/// alone (<see cref="SeoStates"/>): files that list something, newest first, each page dated by
-/// the moment it last changed.
+/// What the sitemap index, the history and a past version's sitemap list, read in the index of
+/// states alone (<see cref="SeoStates"/>): every past version's pages, oldest first, in parts
+/// the protocol accepts, each page dated by the moment it last changed.
 /// </summary>
 public sealed class SitemapIndexTests
 {
@@ -24,26 +24,53 @@ public sealed class SitemapIndexTests
         Index);
 
     [Fact]
-    public void IndexesEveryLocaleLatestFirstThenEachPastFileThatListsSomething()
+    public void IndexesEveryLocaleLatestFirstThenItsHistoryDatedByItsNewestPage()
     {
         var entries = SitemapLocations.Index(Origin, Latest, Index).ToList();
         var count = UiLocales.All.Count;
 
-        Assert.Equal(4 * count, entries.Count);
+        Assert.Equal(2 * count, entries.Count);
         Assert.All(entries.Take(count), static entry =>
             Assert.Equal(SeoStates.LatestPromotedAt, entry.LastModified));
         Assert.Equal($"{Origin}/sitemaps/ar/latest.xml", entries[0].Location);
         Assert.Equal(
-            new SitemapEntry($"{Origin}/sitemaps/ar/16.18.1.xml", SeoStates.TrinityClosedAt),
+            new SitemapEntry($"{Origin}/sitemaps/ar/history-1.xml", SeoStates.TrinityClosedAt),
             entries[count]);
+        Assert.Equal($"{Origin}/sitemaps/zh-hant/history-1.xml", entries[^1].Location);
+    }
+
+    [Fact]
+    public void HistoryListsEveryPastVersionOldestFirst()
+    {
+        var pages = SitemapLocations.History(
+            version => SitePages.Prefix(Origin, UiLocale.De, version),
+            PatchVersion.Parse(SeoStates.Latest),
+            Index);
+
         Assert.Equal(
-            new SitemapEntry($"{Origin}/sitemaps/ar/8.7.1.xml", TestStates.BuiltAt),
-            entries[2 * count]);
-        Assert.Equal(
-            new SitemapEntry($"{Origin}/sitemaps/ar/7.21.1.xml", TestStates.BuiltAt),
-            entries[3 * count]);
-        Assert.DoesNotContain(entries, static entry =>
-            entry.Location.EndsWith("/7.22.1.xml", StringComparison.Ordinal));
+            [
+                new SitemapEntry($"{Origin}/de/7.21.1/items/1001-boots", TestStates.BuiltAt),
+                new SitemapEntry($"{Origin}/de/8.7.1/changes", TestStates.BuiltAt),
+                new SitemapEntry($"{Origin}/de/8.7.1/items/3371-molten-edge", TestStates.BuiltAt),
+                new SitemapEntry($"{Origin}/de/16.18.1/changes", SeoStates.LatestPromotedAt),
+                new SitemapEntry(
+                    $"{Origin}/de/16.18.1/items/3078-trinity-force",
+                    SeoStates.TrinityClosedAt),
+            ],
+            pages);
+    }
+
+    [Fact]
+    public void PartsHoldTheMostUrlsTheProtocolAccepts()
+    {
+        var pages = Enumerable.Range(0, SitemapXml.MaxUrls + 1)
+            .Select(static page => new SitemapEntry($"{Origin}/{page}"));
+
+        var parts = SitemapLocations.Parts(pages);
+
+        Assert.Equal([SitemapXml.MaxUrls, 1], parts.Select(static part => part.Length));
+        Assert.Equal($"{Origin}/{SitemapXml.MaxUrls}", parts[1][0].Location);
+        Assert.Empty(SitemapLocations.Parts([]));
     }
 
     [Fact]
@@ -91,16 +118,16 @@ public sealed class SitemapIndexTests
             .Select(static entry => entry.Location);
 
         Assert.False(latest.HasChanges);
-        Assert.Equal(4 * count, entries.Count);
+        Assert.Equal(2 * count, entries.Count);
         Assert.Equal(
-            new SitemapEntry($"{Origin}/sitemaps/ar/16.18.1.xml", SeoStates.LatestPromotedAt),
+            new SitemapEntry($"{Origin}/sitemaps/ar/history-1.xml", SeoStates.LatestPromotedAt),
             entries[count]);
         Assert.Equal(
-            [new SitemapEntry($"{Origin}/de/16.18.1/changes", SeoStates.LatestPromotedAt)],
-            SitemapLocations.Version(
-                SitePages.Prefix(Origin, UiLocale.De, PatchVersion.Parse(SeoStates.Previous)),
-                PatchVersion.Parse(SeoStates.Previous),
-                lagging));
+            new SitemapEntry($"{Origin}/de/16.18.1/changes", SeoStates.LatestPromotedAt),
+            SitemapLocations.History(
+                version => SitePages.Prefix(Origin, UiLocale.De, version),
+                latest.Version,
+                lagging).Last());
         Assert.DoesNotContain($"{Origin}/de/changes", pages);
     }
 

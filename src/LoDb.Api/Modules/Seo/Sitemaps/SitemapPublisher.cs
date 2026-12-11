@@ -12,12 +12,15 @@ namespace LoDb.Api.Modules.Seo.Sitemaps;
 /// </summary>
 /// <remarks>
 /// <list type="bullet">
-/// <item><c>/sitemap.xml</c>: every locale's <c>latest.xml</c>, then the files of the covered
-/// past versions that list something, read in the index of states.</item>
+/// <item><c>/sitemap.xml</c>: every locale's <c>latest.xml</c>, then every locale's history
+/// parts, read in the index of states.</item>
 /// <item><c>/sitemaps/{locale}/latest.xml</c>: unversioned pages and short entity URLs, read in
 /// the latest catalog.</item>
-/// <item><c>/sitemaps/{locale}/{version}.xml</c>: the indexable pages of a covered past
-/// version, read in the index of states alone, empty or not; the latest version moves to
+/// <item><c>/sitemaps/{locale}/history-{part}.xml</c>: the indexable pages of every covered
+/// past version, oldest first, read in the index of states alone; a part past the last one is
+/// missing.</item>
+/// <item><c>/sitemaps/{locale}/{version}.xml</c>: the same pages for one covered past version,
+/// empty or not, which the index no longer announces; the latest version moves to
 /// <c>latest.xml</c>, a newer or uncovered one is missing.</item>
 /// <item>Previous forms: <c>/sitemaps/latest.xml</c> moves to the index,
 /// <c>/sitemaps/{version}.xml</c> to its <c>en</c> sitemap, in a single hop.</item>
@@ -46,7 +49,8 @@ internal sealed class SitemapPublisher(
     /// <summary>A file of the previous site, moved to its locale-prefixed form.</summary>
     public async Task<SeoAnswer> PreviousAsync(string file, CancellationToken cancellationToken)
     {
-        if (!SitemapFile.TryRead(file, out var sitemap))
+        // The previous site had no history: only its two forms move.
+        if (!SitemapFile.TryRead(file, out var sitemap) || sitemap.HistoryPart is not null)
         {
             return SeoAnswer.Missing();
         }
@@ -82,10 +86,15 @@ internal sealed class SitemapPublisher(
             return SeoAnswer.Unavailable();
         }
 
-        var prefix = SitePages.Prefix(origins.Of(request), uiLocale, sitemap.Version);
-        return sitemap.Version is { } past
-            ? VersionFile(prefix, past, index)
-            : await LatestFileAsync(prefix, index, cancellationToken);
+        var origin = origins.Of(request);
+        string PrefixOf(PatchVersion? version) => SitePages.Prefix(origin, uiLocale, version);
+        return sitemap switch
+        {
+            { HistoryPart: { } part } =>
+                HistoryFile(SitemapLocations.History(PrefixOf, latest, index), part),
+            { Version: { } past } => VersionFile(PrefixOf(past), past, index),
+            _ => await LatestFileAsync(PrefixOf(null), index, cancellationToken),
+        };
     }
 
     // The latest version moves to latest.xml; a newer one, or any before the first promotion,
@@ -98,6 +107,15 @@ internal sealed class SitemapPublisher(
         }
 
         return latest is null || version > latest ? SeoAnswer.Missing() : null;
+    }
+
+    private static SeoAnswer HistoryFile(IEnumerable<SitemapEntry> history, int part)
+    {
+        var parts = SitemapLocations.Parts(history);
+        var at = part - SitemapFile.FirstPart;
+        return at < parts.Count
+            ? Document(SitemapXml.UrlSet(parts[at]))
+            : SeoAnswer.Missing();
     }
 
     private static SeoAnswer VersionFile(
