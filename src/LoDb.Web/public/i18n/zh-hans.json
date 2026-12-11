@@ -251,9 +251,21 @@
     },
     "detail": "查看详情"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "战士",
+        "tank": "坦克",
+        "mage": "法师",
+        "assassin": "刺客",
+        "marksman": "射手",
+        "support": "辅助"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
-    "description": "League of Data Base 是一个由社区驱动的平台，提供关于《League of Legends》的详细信息、数据与洞察。快速、可靠，且始终保持最新。"
+    "description": "League Of Data Base 是免费的英雄联盟百科：收录每个版本的英雄、装备、符文与召唤师技能，含技能数值、合成配方、皮肤与背景故事，并列出各版本的改动；数据来自拳头官方 Data Dragon，支持简体中文等 21 种语言，无广告、无需注册。"
   },
   "footer": {
     "copyright": "© 2025 LINDECKER Charles / Hexanti",

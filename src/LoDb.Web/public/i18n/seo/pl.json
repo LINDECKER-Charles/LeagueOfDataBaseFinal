@@ -3,69 +3,74 @@
   "state_range_suffix": "(patche {{ first }}–{{ last }})",
   "home": {
     "title": "League Of Data Base — encyklopedia League of Legends",
-    "description": "Bohaterowie, przedmioty, runy i czary przywoływacza League of Legends dla patcha {{ version }} — statystyki, umiejętności i szczegóły w 21 językach."
+    "description": "Baza danych League of Legends (LoL): bohaterowie, przedmioty, runy i czary przywoływacza z patcha {{ version }} i wcześniejszych, w 21 językach, ze zmianami."
   },
   "champion": {
     "list": {
       "title": "Bohaterowie League of Legends",
-      "description": "Wszyscy bohaterowie League of Legends ({{ count }}) z rolami, umiejętnościami i historią — dane z patcha {{ version }}."
+      "description": "Wszyscy bohaterowie League of Legends ({{ count }}) z rolami, umiejętnościami, statystykami, skórkami i historią, filtrowani według roli i zasobu — patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, bohater LoL",
-      "description": "{{ name }} w League of Legends: umiejętności, skórki, historia i porady, aktualne dla patcha {{ version }}."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): umiejętności, skórki, historia, statystyki i zmiany balansu tego bohatera League of Legends, patch {{ version }}.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), bohater League of Legends. Umiejętności: {{ abilities }}. Skórki, historia i porady, patch {{ version }}.",
+      "description_short": "{{ name }}, bohater League of Legends: umiejętności, skórki, historia i porady w patchu {{ version }}."
     }
   },
   "item": {
     "list": {
       "title": "Przedmioty League of Legends",
-      "description": "Wszystkie przedmioty League of Legends ({{ count }}) z kosztem, statystykami i recepturami — dane z patcha {{ version }}."
+      "description": "Wszystkie przedmioty League of Legends ({{ count }}) z kosztem, statystykami, recepturą i ulepszeniami, filtrowane według kategorii i mapy — dane z patcha {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, przedmiot LoL",
-      "description": "{{ name }} w League of Legends: statystyki, koszt, receptura i ulepszenia, aktualne dla patcha {{ version }}.",
-      "description_priced": "{{ name }} w League of Legends kosztuje {{ gold }} złota: efekty, receptura i ulepszenia, aktualne dla patcha {{ version }}.",
-      "description_stats": "{{ name }} w League of Legends: {{ stats }} — efekty, receptura i ulepszenia, aktualne dla patcha {{ version }}.",
-      "description_full": "{{ name }} w League of Legends: {{ stats }} za {{ gold }} złota. Receptura i ulepszenia, aktualne dla patcha {{ version }}.",
+      "description": "{{ name }}, przedmiot League of Legends: działanie, statystyki, koszt, receptura, ulepszenia i zmiany w kolejnych patchach — dane z patcha {{ version }}.",
+      "description_priced": "{{ name }}, przedmiot League of Legends (koszt w złocie: {{ gold }}): działanie, receptura, ulepszenia i zmiany w kolejnych patchach — dane z patcha {{ version }}.",
+      "description_stats": "{{ name }}, przedmiot League of Legends: {{ stats }}. Efekty, receptura, ulepszenia i zmiany — patch {{ version }}.",
+      "description_full": "{{ name }}, przedmiot League of Legends: {{ stats }} (koszt w złocie: {{ gold }}). Receptura, ulepszenia i zmiany — patch {{ version }}.",
+      "description_short": "{{ name }}, przedmiot League of Legends: statystyki, koszt i receptura w patchu {{ version }}.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "Runy League of Legends",
-      "description": "Wszystkie drzewka run League of Legends ({{ count }}) z runami kluczowymi i pomniejszymi — dane z patcha {{ version }}."
+      "description": "Drzewka run League of Legends ({{ count }}) ze wszystkimi runami kluczowymi i pomniejszymi, ich efektami i zmianami w kolejnych patchach — dane z patcha {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, drzewko run LoL",
-      "description": "Drzewko run {{ name }} w League of Legends: runy kluczowe, miejsca i efekty, aktualne dla patcha {{ version }}."
+      "description": "{{ name }}, drzewko run League of Legends: runy kluczowe, runy pomniejsze, miejsca i efekty w patchu {{ version }}.",
+      "description_keystones": "{{ name }}, drzewko run League of Legends. Runy kluczowe: {{ keystones }}. Każda runa i jej efekt — patch {{ version }}."
     }
   },
   "summoner": {
     "list": {
       "title": "Czary przywoływacza League of Legends",
-      "description": "Wszystkie czary przywoływacza League of Legends ({{ count }}) z czasami odnowienia i efektami — dane z patcha {{ version }}."
+      "description": "Wszystkie czary przywoływacza League of Legends ({{ count }}) z efektem, czasem odnowienia, zasięgiem, poziomem odblokowania i trybami gry — dane z patcha {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, czar przywoływacza LoL",
-      "description": "Czar przywoływacza {{ name }} w League of Legends: czas odnowienia i efekty, aktualne dla patcha {{ version }}.",
-      "description_unlocked": "Czar przywoływacza {{ name }} w League of Legends, odblokowany na poziomie przywoływacza {{ level }}: czas odnowienia i efekty, aktualne dla patcha {{ version }}."
+      "description": "{{ name }}, czar przywoływacza League of Legends: efekt, czas odnowienia, zasięg, tryby gry i zmiany w kolejnych patchach — dane z patcha {{ version }}.",
+      "description_unlocked": "{{ name }}, czar przywoływacza League of Legends (odblokowany na poziomie przywoływacza: {{ level }}): efekt, odnowienie, zasięg, tryby gry, zmiany — patch {{ version }}.",
+      "description_short": "{{ name }}, czar przywoływacza League of Legends: efekt i czas odnowienia, patch {{ version }}."
     }
   },
   "donate": {
     "title": "Wesprzyj projekt",
-    "description": "Pomóż utrzymać League Of Data Base darmowym i szybkim — wesprzyj projekt darowizną."
+    "description": "Wesprzyj League Of Data Base: darowizna pokrywa hosting i sprawia, że ta encyklopedia League of Legends pozostaje szybka, darmowa i bez reklam."
   },
   "legal": {
     "notice": {
-      "description": "Nota prawna League Of Data Base: wydawca, hosting i kontakt."
+      "description": "Nota prawna League Of Data Base: wydawca tej nieoficjalnej encyklopedii League of Legends, hosting, zastrzeżenie Riot Games i dane kontaktowe."
     },
     "privacy": {
-      "description": "Polityka prywatności League Of Data Base: przetwarzane dane, cele i twoje prawa."
+      "description": "Polityka prywatności League Of Data Base: jakie dane osobowe przetwarza ta encyklopedia League of Legends, w jakich celach, jak długo oraz twoje prawa."
     },
     "terms": {
-      "description": "Warunki korzystania z League Of Data Base."
+      "description": "Warunki korzystania z League Of Data Base, nieoficjalnej encyklopedii League of Legends: przeglądanie, konta, buildy, treści, darowizny, odpowiedzialność."
     },
     "cookies": {
-      "description": "Polityka cookies League Of Data Base: używane pliki cookie i jak nimi zarządzać."
+      "description": "Polityka cookies League Of Data Base: bez reklamowych i śledzących plików cookie, tylko własne pliki niezbędne dla witryny, do czego służą i jak nimi zarządzać."
     }
   },
   "error": {
@@ -86,11 +91,11 @@
   },
   "trends": {
     "title": "Popularne buildy LoL",
-    "description": "Publiczne buildy League of Legends uszeregowane według głosów społeczności — filtruj po bohaterze i trybie gry."
+    "description": "Publiczne buildy League of Legends uszeregowane według głosów społeczności, każdy z przedmiotami, runami i czarami — filtruj według bohatera i trybu gry."
   },
   "about": {
     "title": "O projekcie",
-    "description": "League Of Data Base to darmowa encyklopedia League of Legends: bohaterowie, przedmioty, runy i czary przywoływacza dla każdego patcha, w 21 językach, na podstawie oficjalnych danych Data Dragon od Riot.",
+    "description": "League Of Data Base, darmowa encyklopedia League of Legends: bohaterowie, przedmioty, runy i czary przywoływacza z każdego patcha, w 21 językach, z Data Dragon.",
     "data": {
       "title": "Dane i źródła",
       "description": "Skąd pochodzą dane League Of Data Base: oficjalny eksport Data Dragon od Riot (patch {{ version }}) oraz Community Dragon, jak często są odświeżane i czego nie obejmują."

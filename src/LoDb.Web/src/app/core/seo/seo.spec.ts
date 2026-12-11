@@ -194,6 +194,17 @@ describe('Seo', () => {
     );
   });
 
+  it('leaves the site name out of a title that would run past a result page', async () => {
+    await seo().apply({
+      ...AHRI,
+      title: "Warmog's Armor, objet de LoL",
+      version: '8.24.1',
+      titlePatches: { first: '8.24.1', last: '9.2.1' },
+    });
+
+    expect(document.title).toBe("Warmog's Armor, objet de LoL (patchs 8.24.1 à 9.2.1)");
+  });
+
   it('titles the opener of a state of one version with that version, once', async () => {
     await seo().apply({
       ...AHRI,

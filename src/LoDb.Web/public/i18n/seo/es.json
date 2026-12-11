@@ -3,69 +3,74 @@
   "state_range_suffix": "(parches {{ first }} a {{ last }})",
   "home": {
     "title": "League Of Data Base — la enciclopedia de League of Legends",
-    "description": "Campeones, objetos, runas y hechizos de invocador de League of Legends para el parche {{ version }}: estadísticas, habilidades y detalles en 21 idiomas."
+    "description": "Base de datos de League of Legends (LoL): campeones, objetos, runas y hechizos de invocador del parche {{ version }} y anteriores, en 21 idiomas, con sus cambios."
   },
   "champion": {
     "list": {
       "title": "Campeones de League of Legends",
-      "description": "Los {{ count }} campeones de League of Legends con roles, habilidades e historia — datos del parche {{ version }}."
+      "description": "Los {{ count }} campeones de League of Legends con sus roles, habilidades, estadísticas base, aspectos e historia, filtrables por rol y recurso — parche {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, campeón de LoL",
-      "description": "{{ name }} en League of Legends: habilidades, aspectos, historia y consejos, actualizado para el parche {{ version }}."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): habilidades, aspectos, historia, estadísticas y cambios del campeón de League of Legends, parche {{ version }}.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), campeón de League of Legends. Habilidades: {{ abilities }}. Aspectos, historia y consejos, parche {{ version }}.",
+      "description_short": "{{ name }}, campeón de League of Legends: habilidades, aspectos, historia y consejos, parche {{ version }}."
     }
   },
   "item": {
     "list": {
       "title": "Objetos de League of Legends",
-      "description": "Los {{ count }} objetos de League of Legends con coste, estadísticas y recetas — datos del parche {{ version }}."
+      "description": "Los {{ count }} objetos de League of Legends con su coste, estadísticas, receta y mejoras, filtrables por categoría y por mapa — datos del parche {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, objeto de LoL",
-      "description": "{{ name }} en League of Legends: estadísticas, coste, receta y mejoras, actualizado para el parche {{ version }}.",
-      "description_priced": "{{ name }} en League of Legends cuesta {{ gold }} de oro: efectos, receta y mejoras, actualizado para el parche {{ version }}.",
-      "description_stats": "{{ name }} en League of Legends: {{ stats }} — efectos, receta y mejoras, actualizado para el parche {{ version }}.",
-      "description_full": "{{ name }} en League of Legends: {{ stats }} por {{ gold }} de oro. Receta y mejoras, actualizado para el parche {{ version }}.",
+      "description": "{{ name }}, objeto de League of Legends: qué hace, sus estadísticas, coste, receta, mejoras y cambios a lo largo de los parches — datos del parche {{ version }}.",
+      "description_priced": "{{ name }}, objeto de League of Legends por {{ gold }} de oro: qué hace, su receta, mejoras y cambios a lo largo de los parches — datos del parche {{ version }}.",
+      "description_stats": "{{ name }}, objeto de League of Legends: {{ stats }}. Efectos, receta, mejoras y cambios — parche {{ version }}.",
+      "description_full": "{{ name }}, objeto de League of Legends: {{ stats }} por {{ gold }} de oro. Receta, mejoras y cambios — parche {{ version }}.",
+      "description_short": "{{ name }}, objeto de League of Legends: estadísticas, coste y receta en el parche {{ version }}.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "Runas de League of Legends",
-      "description": "Las {{ count }} ramas de runas de League of Legends con todas las runas clave y menores — datos del parche {{ version }}."
+      "description": "Las {{ count }} ramas de runas de League of Legends con todas las runas clave y menores, sus efectos y sus cambios a lo largo de los parches — datos del parche {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, rama de runas de LoL",
-      "description": "La rama {{ name }} de League of Legends: runas clave, espacios y efectos, actualizado para el parche {{ version }}."
+      "description": "{{ name }}, rama de runas de League of Legends: sus runas clave, runas menores, espacios y efectos en el parche {{ version }}.",
+      "description_keystones": "{{ name }}, rama de runas de League of Legends. Runas clave: {{ keystones }}. Todas las runas y sus efectos — parche {{ version }}."
     }
   },
   "summoner": {
     "list": {
       "title": "Hechizos de invocador de League of Legends",
-      "description": "Los {{ count }} hechizos de invocador de League of Legends con enfriamientos y efectos — datos del parche {{ version }}."
+      "description": "Los {{ count }} hechizos de invocador de League of Legends con su efecto, enfriamiento, alcance, nivel de desbloqueo y modos de juego — datos del parche {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, hechizo de invocador de LoL",
-      "description": "El hechizo de invocador {{ name }} en League of Legends: enfriamiento y efectos, actualizado para el parche {{ version }}.",
-      "description_unlocked": "El hechizo de invocador {{ name }} en League of Legends, desbloqueado en el nivel de invocador {{ level }}: enfriamiento y efectos, actualizado para el parche {{ version }}."
+      "description": "{{ name }}, hechizo de invocador de League of Legends: efecto, enfriamiento, alcance, modos de juego y cambios entre parches — datos del parche {{ version }}.",
+      "description_unlocked": "{{ name }}, hechizo de invocador de League of Legends desbloqueado en el nivel de invocador {{ level }}: efecto, enfriamiento, alcance y modos de juego — parche {{ version }}.",
+      "description_short": "{{ name }}, hechizo de invocador de League of Legends: efecto y enfriamiento en el parche {{ version }}."
     }
   },
   "donate": {
     "title": "Apoyar el proyecto",
-    "description": "Ayuda a que League Of Data Base siga siendo gratuito y rápido: apoya el proyecto con una donación."
+    "description": "Apoya League Of Data Base: tu donación paga el alojamiento y mantiene esta enciclopedia de LoL rápida, gratis y sin anuncios, sin ventajas en partida."
   },
   "legal": {
     "notice": {
-      "description": "Aviso legal de League Of Data Base: editor, alojamiento y contacto."
+      "description": "Aviso legal de League Of Data Base: editor de esta enciclopedia no oficial de League of Legends, alojamiento, aviso de Riot Games y cómo ponerte en contacto."
     },
     "privacy": {
-      "description": "Política de privacidad de League Of Data Base: datos tratados, finalidades y tus derechos."
+      "description": "Política de privacidad de League Of Data Base: qué datos personales trata esta enciclopedia de League of Legends, para qué fines, cuánto tiempo y tus derechos."
     },
     "terms": {
-      "description": "Condiciones de uso de League Of Data Base."
+      "description": "Condiciones de uso de League Of Data Base, enciclopedia no oficial de League of Legends: acceso gratuito, cuentas, builds, donaciones, responsabilidad."
     },
     "cookies": {
-      "description": "Política de cookies de League Of Data Base: qué cookies se usan y cómo controlarlas."
+      "description": "Política de cookies de League Of Data Base: sin cookies publicitarias ni de seguimiento, solo las propias del sitio, qué hace cada una y cómo gestionarlas."
     }
   },
   "error": {
@@ -82,15 +87,15 @@
   },
   "developers": {
     "title": "API para desarrolladores",
-    "description": "API REST JSON de pago sobre los datos comunitarios de League of Legends: perfiles públicos, builds compartidas y tendencias. Nivel gratuito, packs de créditos y suscripciones."
+    "description": "API REST JSON de pago sobre datos comunitarios de League of Legends: perfiles públicos, builds y tendencias. Nivel gratuito, packs de créditos y suscripciones."
   },
   "trends": {
     "title": "Builds de LoL en tendencia",
-    "description": "Builds públicas de League of Legends ordenadas por los votos de la comunidad: filtra por campeón y modo de juego."
+    "description": "Builds públicas de League of Legends ordenadas por los votos de la comunidad, con objetos, runas y hechizos de invocador: filtra por campeón y modo de juego."
   },
   "about": {
     "title": "Acerca del proyecto",
-    "description": "League Of Data Base es una enciclopedia gratuita de League of Legends: campeones, objetos, runas y hechizos de invocador de cada parche, en 21 idiomas, a partir de los datos oficiales Data Dragon de Riot.",
+    "description": "League Of Data Base, enciclopedia gratuita de League of Legends: campeones, objetos, runas y hechizos de invocador por parche en 21 idiomas, con Data Dragon.",
     "data": {
       "title": "Datos y fuentes",
       "description": "De dónde proceden los datos de League Of Data Base: la exportación oficial Data Dragon de Riot (parche {{ version }}) y Community Dragon, con qué frecuencia se actualizan y qué no cubren."

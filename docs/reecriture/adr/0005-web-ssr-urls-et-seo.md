@@ -2,13 +2,13 @@
 
 - **Statut** : acceptée — 2026-09-24
 - **Remplace** : rendu Twig + îlots Vue, locale portée par la session et un cookie
-- **En vigueur** (2026-10-22) : la grammaire d'URL, le hreflang et la CSP du texte et de
+- **En vigueur** (2026-12-11) : la grammaire d'URL, le hreflang et la CSP du texte et de
   leurs amendements ; pour les canoniques, les sitemaps et les anciennes URL,
   **l'amendement du 2026-10-22** (une page indexée par état), en prod depuis le 2026-10-22 à
   16:55 UTC, d'un seul coup et sans interrupteur, à la place de l'amendement du 2026-10-14,
   complété le 2026-10-16. Pour l'index des sitemaps, **l'amendement du 2026-12-11**
-  (l'historique de chaque langue), en vigueur à son déploiement. Le CDN de l'amendement du
-  2026-10-20 n'est pas construit. Règle en vigueur et avancement :
+  (l'historique de chaque langue), en prod depuis le 2026-12-11 à 17:23 UTC. Le CDN de
+  l'amendement du 2026-10-20 n'est pas construit. Règle en vigueur et avancement :
   [`seo-indexabilite.md`](../../produit/seo-indexabilite.md).
 - **Amendements** :
   - le 2026-10-10, les pages des anciens patchs ont leur propre cache, dont la clé ne contient

@@ -3,69 +3,74 @@
   "state_range_suffix": "(패치 {{ first }}~{{ last }})",
   "home": {
     "title": "League Of Data Base — 리그 오브 레전드 백과사전",
-    "description": "패치 {{ version }}의 리그 오브 레전드 챔피언, 아이템, 룬, 소환사 주문 — 21개 언어로 스탯, 스킬, 상세 정보 제공."
+    "description": "리그 오브 레전드(LoL) 데이터베이스(League Of Data Base): 패치 {{ version }}과 처음 패치까지 거슬러 올라가는 지난 모든 패치의 챔피언, 아이템, 룬, 소환사 주문 정보와 패치별 변경 내역을 21개 언어로 무료 제공합니다."
   },
   "champion": {
     "list": {
       "title": "리그 오브 레전드 챔피언 목록",
-      "description": "역할, 스킬, 스토리를 담은 {{ count }}명의 LoL 챔피언 전체 — 패치 {{ version }} 데이터."
+      "description": "역할, 패시브와 Q·W·E·R 스킬, 기본 스탯, 스킨, 스토리를 담은 {{ count }}명의 LoL 챔피언 전체 — 역할, 자원 유형, 공격 사거리, 기본 스탯으로 필터링 가능하며 챔피언별 페이지에서 자세한 정보를 확인할 수 있습니다. 패치 {{ version }} 데이터."
     },
     "detail": {
       "title": "{{ name }} (LoL 챔피언)",
-      "description": "리그 오브 레전드의 {{ name }}: 스킬, 스킨, 스토리, 공략 팁. 패치 {{ version }} 기준 최신 정보."
+      "description": "{{ title }} {{ name }} ({{ roles }}): 이 LoL 챔피언의 패시브와 Q·W·E·R 스킬 효과, 소모값, 재사용 대기시간, 사거리, 스킨과 크로마, 스토리, 기본 스탯, 공략 팁과 상대법, 패치별 밸런스 변경 내역. 패치 {{ version }} 기준.",
+      "description_abilities": "{{ title }} {{ name }} ({{ roles }}), LoL 챔피언. 스킬: {{ abilities }}. 각 스킬의 효과, 소모값, 재사용 대기시간, 사거리, 스킨, 크로마, 스토리, 기본 스탯, 공략 팁. 패치 {{ version }} 기준.",
+      "description_short": "{{ name }}, LoL 챔피언: 패치 {{ version }} 기준 Q·W·E·R 스킬 효과·재사용 대기시간·사거리, 기본 스탯, 스킨과 크로마, 스토리, 공략 팁, 패치별 변경 내역."
     }
   },
   "item": {
     "list": {
       "title": "리그 오브 레전드 아이템 목록",
-      "description": "가격, 스탯, 조합식을 담은 {{ count }}개의 LoL 아이템 전체 — 패치 {{ version }} 데이터."
+      "description": "가격, 스탯, 조합식, 상위 아이템을 담은 {{ count }}개의 LoL 아이템 전체 — 카테고리와 맵으로 필터링 가능하며 아이템별 페이지에서 효과와 패치별 변경 내역을 확인할 수 있습니다. 패치 {{ version }} 데이터, League Of Data Base."
     },
     "detail": {
       "title": "{{ name }} (LoL 아이템)",
-      "description": "리그 오브 레전드의 {{ name }}: 스탯, 가격, 조합식, 상위 아이템. 패치 {{ version }} 기준 최신 정보.",
-      "description_priced": "리그 오브 레전드의 {{ name }}: 가격 {{ gold }} 골드. 효과, 조합식, 상위 아이템. 패치 {{ version }} 기준 최신 정보.",
-      "description_stats": "리그 오브 레전드의 {{ name }}: {{ stats }}. 효과, 조합식, 상위 아이템. 패치 {{ version }} 기준 최신 정보.",
-      "description_full": "리그 오브 레전드의 {{ name }}: {{ stats }}, 가격 {{ gold }} 골드. 조합식과 상위 아이템. 패치 {{ version }} 기준 최신 정보.",
+      "description": "{{ name }}, LoL 아이템: 패시브와 액티브 효과, 스탯, 가격, 조합식(필요한 하위 아이템), 상위 아이템, 사용 가능한 맵, 패치별 변경 내역. 패치 간 수치 차이도 비교할 수 있습니다 — 패치 {{ version }} 데이터.",
+      "description_priced": "{{ name }}, 가격 {{ gold }} 골드의 LoL 아이템: 패시브와 액티브 효과, 스탯, 조합식(필요한 하위 아이템), 상위 아이템, 사용 가능한 맵, 패치별 변경 내역. 패치 간 수치 차이도 비교 가능 — 패치 {{ version }} 데이터.",
+      "description_stats": "{{ name }}, LoL 아이템: {{ stats }}. 패시브와 액티브 효과, 가격, 조합식(필요한 하위 아이템), 상위 아이템, 사용 가능한 맵, 패치별 변경 내역. 패치 간 수치 차이도 비교 가능 — 패치 {{ version }}.",
+      "description_full": "{{ name }}, LoL 아이템: {{ stats }}, 가격 {{ gold }} 골드. 패시브와 액티브 효과, 조합식(필요한 하위 아이템), 상위 아이템, 사용 가능한 맵, 패치별 변경 내역. 패치 간 수치 차이도 비교 가능 — 패치 {{ version }}.",
+      "description_short": "{{ name }}, LoL 아이템: 패치 {{ version }} 기준 스탯, 가격과 판매 가격, 패시브와 액티브 효과, 조합식, 상위 아이템, 사용 가능한 맵, 패치별 변경 내역.",
       "stat": "{{ label }} {{ value }}"
     }
   },
   "rune": {
     "list": {
       "title": "리그 오브 레전드 룬 목록",
-      "description": "핵심 룬과 보조 룬을 모두 담은 {{ count }}개의 LoL 룬 계열 — 패치 {{ version }} 데이터."
+      "description": "모든 핵심 룬과 줄별로 정리한 보조 룬의 효과, 패치별 변경 내역을 담은 {{ count }}개의 LoL 룬 계열 — 룬 계열별 페이지에서 전체 룬을 한눈에 비교할 수 있습니다. 패치 {{ version }} 데이터, League Of Data Base."
     },
     "detail": {
       "title": "{{ name }} (LoL 룬 계열)",
-      "description": "리그 오브 레전드의 {{ name }} 룬 계열: 핵심 룬, 슬롯, 효과. 패치 {{ version }} 기준 최신 정보."
+      "description": "{{ name }}, LoL 룬 계열: 패치 {{ version }} 기준 핵심 룬, 줄별 보조 룬, 슬롯, 각 룬의 자세한 효과와 패치별 변경 내역. 최신 패치와 지난 패치를 모두 볼 수 있어 패치 간 차이를 비교할 수 있습니다 (League Of Data Base).",
+      "description_keystones": "{{ name }}, LoL 룬 계열. 핵심 룬: {{ keystones }}. 줄별 보조 룬과 모든 룬의 자세한 효과, 패치별 변경 내역까지 확인할 수 있습니다 — 패치 {{ version }}, League Of Data Base."
     }
   },
   "summoner": {
     "list": {
       "title": "리그 오브 레전드 소환사 주문 목록",
-      "description": "재사용 대기시간과 효과를 담은 {{ count }}개의 LoL 소환사 주문 전체 — 패치 {{ version }} 데이터."
+      "description": "효과, 재사용 대기시간, 사거리, 해제 레벨, 게임 모드를 담은 {{ count }}개의 LoL 소환사 주문 전체 — 패치별 변경 내역도 확인할 수 있어 주문끼리 쉽게 비교할 수 있습니다. 패치 {{ version }} 데이터, League Of Data Base."
     },
     "detail": {
       "title": "{{ name }} (LoL 소환사 주문)",
-      "description": "리그 오브 레전드의 소환사 주문 {{ name }}: 재사용 대기시간과 효과. 패치 {{ version }} 기준 최신 정보.",
-      "description_unlocked": "리그 오브 레전드의 소환사 주문 {{ name }}: 소환사 레벨 {{ level }}에 해제. 재사용 대기시간과 효과. 패치 {{ version }} 기준 최신 정보."
+      "description": "{{ name }}, LoL 소환사 주문: 효과, 재사용 대기시간, 사거리, 해제에 필요한 소환사 레벨, 게임 모드, 패치별 변경 내역. 최신 패치와 지난 패치를 모두 볼 수 있습니다 — 패치 {{ version }} 데이터, League Of Data Base.",
+      "description_unlocked": "{{ name }}, 소환사 레벨 {{ level }}에 해제되는 LoL 소환사 주문: 효과, 재사용 대기시간, 사거리, 게임 모드, 패치별 변경 내역. 최신 패치와 지난 패치를 모두 볼 수 있습니다 — 패치 {{ version }}, League Of Data Base.",
+      "description_short": "{{ name }}, LoL 소환사 주문: 패치 {{ version }} 기준 효과, 재사용 대기시간, 사거리, 해제에 필요한 소환사 레벨, 게임 모드, 패치별 변경 내역과 지난 패치 정보."
     }
   },
   "donate": {
     "title": "프로젝트 후원하기",
-    "description": "League Of Data Base가 무료로 빠르게 유지되도록 후원으로 프로젝트를 도와주세요."
+    "description": "League Of Data Base 후원하기: 후원금은 호스팅 비용에 쓰이며 이 LoL 백과사전을 빠르고 무료이며 광고 없이 유지합니다. 게임 내 혜택은 없습니다. 모든 후원금은 사이트 운영을 이어 가는 데 쓰입니다. 감사합니다."
   },
   "legal": {
     "notice": {
-      "description": "League Of Data Base 법적 고지: 운영자, 호스팅, 연락처."
+      "description": "League Of Data Base 법적 고지: 비공식 LoL 백과사전의 운영자 정보, 호스팅 업체, Riot Games 면책 고지(Riot Games와 무관하며 공식 인증을 받지 않았습니다), 문의와 의견을 보내는 연락 방법."
     },
     "privacy": {
-      "description": "League Of Data Base 개인정보 처리방침: 처리 데이터, 목적, 사용자의 권리."
+      "description": "League Of Data Base 개인정보 처리방침: 이 비공식 LoL 백과사전이 처리하는 개인정보, 처리 목적, 보관 기간, 사용자의 권리(열람·정정·삭제 등)와 그 권리를 행사하는 방법을 항목별로 알기 쉽게 설명합니다."
     },
     "terms": {
-      "description": "League Of Data Base 이용약관."
+      "description": "League Of Data Base 이용약관(비공식 LoL 백과사전): 무료 열람, 계정, 빌드와 공유 콘텐츠, 후원, 책임 범위 등 이 사이트를 이용할 때의 규칙. 계정 가입, 빌드 게시, 콘텐츠 공유, 후원 전에 확인해 주세요."
     },
     "cookies": {
-      "description": "League Of Data Base 쿠키 정책: 사용되는 쿠키와 관리 방법."
+      "description": "League Of Data Base 쿠키 정책: 광고·추적 쿠키는 없으며 사이트 작동에 필요한 자체 쿠키만 사용합니다. 각 쿠키의 역할과 보관 기간, 브라우저에서 쿠키를 관리하거나 삭제하는 방법을 하나씩 설명합니다."
     }
   },
   "error": {
@@ -82,22 +87,22 @@
   },
   "developers": {
     "title": "개발자용 API",
-    "description": "리그 오브 레전드 커뮤니티 데이터를 다루는 유료 REST JSON API: 공개 프로필, 공유 빌드, 조회 트렌드. 무료 등급, 크레딧 팩, 구독 제공."
+    "description": "리그 오브 레전드 커뮤니티 데이터를 다루는 유료 REST JSON API: 공개 프로필, 공유 빌드, 조회 트렌드를 JSON으로 받아 볼 수 있습니다. 무료 등급, 크레딧 팩, 구독을 제공하므로 무료 등급으로 시작해 필요할 때 유료 요금제로 넘어갈 수 있습니다."
   },
   "trends": {
     "title": "인기 LoL 빌드",
-    "description": "커뮤니티 투표로 순위가 매겨진 League of Legends 공개 빌드 — 챔피언과 게임 모드로 필터링하세요."
+    "description": "커뮤니티 투표로 순위가 매겨진 LoL 공개 빌드. 투표가 많은 순으로 아이템, 룬, 소환사 주문을 담았으며 챔피언과 게임 모드로 필터링할 수 있어 다른 플레이어가 추천하는 빌드를 바로 찾을 수 있습니다 (League Of Data Base)."
   },
   "about": {
     "title": "프로젝트 소개",
-    "description": "League Of Data Base는 무료 리그 오브 레전드 백과사전입니다. 모든 패치의 챔피언, 아이템, 룬, 소환사 주문을 라이엇 공식 Data Dragon 데이터로 21개 언어로 제공합니다.",
+    "description": "League Of Data Base는 무료 리그 오브 레전드 백과사전입니다. 모든 패치의 챔피언, 아이템, 룬, 소환사 주문을 라이엇 공식 Data Dragon 데이터로 21개 언어로 제공하며 패치별 변경 내역도 확인할 수 있습니다.",
     "data": {
       "title": "데이터와 출처",
       "description": "League Of Data Base 데이터의 출처: 라이엇 공식 Data Dragon 내보내기(패치 {{ version }})와 Community Dragon, 갱신 주기, 그리고 다루지 않는 범위."
     },
     "faq": {
       "title": "자주 묻는 질문",
-      "description": "League Of Data Base에 대한 답변: 어떤 사이트인지, 리그 오브 레전드 데이터의 출처, 갱신 주기, 계정이 필요한지 여부."
+      "description": "League Of Data Base에 대한 답변: 어떤 사이트인지, 리그 오브 레전드 데이터의 출처, 갱신 주기, 계정이 필요한지 여부. 이 무료 백과사전에 대해 자주 묻는 질문에 답합니다. 사이트를 이용하기 전에 알아 두면 좋은 내용을 한 페이지에 모았습니다."
     }
   },
   "state": {

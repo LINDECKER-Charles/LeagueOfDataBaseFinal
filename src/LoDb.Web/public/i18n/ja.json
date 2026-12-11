@@ -251,9 +251,21 @@
     },
     "detail": "詳細を見る"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "ファイター",
+        "tank": "タンク",
+        "mage": "メイジ",
+        "assassin": "アサシン",
+        "marksman": "マークスマン",
+        "support": "サポート"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
-    "description": "League of Data Baseは、League of Legendsに関する詳細な情報、ステータス、分析を提供するコミュニティ主導のプラットフォームです。高速で信頼性が高く、常に最新の情報をお届けします。"
+    "description": "League Of Data Baseは無料のリーグ・オブ・レジェンド百科事典です。すべてのパッチのチャンピオン、アイテム、ルーン、サモナースペルと各パッチの変更点を、21言語で掲載しています。最初期のパッチまで遡って調べられ、チャンピオンやアイテムの変遷を確認できます。"
   },
   "footer": {
     "copyright": "© 2025 LINDECKER Charles / Hexanti",
