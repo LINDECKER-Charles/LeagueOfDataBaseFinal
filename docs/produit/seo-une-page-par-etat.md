@@ -1141,3 +1141,11 @@ rafale `50`. **À vérifier après le déploiement en prod** :
 - `/sitemap.xml` soumis de nouveau, `/sitemaps/en/history-1.xml` soumis à part ; la Search
   Console donne pour chacun ses pages découvertes ;
 - au journal des robots, les lectures de `/sitemaps/` par Googlebot, et leurs 429.
+
+**Vérifié après le déploiement** (2026-12-11, 17:23 UTC, PR #167, `72a6a6aa`) :
+
+- `/sitemap.xml` annonce 42 fichiers, qui répondent tous 200, sans 429 ;
+- `/sitemaps/en/history-1.xml` répond 200 et `HIT`, se termine par `</urlset>` et compte
+  19 876 URL ;
+- restent à suivre : les pages découvertes par fichier dans la Search Console, et les
+  lectures de Googlebot au journal des robots.
