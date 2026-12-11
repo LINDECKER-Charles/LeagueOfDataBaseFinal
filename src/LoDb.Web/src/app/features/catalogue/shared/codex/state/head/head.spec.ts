@@ -18,10 +18,15 @@ const PATH = 'items/3078-trinity-force';
 const DESCRIPTION = 'Trinity Force in League of Legends.';
 const DESCRIPTIONS = [DESCRIPTION] as const;
 const PINNED: PageContext = { locale: 'en', version: '11.5.1', pinned: true, language: 'en_US' };
+const RESULT_PAGE_LENGTH = 160;
 
 function field(field: ChangedField['field']): ChangedField {
   return { field, subject: null };
 }
+
+const FOUR_FIELDS = ['goldTotal', 'goldBase', 'recipe', 'tags'].map((name) =>
+  field(name as ChangedField['field']),
+);
 
 // The state of the page: opened at 11.5.1, closed at `last` (open when null).
 function stateOf(last: string | null, fields: Partial<EntityState> = {}): EntityState {
@@ -60,15 +65,19 @@ describe('stateHeadOf', () => {
   });
 
   it('names three fields at most, then an ellipsis', () => {
-    const fields = ['goldTotal', 'goldBase', 'recipe', 'tags'].map((name) =>
-      field(name as ChangedField['field']),
-    );
-
-    const entry = entryOf(stateOf('11.9.1', { changedFields: fields }));
+    const entry = entryOf(stateOf('11.9.1', { changedFields: FOUR_FIELDS }));
 
     expect(stateHeadOf(entry, TEXTS, DESCRIPTIONS).description).toBe(
       `Changed in patch 11.5.1: Total cost, Purchase cost, Recipe… ${DESCRIPTION}`,
     );
+  });
+
+  it('names fewer fields when its plainest description would not fit after them all', () => {
+    const lead = 'Changed in patch 11.5.1: Total cost…';
+    const plainest = 'd'.repeat(RESULT_PAGE_LENGTH - lead.length - 1);
+    const entry = entryOf(stateOf('11.9.1', { changedFields: FOUR_FIELDS }));
+
+    expect(stateHeadOf(entry, TEXTS, [plainest]).description).toBe(`${lead} ${plainest}`);
   });
 
   it.each([

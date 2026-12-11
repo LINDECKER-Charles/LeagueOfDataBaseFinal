@@ -27,6 +27,9 @@ clics.
 - Chaque fiche propose ses descriptions de la plus riche à la plus courte
   (`DescriptionCandidates`) ; `fitDescription` garde la première qui tient en 160 caractères
   derrière son amorce (les changements du patch, pour un ouvreur), sinon la plus courte.
+  Quand même la plus courte n'y tient pas, l'amorce nomme moins de champs (trois, deux, puis
+  un, `changeSummariesOf`) : sans cela, une amorce allemande de 71 caractères menait Annie en
+  12.18.1 à 163 caractères.
 - Nouvelles clés `seo` : `champion.detail.description_abilities` et `description_short`,
   `item.detail.description_short`, `rune.detail.description_keystones`,
   `summoner.detail.description_short` ; textes de l'accueil, des listes, des tendances, du don
@@ -50,5 +53,8 @@ clics.
 - `npm run test:i18n` exige désormais ces clés dans chaque langue, avec les paramètres de
   l'anglais, ainsi que `base.description` et les descriptions de l'API, de l'à-propos et de
   la FAQ.
-- Les anciens patchs servis du stockage gardent leur ancienne description jusqu'à une passe
-  de précalcul sur une nouvelle epoch.
+- Rendus en prod par le nouveau build, 11 ouvreurs d'anciens patchs : de 122 à 152
+  caractères en anglais, de 129 à 145 en russe, en polonais et en chinois, de 132 à 163 en
+  allemand avant la correction de l'amorce ci-dessus.
+- Les anciens patchs servis du stockage gardent leur ancienne description jusqu'à ce qu'une
+  passe de précalcul les rende de nouveau.
