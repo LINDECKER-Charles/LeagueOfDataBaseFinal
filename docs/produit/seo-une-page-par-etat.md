@@ -252,14 +252,14 @@ cette version est toujours sa propre canonique (URL courte), quel que soit l'ind
 | Page | Canonique | `robots` | hreflang, JSON-LD | Sitemap |
 |---|---|---|---|---|
 | Fiche du dernier patch (URL courte) | elle-même | `index, follow` | oui | `latest.xml` |
-| Ancien patch couvert, **ouvreur d'un état clos** | elle-même | `index, follow` | oui (21 langues, même version) | `{version}.xml` de l'ouvreur |
+| Ancien patch couvert, **ouvreur d'un état clos** | elle-même | `index, follow` | oui (21 langues, même version) | `{version}.xml` de l'ouvreur, repris par l'historique de sa langue |
 | Ancien patch couvert, état clos, autre version | l'ouvreur de l'état, même langue | `index, follow` | non | non |
 | Ancien patch couvert, **état ouvert** | l'URL courte | `index, follow` | non | non |
 | Ancien patch après la fin de la couverture (index en retard sur le lecteur) | l'URL courte, comme l'état ouvert ; classe `revisable` | `index, follow` | non | non |
 | Version hors couverture : plus ancienne que son début, listée après le dernier patch, ou avant toute promotion | **règle résiduelle** : l'URL courte au chemin du dernier patch si son catalogue en_US épinglé tient l'entité (`PageOf`), sinon la page elle-même | `index, follow` | seulement si elle est sa propre canonique | non |
 | Liste d'un ancien patch | la liste nue du dernier patch (inchangé) | `index, follow` | non | non |
 | Page de patch du dernier patch `/{locale}/changes` | elle-même | `index, follow` ; `noindex, follow` si le patch n'a rien changé | oui si indexable | `latest.xml` si indexable |
-| Page de patch d'une version passée (§ 3.5) | elle-même | idem | oui si indexable | `{version}.xml` si indexable |
+| Page de patch d'une version passée (§ 3.5) | elle-même | idem | oui si indexable | `{version}.xml` si indexable, repris par l'historique de sa langue |
 
 - **`canonical` est toujours présent et non nul** sur une fiche (contrat L0 : requis). Le
   front retire `UNINDEXED`, la branche `null` de `canonicalOf` et les `?? null` des quatre
@@ -398,6 +398,13 @@ Le lot L0 fixe les records exacts du contrat ; leur contenu est décidé ici.
 
 ### 3.6 Les sitemaps et `llms.txt`
 
+*Remplacé en partie le 2026-12-11 (ADR 0005, amendement du 2026-12-11, relevé au § 12.6) :
+l'index annonce les 21 `latest.xml`, puis l'historique de chaque langue,
+`/sitemaps/{locale}/history-{n}.xml`, qui liste bout à bout, des versions passées de la plus
+ancienne à la plus récente, ce que listent les `{version}.xml`, 50 000 URL au plus par
+fichier. Un fichier d'historique est daté dans l'index par sa page la plus récente.
+`{version}.xml` reste servi, sans être annoncé. `/sitemaps/` passe à `10r/s`, rafale `50`.*
+
 - **`/sitemap.xml`** : les 21 `latest.xml`, puis les 21 `{version}.xml` de chaque version
   **couverte** plus ancienne que le dernier patch dont le fichier **n'est pas vide** (page de
   patch indexable, ou au moins un ouvreur d'état clos). « ~8 440 entrées » devient un
@@ -425,6 +432,7 @@ Le lot L0 fixe les records exacts du contrat ; leur contenu est décidé ici.
   - aucune date de sortie de patch n'est devinée : Data Dragon n'en donne pas.
 - **Cache** : `max-age=3600` comme aujourd'hui, puisque les fichiers grandissent à chaque
   promotion. Le débit de `/sitemaps/` reste borné comme aujourd'hui (§ 5 surveille les 429).
+  *Relevé à `10r/s`, rafale `50`, le 2026-12-11.*
 - **`llms.txt`** : une ligne « Game data » pour `/en/changes` ; celle de `/en/patches` devient
   « Every game patch, each linking its page of changes and its four lists as they were ».
   Les commentaires périmés de `SitePages.PatchHistory` et de `RobotsTxt` se corrigent dans le
@@ -712,6 +720,8 @@ moins 9 jours à disparaître.
 - L'exploration se perd dans les anciennes versions pendant que les URL courtes reculent : on
   scinde les sitemaps de version, ou on classe l'index par ancienneté.
 - Les 429 sur `/sitemaps/` montent : on relève `LODB_SITEMAPS_RATE`, sans toucher au code.
+  *Le 2026-12-11, aucun fichier enfant lu : l'index regroupe l'historique par langue et la
+  borne passe à `10r/s` (§ 12.6).*
 
 Les résultats s'écrivent au § 12 et dans l'amendement de l'ADR 0005, à commencer par les
 comptes réels de la première construction (états par ressource, début de la couverture), qui
@@ -953,7 +963,8 @@ lui. Elles l'emportent sur les sections citées ; les ADR en reprennent l'essent
 - **`latest.xml`** répond aussi 503 tant que la copie de l'index n'est pas chargée.
 - **Index en retard sur le lecteur** : `latest.xml` sans `/{locale}/changes`, la fin de la
   couverture annoncée comme une version passée, une version entre elle et le dernier patch en
-  404.
+  404. *Depuis le 2026-12-11, la fin de la couverture entre dans l'historique comme une version
+  passée.*
 - **`SitePages.Changes`** est le seul littéral du segment `changes` côté API ; il n'entre pas
   dans `PatchBound`. La ligne `/en/changes` de `llms.txt` est toujours présente.
 - **Index illisible pendant une promotion** : IndexNow échoue en `ingest.listener.failed` ;
@@ -1071,7 +1082,8 @@ lecture du stockage.
   ~29 500 pages que la file y avait écrites sont servies dès le branchement (§ 12.5).
 - **Retrait de l'epoch 1** (§ 4.5) : à partir du 2026-11-05.
 - **Points de contrôle** (§ 5) : 2026-11-05, 2026-11-19 et 2026-12-17 ; leurs relevés
-  s'écrivent ici.
+  s'écrivent ici. Ceux du 2026-11-05 et du 2026-11-19 n'y sont pas ; un relevé hors calendrier,
+  le 2026-12-11, est au § 12.6.
 
 ### 12.5 Lecture du stockage (2026-10-23)
 
@@ -1094,3 +1106,38 @@ Le stockage sert, mais la part de 503 ne baisse pas encore : les robots (vague d
 Cloud surtout) demandent des pages éparses parmi ~4 millions, et l'epoch 2 n'en tient que
 ~29 500. La baisse viendra de la passe « ouvreurs d'abord » ; le relevé se refait pendant et
 après elle.
+
+### 12.6 Relevé du 2026-12-11 et historique des sitemaps
+
+**Search Console**, rapport d'indexation du 2026-12-07 :
+
+| Date | Indexées | Non indexées |
+|---|---:|---:|
+| 2026-10-12 | 2 522 | 44 432 |
+| 2026-11-02 | 2 378 | 68 951 |
+| 2026-11-21 | 2 334 | 46 813 |
+| 2026-12-01 | 1 693 | 47 327 |
+| 2026-12-05 | 778 | 48 086 |
+
+- Des 778 pages indexées, 766 sont d'anciennes URL de l'ancien site, explorées surtout en
+  juillet et août, et 12 de la grammaire actuelle. « Explorée, actuellement non indexée » :
+  41 882, dont environ 460 fiches de la grammaire actuelle sur un échantillon de 1 000.
+- **Sitemaps** : `/sitemap.xml` lu le 2026-12-05, sans erreur, mais aucun des 7 581 fichiers
+  qu'il annonce n'est lu et aucune page n'est découverte. Les fichiers répondent 200 et sont
+  valides.
+- **Borne de `/sitemaps/`** : à 1 requête par seconde, rafale de 20, 30 lectures d'affilée
+  donnent 24 × 200 puis des 429. Le lien avec Googlebot n'est pas établi : les 21
+  `latest.xml`, en tête de l'index, tenaient dans la rafale.
+- **Performances** : sur 28 jours (≈ 2026-11-12 → 2026-12-09), 12 clics et 119 impressions,
+  tous les clics sur `/`.
+
+**Décision** (ADR 0005, amendement du 2026-12-11) : l'index annonce l'historique de chaque
+langue (`history-{n}.xml`) à la place des fichiers de version, et `/sitemaps/` passe à `10r/s`,
+rafale `50`. **À vérifier après le déploiement en prod** :
+
+- `/sitemap.xml` annonce 42 fichiers ;
+- `/sitemaps/en/history-1.xml` répond 200, puis `HIT` à la deuxième lecture ; il se termine
+  par `</urlset>` et compte à peu près autant d'URL que d'états clos, plus les pages de patch ;
+- `/sitemap.xml` soumis de nouveau, `/sitemaps/en/history-1.xml` soumis à part ; la Search
+  Console donne pour chacun ses pages découvertes ;
+- au journal des robots, les lectures de `/sitemaps/` par Googlebot, et leurs 429.

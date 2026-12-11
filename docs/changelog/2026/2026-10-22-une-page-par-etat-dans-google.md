@@ -7,6 +7,11 @@ summary: Les fiches montrent ce que leur patch a changé et tout leur historique
 tags: [seo, anciens-patchs, patchs, catalogue]
 ---
 
+> **Remplacé en partie le 2026-12-11** par [`sitemaps-historique-par-langue`](2026-12-11-sitemaps-historique-par-langue.md) :
+> l'index des sitemaps n'annonce plus un fichier par patch passé et par langue, mais
+> l'historique de chaque langue, en un fichier tant qu'il tient. Les pages listées ne changent
+> pas.
+
 ## Ce qui change
 
 La fiche d'un champion, d'un objet, d'une rune ou d'un sort d'invocateur raconte désormais son

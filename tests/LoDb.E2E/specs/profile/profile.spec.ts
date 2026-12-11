@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { readHead } from '../../support/head';
 import { expect, test } from '../../support/worker-account';
 
 // The editor saves to the real API, then the public card is rendered by the server for anyone
@@ -36,6 +37,7 @@ test('makes a profile public, previews it and shows it to anyone', async ({
   member: page,
   workerAccount: account,
   request,
+  page: crawler,
 }) => {
   const publicPath = `/en/u/${account.username}`;
 
@@ -71,6 +73,28 @@ test('makes a profile public, previews it and shows it to anyone', async ({
     expect(html).toContain(`${publicPath}"`);
     expect(html).toContain(CHAMPION);
     expect(response.headers()['x-robots-tag'] ?? '').not.toContain('noindex');
+  });
+
+  // A crawler that obeys robots.txt (`Disallow: /api/`) never gets the profile (`no-store`).
+  // Only that request is cut, as in trends.spec.ts: the other answers come from the page in
+  // production, not here.
+  await test.step('keeps the card indexable for a browser the profile never reaches', async () => {
+    let cut = 0;
+    await crawler.route(
+      (url) => url.pathname === `/api/profiles/${account.username}`,
+      (route) => {
+        cut += 1;
+        return route.abort();
+      },
+    );
+    await crawler.goto(publicPath);
+    await crawler.waitForLoadState('networkidle');
+
+    expect(cut).toBeGreaterThan(0);
+    const head = await readHead(crawler);
+    expect(head.robots).toBe('index, follow');
+    expect(head.canonicals.map((href) => new URL(href).pathname)).toEqual([publicPath]);
+    await expect(crawler.getByRole('heading', { level: 1 })).toContainText(account.username);
   });
 
   await test.step('hides it again once private', async () => {
