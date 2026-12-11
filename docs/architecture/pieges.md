@@ -33,6 +33,14 @@ Les règles de code et les invariants font foi dans [`AGENTS.md`](../../AGENTS.m
 
 - **`autoCsp` est incompatible avec le SSR** ; `withFetch` et `withIncrementalHydration`
   sont omis (défauts en v22).
+- **Page indexable qui résout une réponse `no-store`** (tendances, profil public) : sa requête
+  porte `HYDRATION_FALLBACK`. Le cache de transfert n'embarque aucune réponse `no-store`,
+  `private` ou `no-cache`, et le navigateur la redemande en hydratant ; un robot qui suit
+  `robots.txt` (`Disallow: /api/`) ne l'obtient jamais, et sa page tournait à la page d'erreur
+  (`noindex`, sans canonique), indexable pourtant dans le HTML du serveur. Le serveur embarque
+  sa réponse anonyme ; le navigateur la prend une fois, seulement si sa propre requête n'atteint
+  pas l'API (statut 0) : un 4xx ou un 5xx passe tel quel. Elle ne porte pas les votes du
+  lecteur : la page des tendances les relit une fois stable (`whenSignedIn`).
 - **CSP : seuls les scripts inline du build sont hachés** (`src/server/security/csp`) : ceux des
   gabarits `index.server.html` et `index.csr.html`, lus au démarrage (un gabarit absent arrête
   le serveur), plus l'appel `window.__jsaction_bootstrap(…)` du rejeu d'événements quand il

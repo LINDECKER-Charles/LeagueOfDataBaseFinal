@@ -1,5 +1,6 @@
 import type { Page } from '@playwright/test';
 import { nodesOfType, readHead } from '../../support/head';
+import { hydrated } from '../../support/hydration';
 import { expect, test } from '../../support/worker-account';
 import { createBuild } from '../builds-share/builds';
 
@@ -33,4 +34,30 @@ test('ranks a public build under its filters', async ({
   await expect(page.locator('lodb-trend-filters').getByLabel('Language')).toHaveValue('de_DE');
   const itemList = nodesOfType((await readHead(page)).jsonLd, 'ItemList');
   expect(JSON.stringify(itemList)).toContain(`/b/${build.shareToken}`);
+});
+
+// A crawler that obeys robots.txt (`Disallow: /api/`) never gets the trends, an answer the
+// transfer cache leaves out (`no-store`): the server's stands in for the browser's, and the
+// page stays the one the server rendered. Only that request is cut: here the server keys its
+// transfer cache by an origin without the port (pieges.md), so the browser asks again for the
+// answers a crawler in production reads from the page.
+test('stays indexable for a browser the trends never reach', async ({ page }) => {
+  let cut = 0;
+  await page.route(
+    (url) => url.pathname === '/api/trends',
+    (route) => {
+      cut += 1;
+      return route.abort();
+    },
+  );
+
+  await page.goto('/en/trends');
+  await page.waitForLoadState('networkidle');
+  await hydrated(page.locator('lodb-trend-filters'));
+
+  expect(cut).toBeGreaterThan(0);
+  const head = await readHead(page);
+  expect(head.robots).toBe('index, follow');
+  expect(head.canonicals.map((href) => new URL(href).pathname)).toEqual(['/en/trends']);
+  await expect(page.locator('lodb-trend-filters')).toBeVisible();
 });
