@@ -251,9 +251,21 @@
     },
     "detail": "자세히 보기"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "전사",
+        "tank": "탱커",
+        "mage": "마법사",
+        "assassin": "암살자",
+        "marksman": "원거리",
+        "support": "서포터"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
-    "description": "League of Data Base는 League of Legends에 대한 상세 정보, 스탯, 인사이트를 제공하는 커뮤니티 기반 플랫폼입니다. 빠르고 신뢰할 수 있으며 항상 최신 상태를 유지합니다."
+    "description": "League Of Data Base는 무료 리그 오브 레전드 백과사전입니다. 모든 패치의 챔피언, 아이템, 룬, 소환사 주문과 패치별 변경 내역을 21개 언어로 제공하며, 지난 패치까지 거슬러 볼 수 있어 변화를 확인할 수 있습니다."
   },
   "footer": {
     "copyright": "© 2025 LINDECKER Charles / Hexanti",

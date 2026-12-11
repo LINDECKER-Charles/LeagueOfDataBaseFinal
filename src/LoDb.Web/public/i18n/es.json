@@ -251,9 +251,21 @@
     },
     "detail": "Ver detalles"
   },
+  "facet": {
+    "champion": {
+      "roles": {
+        "fighter": "Luchador",
+        "tank": "Tanque",
+        "mage": "Mago",
+        "assassin": "Asesino",
+        "marksman": "Tirador",
+        "support": "Apoyo"
+      }
+    }
+  },
   "base": {
     "title": "League of Data Base",
-    "description": "League of Data Base es una plataforma impulsada por la comunidad que ofrece información detallada, estadísticas y análisis sobre League of Legends. Rápida, fiable y siempre actualizada."
+    "description": "League Of Data Base, enciclopedia gratuita de League of Legends: campeones, objetos, runas y hechizos de invocador por parche en 21 idiomas, con sus cambios."
   },
   "footer": {
     "copyright": "© 2025 LINDECKER Charles / Hexanti",

@@ -3,69 +3,74 @@
   "state_range_suffix": "(patch {{ first }} hingga {{ last }})",
   "home": {
     "title": "League Of Data Base — ensiklopedia League of Legends",
-    "description": "Champion, item, rune, dan summoner spell League of Legends untuk patch {{ version }} — statistik, kemampuan, dan detail dalam 21 bahasa."
+    "description": "Database League of Legends (LoL): champion, item, rune, dan summoner spell patch {{ version }} dan semua patch sebelumnya, dalam 21 bahasa, beserta perubahannya."
   },
   "champion": {
     "list": {
       "title": "Champion League of Legends",
-      "description": "Semua {{ count }} champion League of Legends dengan peran, kemampuan, dan kisahnya — data patch {{ version }}."
+      "description": "Semua {{ count }} champion League of Legends dengan peran, kemampuan, statistik dasar, skin, dan kisah, bisa difilter menurut peran dan resource — data patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, champion LoL",
-      "description": "{{ name }} di League of Legends: kemampuan, skin, kisah, dan tips, diperbarui untuk patch {{ version }}."
+      "description": "{{ name }}, {{ title }} ({{ roles }}): kemampuan, skin, kisah, statistik, dan perubahan balance champion League of Legends ini, patch {{ version }}.",
+      "description_abilities": "{{ name }}, {{ title }} ({{ roles }}), champion League of Legends. Kemampuan: {{ abilities }}. Skin, kisah, dan tips, patch {{ version }}.",
+      "description_short": "{{ name }}, champion League of Legends: kemampuan, skin, kisah, dan tips di patch {{ version }}."
     }
   },
   "item": {
     "list": {
       "title": "Item League of Legends",
-      "description": "Semua {{ count }} item League of Legends dengan harga, statistik, dan resep — data patch {{ version }}."
+      "description": "Semua {{ count }} item League of Legends dengan harga, statistik, resep, dan peningkatannya, dapat difilter berdasarkan kategori dan map — data patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, item LoL",
-      "description": "{{ name }} di League of Legends: statistik, harga, resep, dan peningkatan, diperbarui untuk patch {{ version }}.",
-      "description_priced": "{{ name }} di League of Legends seharga {{ gold }} gold: efek, resep, dan peningkatan, diperbarui untuk patch {{ version }}.",
-      "description_stats": "{{ name }} di League of Legends: {{ stats }} — efek, resep, dan peningkatan, diperbarui untuk patch {{ version }}.",
-      "description_full": "{{ name }} di League of Legends: {{ stats }} seharga {{ gold }} gold. Resep dan peningkatan, diperbarui untuk patch {{ version }}.",
+      "description": "{{ name }}, item League of Legends: fungsinya, statistik, harga, resep, peningkatan, dan perubahannya di berbagai patch — data patch {{ version }}.",
+      "description_priced": "{{ name }}, item League of Legends seharga {{ gold }} gold: fungsinya, resep, peningkatan, dan perubahannya di berbagai patch — data patch {{ version }}.",
+      "description_stats": "{{ name }}, item League of Legends: {{ stats }}. Efek, resep, peningkatan, dan perubahannya — patch {{ version }}.",
+      "description_full": "{{ name }}, item League of Legends: {{ stats }}, seharga {{ gold }} gold. Resep, peningkatan, dan perubahannya — patch {{ version }}.",
+      "description_short": "{{ name }}, item League of Legends: statistik, harga, dan resep di patch {{ version }}.",
       "stat": "{{ value }} {{ label }}"
     }
   },
   "rune": {
     "list": {
       "title": "Rune League of Legends",
-      "description": "{{ count }} jalur rune League of Legends dengan semua keystone dan rune minor — data patch {{ version }}."
+      "description": "{{ count }} jalur rune League of Legends dengan semua keystone dan rune minor, efeknya, serta perubahannya di berbagai patch — data patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, jalur rune LoL",
-      "description": "Jalur rune {{ name }} di League of Legends: keystone, slot, dan efek, diperbarui untuk patch {{ version }}."
+      "description": "{{ name }}, jalur rune League of Legends: keystone, rune minor, slot, dan efeknya di patch {{ version }}.",
+      "description_keystones": "{{ name }}, jalur rune League of Legends. Keystone: {{ keystones }}. Setiap rune dan efeknya — patch {{ version }}."
     }
   },
   "summoner": {
     "list": {
       "title": "Summoner spell League of Legends",
-      "description": "Semua {{ count }} summoner spell League of Legends dengan cooldown dan efeknya — data patch {{ version }}."
+      "description": "Semua {{ count }} summoner spell League of Legends dengan efek, cooldown, jangkauan, level pembukaan, dan mode permainannya — data patch {{ version }}."
     },
     "detail": {
       "title": "{{ name }}, summoner spell LoL",
-      "description": "Summoner spell {{ name }} di League of Legends: cooldown dan efek, diperbarui untuk patch {{ version }}.",
-      "description_unlocked": "Summoner spell {{ name }} di League of Legends, terbuka di summoner level {{ level }}: cooldown dan efek, diperbarui untuk patch {{ version }}."
+      "description": "{{ name }}, summoner spell League of Legends: efek, cooldown, jangkauan, mode permainan, dan perubahannya di berbagai patch — data patch {{ version }}.",
+      "description_unlocked": "{{ name }}, summoner spell League of Legends yang terbuka di summoner level {{ level }}: efek, cooldown, jangkauan, mode permainan, perubahan — patch {{ version }}.",
+      "description_short": "{{ name }}, summoner spell League of Legends: efek dan cooldown di patch {{ version }}."
     }
   },
   "donate": {
     "title": "Dukung proyek ini",
-    "description": "Bantu League Of Data Base tetap gratis dan cepat — dukung proyek ini dengan donasi."
+    "description": "Dukung League Of Data Base: donasi membiayai hosting dan menjaga ensiklopedia League of Legends ini cepat, gratis, dan bebas iklan, tanpa keuntungan dalam game."
   },
   "legal": {
     "notice": {
-      "description": "Pemberitahuan hukum League Of Data Base: penerbit, hosting, dan kontak."
+      "description": "Pemberitahuan hukum League Of Data Base: penerbit ensiklopedia League of Legends tidak resmi ini, hosting, disclaimer Riot Games, dan cara menghubungi kami."
     },
     "privacy": {
-      "description": "Kebijakan privasi League Of Data Base: data yang diproses, tujuan, dan hak Anda."
+      "description": "Kebijakan privasi League Of Data Base: data pribadi apa yang diproses ensiklopedia League of Legends ini, untuk tujuan apa, berapa lama, dan hak Anda."
     },
     "terms": {
-      "description": "Ketentuan penggunaan League Of Data Base."
+      "description": "Ketentuan penggunaan League Of Data Base, ensiklopedia League of Legends tidak resmi: penjelajahan gratis, akun, build, konten bersama, donasi, tanggung jawab."
     },
     "cookies": {
-      "description": "Kebijakan cookie League Of Data Base: cookie yang digunakan dan cara mengelolanya."
+      "description": "Kebijakan cookie League Of Data Base: tanpa cookie iklan atau pelacakan, hanya cookie pihak pertama yang dibutuhkan situs, fungsinya, dan cara mengelolanya."
     }
   },
   "error": {
@@ -82,22 +87,22 @@
   },
   "developers": {
     "title": "API untuk developer",
-    "description": "API REST JSON berbayar di atas data komunitas League of Legends: profil publik, build yang dibagikan, dan tren kunjungan. Tingkat gratis, paket kredit, dan langganan."
+    "description": "REST JSON API berbayar atas data komunitas League of Legends: profil publik, build yang dibagikan, tren penelusuran. Tingkat gratis, paket kredit, langganan."
   },
   "trends": {
     "title": "Build LoL yang sedang tren",
-    "description": "Build publik League of Legends yang diperingkat berdasarkan suara komunitas — filter berdasarkan champion dan mode permainan."
+    "description": "Build publik League of Legends yang diperingkat menurut suara komunitas, lengkap dengan item, rune, dan summoner spell — filter menurut champion dan mode game."
   },
   "about": {
     "title": "Tentang proyek",
-    "description": "League Of Data Base adalah ensiklopedia League of Legends gratis: juara, item, rune, dan mantra summoner untuk setiap patch, dalam 21 bahasa, dari data Data Dragon resmi Riot.",
+    "description": "League Of Data Base, ensiklopedia League of Legends gratis: champion, item, rune, dan summoner spell setiap patch, dalam 21 bahasa, dari Data Dragon milik Riot.",
     "data": {
       "title": "Data dan sumber",
       "description": "Dari mana data League Of Data Base berasal: ekspor Data Dragon resmi Riot (patch {{ version }}) dan Community Dragon, seberapa sering diperbarui, dan apa yang tidak dicakup."
     },
     "faq": {
       "title": "Pertanyaan umum",
-      "description": "Jawaban seputar League Of Data Base: apa itu, dari mana data League of Legends-nya berasal, seberapa sering diperbarui, dan apakah perlu akun."
+      "description": "Jawaban seputar League Of Data Base: apa itu, dari mana data League of Legends-nya berasal, seberapa sering diperbarui, dan apakah perlu akun untuk memakainya."
     }
   },
   "state": {

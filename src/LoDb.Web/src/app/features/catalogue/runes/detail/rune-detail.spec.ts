@@ -121,6 +121,19 @@ describe('lodb-rune-detail', () => {
 
     expect(heads.at(-1)?.image).toBe('/cdn/blobs/domination.png');
     expect(heads.at(-1)?.title).toBe('rune.detail.title {"name":"Domination"}');
+    expect(heads.at(-1)?.description).toBe(
+      'rune.detail.description_keystones ' +
+        '{"name":"Domination","keystones":"Electrocute","version":"16.19.1"}',
+    );
+  });
+
+  it('describes a path that lists no keystone by its name alone', async () => {
+    const slots = DETAILS.slots.filter((row) => row.slot !== 'keystone');
+    const { heads } = await render({ context: CONTEXT, details: { ...DETAILS, slots } });
+
+    expect(heads.at(-1)?.description).toBe(
+      'rune.detail.description {"name":"Domination","version":"16.19.1"}',
+    );
   });
 
   it('frames the "no results" of the legacy when the path has no runes', async () => {
