@@ -89,9 +89,9 @@ describe('championDescriptionsOf', () => {
 
   it("names the roles in the locale's words, the main one first as Data Dragon lists it", () => {
     const french = { ...TEXTS, main: translateFrom(ROOT_CATALOGUES.fr) };
-    const [, plain] = descriptionsOf({ abilities: [] }, { tags: ['Support', 'Mage'] }, french);
+    const [plain] = descriptionsOf({ abilities: [] }, { tags: ['Marksman', 'Fighter'] }, french);
 
-    expect(plain).toContain('(Support, Mage)');
+    expect(plain).toContain('(Tireur, Combattant)');
   });
 
   it('leaves out the abilities of a champion whose abilities have no name', () => {
