@@ -20,6 +20,12 @@ namespace LoDb.Api.Modules.Seo.Files;
 /// help: Google ignores it, and it would hold the others to a full crawl slower than patches
 /// ship. <c>/b/</c> stays crawlable so that crawlers read its <c>noindex</c>.
 /// </para>
+/// <para>
+/// <c>/u/api/</c> is the audience beacon the pages post to: a crawler that renders a page
+/// fires it too, and it was a tenth of what Google fetched from the site in December 2026.
+/// The page drops a beacon that fails. Not <c>/u/</c>: the former site's profiles lived
+/// there, and their redirections must stay readable.
+/// </para>
 /// </remarks>
 internal static class RobotsTxt
 {
@@ -31,6 +37,7 @@ internal static class RobotsTxt
         "/api/",
         "/v1/",
         "/webhooks/",
+        "/u/api/",
         "/*/account/",
         "/*/donate/checkout",
         "/*/donate/success",
