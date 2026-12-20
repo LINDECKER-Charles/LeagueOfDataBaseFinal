@@ -61,7 +61,8 @@ Comportements voulus à ne pas « corriger » : [`pieges.md`](../architecture/pi
   donc par le budget épinglé du SSR (503 au-delà) et la file de la demande. Le levier : la passe
   « ouvreurs d'abord » (~409 000 ouvreurs des états clos, environ 7 h 30 à 900 pages par
   minute), puis la passe entière. La part de 503 servies à Googlebot se suit pendant les
-  passes (spécification, § 4.3 et § 12).
+  passes (spécification, § 4.3 et § 12). Relevé du 2026-12-21 : ~75 pages d'ancien patch
+  tirées des sitemaps sur ~75 sont servies par le stockage, sans 503 (spécification, § 12.7).
 - **Pages révisables** : la copie d'avant d'une page dont l'état vient de se clore peut être
   servie environ deux heures après son nouveau rendu ; Bing peut la lire via IndexNow. Accepté.
 - **Ce que l'empreinte ne voit pas** : une correction de traduction seule, un changement de
@@ -107,6 +108,12 @@ spécification, § 12), puis 2, 4 et 8 semaines après, les 2026-11-05, 2026-11-
 Côté site : les 503 servies aux robots et la source des pages épinglées (`X-LoDb-Source`,
 journal de l'edge), l'audience Umami ([`analytics.md`](../architecture/analytics.md)). Les
 résultats s'écrivent dans la spécification et dans l'amendement de l'ADR 0005.
+
+Relevé du 2026-12-21 (spécification, § 12.7) : Google explore les pages, les trouve conformes
+et ne les indexe pas (12 pages de la grammaire actuelle) ; le seul défaut de page était le
+rendu de `/trends` et des profils chez Google. Points de contrôle suivants : 2026-12-30,
+2027-01-06, 2027-02-03 et 2027-03-23. Avant et après tout changement de l'hydratation, des
+intercepteurs, de `robots.txt` ou des résolveurs : `tools/seo/render-as-crawler.mjs`.
 
 ## Chronologie des règles
 
