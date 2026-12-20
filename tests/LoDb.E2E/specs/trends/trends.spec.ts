@@ -36,18 +36,22 @@ test('ranks a public build under its filters', async ({
   expect(JSON.stringify(itemList)).toContain(`/b/${build.shareToken}`);
 });
 
+// The status Google's renderer gives a request robots.txt forbids, where another browser
+// reports no answer at all (profile.spec.ts cuts its own that way).
+const GOOGLE_RENDERER_BLOCKED = 499;
+
 // A crawler that obeys robots.txt (`Disallow: /api/`) never gets the trends, an answer the
 // transfer cache leaves out (`no-store`): the server's stands in for the browser's, and the
 // page stays the one the server rendered. Only that request is cut: here the server keys its
 // transfer cache by an origin without the port (pieges.md), so the browser asks again for the
 // answers a crawler in production reads from the page.
-test('stays indexable for a browser the trends never reach', async ({ page }) => {
+test('stays indexable for a renderer that blocks the trends', async ({ page }) => {
   let cut = 0;
   await page.route(
     (url) => url.pathname === '/api/trends',
     (route) => {
       cut += 1;
-      return route.abort();
+      return route.fulfill({ status: GOOGLE_RENDERER_BLOCKED, body: '' });
     },
   );
 
