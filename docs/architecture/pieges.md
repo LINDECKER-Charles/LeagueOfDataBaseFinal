@@ -38,9 +38,15 @@ Les règles de code et les invariants font foi dans [`AGENTS.md`](../../AGENTS.m
   `private` ou `no-cache`, et le navigateur la redemande en hydratant ; un robot qui suit
   `robots.txt` (`Disallow: /api/`) ne l'obtient jamais, et sa page tournait à la page d'erreur
   (`noindex`, sans canonique), indexable pourtant dans le HTML du serveur. Le serveur embarque
-  sa réponse anonyme ; le navigateur la prend une fois, seulement si sa propre requête n'atteint
-  pas l'API (statut 0) : un 4xx ou un 5xx passe tel quel. Elle ne porte pas les votes du
-  lecteur : la page des tendances les relit une fois stable (`whenSignedIn`).
+  sa réponse anonyme ; le navigateur la prend une fois, dès que sa propre requête ne rapporte
+  rien sur la page : pas de réponse (statut 0), API en panne (5xx), ou erreur client qui ne
+  vient pas de l'API (408, 429, et **499**, le statut que le moteur de rendu de Google donne à
+  une requête que `robots.txt` lui interdit, là où un navigateur ne voit aucune réponse). Seul
+  un refus de l'API (les autres 4xx) passe tel quel. Ne jamais revenir à un test sur le seul
+  statut 0 : c'est ce que simule `route.abort()` de Playwright, pas ce que fait Googlebot (le
+  test en direct de la Search Console donnait encore la page d'erreur le 2026-12-20). La
+  réponse embarquée ne porte pas les votes du lecteur : la page des tendances les relit une
+  fois stable (`whenSignedIn`).
 - **CSP : seuls les scripts inline du build sont hachés** (`src/server/security/csp`) : ceux des
   gabarits `index.server.html` et `index.csr.html`, lus au démarrage (un gabarit absent arrête
   le serveur), plus l'appel `window.__jsaction_bootstrap(…)` du rejeu d'événements quand il

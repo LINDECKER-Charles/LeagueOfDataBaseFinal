@@ -20,6 +20,10 @@ l'index, alors que le serveur l'avait rendue correctement.
 
 ## Technique
 
+> **Remplacé le 2026-12-21** : le repli ne se limite plus au statut 0, que le moteur de rendu
+> de Google ne produit pas (il répond 499). Voir
+> `2026-12-21-tendances-lisibles-par-google.md`.
+
 - `HYDRATION_FALLBACK` et `hydrationFallbackInterceptor` (`core/http/interceptors/`) : le
   serveur embarque sa réponse dans l'état de la page ; le navigateur la prend une fois, si sa
   propre requête n'atteint pas l'API (statut 0). Un 4xx ou un 5xx passe tel quel.
