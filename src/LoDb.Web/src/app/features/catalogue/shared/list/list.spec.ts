@@ -250,6 +250,61 @@ describe('lodb-catalogue-list', () => {
     expect(all(fixture, '.list__sizes')).toHaveLength(0);
   });
 
+  describe('numbered pager', () => {
+    const index = (fixture: ComponentFixture<unknown>) =>
+      all(fixture, 'lodb-page-index .index__page');
+
+    it('links every page, keeps the filters of the URL and marks the current one', async () => {
+      const fixture = await render('/en/items?lang=en_GB&page=2', sourceOf(WHOLE).source);
+      const pages = index(fixture);
+      expect(pages.map((page) => page.textContent?.trim())).toEqual(['1', '2']);
+      expect(pages[0].getAttribute('href')).toBe('/en/items?lang=en_GB');
+      expect(pages[0].getAttribute('aria-label')).toBe('filter.page');
+      expect(pages[0].getAttribute('aria-current')).toBeNull();
+      expect(pages[1].getAttribute('aria-current')).toBe('page');
+      expect(pages[1].getAttribute('href')).toBe('/en/items?lang=en_GB&page=2');
+      expect(pages[1].getAttribute('aria-label')).toBe('filter.page');
+      expect(all(fixture, 'lodb-page-index nav')[0].getAttribute('aria-label')).toBe(
+        'catalogue.pages',
+      );
+    });
+
+    it('turns the page in place on a plain click and moves the focus to the results', async () => {
+      const fixture = await render('/en/items', sourceOf(WHOLE).source);
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+      index(fixture)[1].dispatchEvent(click);
+      await fixture.whenStable();
+      expect(click.defaultPrevented).toBe(true);
+      expect(names(fixture)).toEqual(['Dagger', 'Ward']);
+      expect(index(fixture)[1].getAttribute('aria-current')).toBe('page');
+      expect(document.activeElement).toBe(all(fixture, '.list__results')[0]);
+    });
+
+    it('stays put on a plain click on the current page', async () => {
+      const fixture = await render('/en/items', sourceOf(WHOLE).source);
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+      index(fixture)[0].dispatchEvent(click);
+      await fixture.whenStable();
+      expect(click.defaultPrevented).toBe(true);
+      expect(names(fixture)).toEqual(['Boots', 'Épée longue']);
+      expect(document.activeElement).not.toBe(all(fixture, '.list__results')[0]);
+    });
+
+    it('leaves a modified click to the browser', async () => {
+      const fixture = await render('/en/items', sourceOf(WHOLE).source);
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true });
+      index(fixture)[1].dispatchEvent(click);
+      expect(click.defaultPrevented).toBe(false);
+      expect(names(fixture)).toEqual(['Boots', 'Épée longue']);
+    });
+
+    it('renders nothing for a single page', async () => {
+      const whole: List = { entries: ITEMS.slice(0, 2), total: 2 };
+      const fixture = await render('/en/items', sourceOf(whole).source);
+      expect(all(fixture, 'lodb-page-index')).toHaveLength(0);
+    });
+  });
+
   it('warns while the version is being prepared', async () => {
     const fixture = await render('/en/items', sourceOf(null, 'pending').source);
     expect(all(fixture, '.notice[role=status]')).toHaveLength(1);

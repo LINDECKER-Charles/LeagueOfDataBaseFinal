@@ -1149,3 +1149,100 @@ rafale `50`. **À vérifier après le déploiement en prod** :
   19 876 URL ;
 - restent à suivre : les pages découvertes par fichier dans la Search Console, et les
   lectures de Googlebot au journal des robots.
+
+### 12.7 Relevé du 2026-12-21 : le rendu de Google et la sélection
+
+Point de contrôle « 8 semaines » du § 5, pris les 2026-12-20 et 2026-12-21.
+
+**Search Console** (rapport d'indexation du 2026-12-20) :
+
+| Mesure | Valeur |
+|---|---:|
+| Indexées | 439, dont 427 anciennes URL de l'ancien site et 12 de la grammaire actuelle |
+| Pages des sitemaps | 440 202 envoyées, 5 indexées |
+| « Détectée, actuellement non indexée » | 438 135, apparues à la première lecture de `history-{n}.xml` (≈ 2026-12-12) |
+| « Explorée, actuellement non indexée » | ≈ 43 000 ; sur un échantillon récent de 1 000 : 535 anciennes URL, 354 pages d'ancien patch, 111 URL courtes |
+| « Exclue par la balise noindex » | 482 ; validation lancée le 2026-12-11, en échec le 2026-12-19 |
+| Exploration, 90 jours | 38 800 requêtes ; 100 à 150 par jour depuis fin octobre, dont 1 à 3 pages HTML |
+| Dans ces requêtes | 10 % de `POST /u/api/send`, 20 % de 301, 1 % de 5xx (autour des 10 et 22 octobre) |
+| Performances, 3 mois | 25 clics, 781 impressions |
+| Liens externes | 45, de 3 domaines, dont 40 de l'ancien hôte `.fr` |
+
+Aucune action manuelle, aucun problème de sécurité. **Bing** : 86 300 pages indexées, 818
+clics et 27 700 impressions du 2026-11-02 au 2026-12-18, presque tous sur les pages
+`/zh-hans/` ; 68 700 URL reçues par IndexNow.
+
+**Inspection d'URL** :
+
+- `/en/items/6673-immortal-shieldbow` : explorée le 2026-12-17, « Explorée, actuellement non
+  indexée ». Le test en direct la déclare indexable, tête intacte après rendu. Bing ne l'a
+  pas explorée non plus (« Discovered but not crawled » depuis le 2026-10-14).
+- `/` : indexée, explorée le 2026-12-17 ; canonique déclarée `/en/`, canonique retenue par
+  Google : `/`. L'accueil anglais est indexé sous `/` : le montage `x-default` + redirection
+  fonctionne, ne pas y toucher.
+- `/en/trends` : le test en direct rend la page d'erreur, en `noindex`, sans canonique.
+
+**Le seul défaut de page trouvé : le rendu de `/trends` et des profils publics.** Le moteur de
+rendu de Google ne laisse pas partir une requête que `robots.txt` interdit : il répond au
+script de la page par un statut **499**, là où un navigateur rapporte 0. Le repli
+d'hydratation du 2026-12-11 ne couvrait que 0. Corrigé par la PR #182 (repli sur 0, 5xx, 408,
+429 et 499 ; [`pieges.md`](../architecture/pieges.md)). C'est ce défaut, et lui seul, qui a
+fait échouer la validation « noindex » : les 482 pages sont des explorations d'octobre.
+
+**Balayage « façon Googlebot »** (`tools/seo/render-as-crawler.mjs` : Chromium, agent de
+Googlebot pour smartphone, 499 sur tout ce que `robots.txt` interdit), sur la prod avant le
+correctif : `/en/trends` reproduit le résultat de Google ; **27 autres pages sur 27** gardent
+la même tête et le même contenu avant et après rendu (accueils de 4 langues, 4 listes, une
+page 2, patchs, différences, fiches des 4 ressources, 8 pages éditoriales, 5 pages d'ancien
+patch servies par `store`).
+
+**Autres vérifications** :
+
+- 90 URL tirées des sitemaps sur 90 répondent 200, indexables et canoniques sur elles-mêmes ;
+  ~75 pages d'ancien patch sur ~75 sont servies par le stockage (`X-LoDb-Source: store`),
+  aucune 503 sur ~200 requêtes.
+- Anciennes URL : un échantillon de 11 donne 10 × 301 vers la grammaire actuelle (une seule
+  redirection) et 1 × 404 ; l'ancien hôte `.fr` redirige en 301 en gardant le chemin.
+- Listes : 12 fiches par page, reliées par « précédent » et « suivant » seulement, soit 72
+  pages à enchaîner pour les objets ; la liste entière se lit par `/api/`, fermé aux robots.
+
+**Lecture.** Google explore ces pages, les trouve conformes, et ne les indexe pas : c'est un
+choix de sélection, pas un défaut de page. Son aide définit « Explorée, actuellement non
+indexée » comme une page explorée mais pas indexée, et « Détectée » comme une page trouvée
+mais pas encore explorée ; son équipe lit un grand nombre de pages dans ces états comme le
+signe de systèmes de qualité « non convaincus » par le site (J. Mueller, 2026-11-10, rapporté
+par Search Engine Roundtable), et précise que réduire un site ne relève pas sa qualité. Ce
+qui pèse ici : un texte de fiche qui est la donnée publique de Data Dragon, l'héritage des
+85 % de copies (§ 1.2), cinq inventaires annoncés en dix semaines, et trois domaines
+référents. La capacité du serveur n'est pas en cause (431 ms en moyenne, pas de 503 mesurée).
+La réévaluation d'un site se compte en mois ; prochain jalon, la mise à jour principale que
+Google a annoncée le 2026-12-16 pour janvier 2027 (tableau de bord d'état de la recherche).
+
+**Livré le 2026-12-21**, sans changer la règle d'indexation ni demander de passe :
+
+- le repli d'hydratation étendu au 499 (PR #182) ;
+- l'accueil garde ses aperçus quand leur relecture échoue ;
+- `robots.txt` ferme `/u/api/` ;
+- un pager numéroté sous chaque liste : chaque page de liste à un clic, chaque fiche à trois
+  clics de l'accueil dans le HTML du serveur ;
+- l'outil `tools/seo/render-as-crawler.mjs`
+  ([`developpement.md`](../guides/developpement.md)).
+
+**Ouvert, au propriétaire** :
+
+- La règle d'indexation, à geler ou à resserrer : (A) la garder telle quelle ; (B) ne plus
+  annoncer que les URL courtes et les pages de patch dans les sitemaps, l'historique restant
+  indexable et découvert par les liens (réversible, sans passe) ; (C) ramener la canonique des
+  ouvreurs sur l'URL courte (sixième changement de règle, passe de la tête sur ~409 000 pages).
+  Du 2026-10-14 au 2026-12-11, Google n'avait que ~22 800 URL annoncées et n'en a indexé que
+  12 : resserrer l'inventaire ne suffit pas à lui seul.
+- Les valeurs avant → après de chaque état sur la fiche (§ 3.4), seul levier de contenu qui
+  soit propre à LoDb ; l'index des états ne garde aujourd'hui que les codes des champs.
+- Des liens indépendants vers des pages profondes.
+- `lastmod` par URL dans `latest.xml` (1 075 URL sur 1 086 portent la date de la promotion).
+
+**Points de contrôle** : 2026-12-30, 2027-01-06, 2027-02-03 et 2027-03-23. À relire : les
+pages indexées **de la grammaire actuelle** (12), et non le total, qui baisse à mesure que les
+anciennes URL en 301 sortent ; les pages indexées de `/sitemaps/en/latest.xml` ; la part des
+URL courtes dans « Explorée, non indexée » ; les requêtes par jour et la part de HTML ; la part
+de `POST /u/api/send`, attendue vers 0 ; Bing, qui ne doit pas reculer.

@@ -17,6 +17,7 @@ import {
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import { Button } from '../../../../ui/controls/button';
 import { DialogService } from '../../../../ui/overlays/dialog-service';
+import { focusSection } from '../../../../ui/navigation/focus-section';
 import { EmptyState } from '../../../../ui/surfaces/empty-state';
 import { Skeleton } from '../../../../ui/surfaces/skeleton';
 import { FilterConsole } from '../console/filter-console';
@@ -26,6 +27,7 @@ import type { FacetDefinition } from '../facets/model/facet-definition';
 import { PAGE_SIZE_ALL } from '../filtering/grid/page-size-all';
 import { ActiveFilters } from '../results/active-filters';
 import { FilterToolbar } from '../results/filter-toolbar';
+import { PageIndex } from '../results/page-index';
 import { PageSizePicker } from '../results/page-size-picker';
 import { isSearchShortcut } from '../search/is-search-shortcut';
 import type { CatalogueListSource } from '../source/catalogue-list-source';
@@ -64,6 +66,7 @@ const [SMALLEST_PAGE_SIZE] = PAGE_SIZES;
     FilterSearch,
     FilterToolbar,
     NgTemplateOutlet,
+    PageIndex,
     PageSizePicker,
     Skeleton,
     TranslocoPipe,
@@ -106,6 +109,7 @@ export class CatalogueList<C> implements OnInit {
   private readonly console = viewChild<FilterConsole>('console');
   private readonly consoleRail = viewChild.required<ElementRef<HTMLElement>>('consoleRail');
   private readonly barSearch = viewChild.required(FilterSearch);
+  private readonly results = viewChild.required<ElementRef<HTMLElement>>('results');
   /** `/` was pressed before the console was hydrated: it hydrates, then takes the focus. */
   protected readonly isConsoleWanted = signal(false);
   /**
@@ -163,6 +167,12 @@ export class CatalogueList<C> implements OnInit {
   protected openFilters(): void {
     this.filter.anticipate();
     this.dialogs.openSheet(FilterSheet, { labelledBy: FilterSheet.HEADING_ID, data: this.filter });
+  }
+
+  // The pager sits under the grid: once the page turns, the next Tab enters the new results
+  // instead of leaving from the bottom of the list.
+  protected focusResults(): void {
+    focusSection(this.results().nativeElement);
   }
 
   protected onKeydown(event: KeyboardEvent): void {

@@ -235,6 +235,12 @@ jobs:
       - name: Test the contract check
         run: node --test tools/api/test/*.test.mjs
 
+      # The robots.txt matching and the command line of the tool that renders a page the way
+      # Google's renderer does: it runs against a deployed site, by hand, so only these are
+      # checked here.
+      - name: Test the crawler rendering tool
+        run: node --test tools/seo/test/*.test.mjs
+
       - name: Actions pinned to a full commit SHA
         run: node tools/ci/check-pinned-actions.mjs
 

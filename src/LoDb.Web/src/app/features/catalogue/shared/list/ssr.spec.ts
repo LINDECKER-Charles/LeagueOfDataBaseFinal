@@ -129,6 +129,15 @@ describe('lodb-catalogue-list rendered on the server', () => {
     expect(html).toContain('href="/en/items?page=3"');
   });
 
+  it('links every page of the list in the HTML, the current one marked', async () => {
+    const html = await renderOnServer('/en/items?page=2', []);
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    const index = parsed.querySelector('lodb-page-index');
+    const links = [...(index?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
+    expect(links).toEqual(['/en/items', '/en/items?page=2', '/en/items?page=3']);
+    expect(index?.querySelector('[aria-current=page]')?.textContent?.trim()).toBe('2');
+  });
+
   it('renders the rail whole, its script waiting for the reader in the browser', async () => {
     const html = await renderOnServer('/en/items', []);
     const parsed = new DOMParser().parseFromString(html, 'text/html');
