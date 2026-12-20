@@ -20,6 +20,8 @@ const PATH = '/api/trends';
 const PARAMS = { champion: 'Ahri', page: 2 };
 const EMBEDDED = { rows: [{ id: 7, score: 3, myVote: null }] };
 const FRESH = { rows: [{ id: 7, score: 4, myVote: 1 }] };
+// The status Search Console's live test shows for an `/api/` request the renderer blocked.
+const GOOGLE_RENDERER_BLOCKED = 499;
 // The page's transfer state, which the browser reads from `{APP_ID}-state`.
 const page = document.createElement('script');
 
@@ -88,8 +90,20 @@ describe('hydrationFallbackInterceptor', () => {
     await expect(again).rejects.toBeInstanceOf(HttpErrorResponse);
   });
 
-  it.each([HttpStatusCode.NotFound, HttpStatusCode.ServiceUnavailable])(
-    'lets an answer of the API through: %s',
+  it.each([
+    ["Google's renderer, for a request robots.txt forbids", GOOGLE_RENDERER_BLOCKED],
+    ['a throttle', HttpStatusCode.TooManyRequests],
+    ['a timeout', HttpStatusCode.RequestTimeout],
+    ['a failing API', HttpStatusCode.ServiceUnavailable],
+  ])("falls back on the server's answer on %s (%s)", async (_cause, status) => {
+    const answer = ask(BROWSER_API);
+    pending(BROWSER_API).flush(null, { status, statusText: 'Unanswered' });
+
+    expect(await answer).toEqual(EMBEDDED);
+  });
+
+  it.each([HttpStatusCode.NotFound, HttpStatusCode.BadRequest, HttpStatusCode.Forbidden])(
+    'lets a refusal of the API through: %s',
     async (status) => {
       const answer = ask(BROWSER_API);
       pending(BROWSER_API).flush(null, { status, statusText: 'API' });
