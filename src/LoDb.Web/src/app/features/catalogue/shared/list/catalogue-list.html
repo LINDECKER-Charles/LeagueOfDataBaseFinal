@@ -24,7 +24,7 @@
     }
   </aside>
 
-  <section class="list__results" [attr.aria-label]="label()">
+  <section #results class="list__results" [attr.aria-label]="label()">
     <lodb-filter-toolbar />
     @if (filter.isEngaged()) {
       <lodb-active-filters />
@@ -82,6 +82,9 @@
           </div>
         }
       </div>
+      @if (view.pageCount > 1) {
+        <lodb-page-index (turned)="focusResults()" />
+      }
       @if (isSizePickerRepeated()) {
         <lodb-page-size-picker class="list__sizes" />
       }
