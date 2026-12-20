@@ -193,6 +193,41 @@ sont celles de `tools/nginx` et de `tools/routing/check-urls.sh`, que le job `e2
 lance avant Playwright. Les tests marqués `@readonly`, qui n'écrivent rien, servent aussi de
 fumée au staging et à la production (`tools/cutover/readonly-e2e.sh`).
 
+## Rendre une page comme Google
+
+`tools/seo/render-as-crawler.mjs` charge chaque page d'un site déployé deux fois : sans
+JavaScript (le `<head>` écrit par le serveur), puis dans Chromium avec l'agent Googlebot
+smartphone, en répondant **499** (comme le moteur de rendu de Google) à toute requête de même
+origine que le `robots.txt` du site interdit pour `User-agent: *` (`--block abort` pour
+l'annulation de Playwright, statut 0). Les règles sont lues sur `{origine}/robots.txt` à
+chaque lancement. Les requêtes de mesure d'audience (`/u/` et `/api/analytics/view`) sont
+toujours annulées et comptées, quoi que dise `robots.txt`.
+
+À lancer avant et après tout changement de l'hydratation, des intercepteurs, de `robots.txt`
+ou des résolveurs de routes, et après un déploiement en production. Playwright vient de
+`tests/LoDb.E2E` (`npm ci --prefix tests/LoDb.E2E`, puis
+`npx --prefix tests/LoDb.E2E playwright install chromium`) ; `LODB_PLAYWRIGHT_FROM` désigne
+un autre dossier qui contient son `node_modules`.
+
+```bash
+MSYS_NO_PATHCONV=1 node tools/seo/render-as-crawler.mjs [--origin <url>] [--block 499|abort] \
+  /en/ /en/champions /en/champions/Ahri /en/items/6673-immortal-shieldbow \
+  /en/runes/8100-domination /en/summoners/SummonerFlash \
+  /en/10.14.1/items/3380-obsidian-cleaver /en/changes /en/patches /en/trends /en/about
+```
+
+Un chemin par type de page, dans l'ordre : accueil, liste, champion, objet, arbre de runes,
+sort d'invocateur, page d'un ancien patch, page de patch (`/changes`), liste des patchs,
+tendances et page éditoriale. 60 chemins au plus, visités un à un avec une seconde de pause.
+Sous Git Bash, `MSYS_NO_PATHCONV=1` empêche de réécrire `/en/`.
+
+Une ligne par page : `OK` si le rendu est `index, follow` et que `robots`, la canonique et le
+titre sont ceux du serveur, `DIFF` sinon, `ERROR` si la navigation échoue (code de sortie 1 ;
+2 pour une erreur d'usage ou d'installation). Les lignes `served` et `rendered` donnent meta
+robots, canonique, titre, nombre d'alternates `hreflang`, blocs JSON-LD, `h1`, mots de
+`<main>` et liens internes ; `blocked` liste les chemins refusés par `robots.txt`, `errors`
+les erreurs de console (les 499 attendues y figurent).
+
 ## Emplacements
 
 Un emplacement est une seconde stack, isolée par son nom de projet et par ses ports, pour
