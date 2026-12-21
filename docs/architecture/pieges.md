@@ -46,7 +46,8 @@ Les règles de code et les invariants font foi dans [`AGENTS.md`](../../AGENTS.m
   statut 0 : c'est ce que simule `route.abort()` de Playwright, pas ce que fait Googlebot (le
   test en direct de la Search Console donnait encore la page d'erreur le 2026-12-20). La
   réponse embarquée ne porte pas les votes du lecteur : la page des tendances les relit une
-  fois stable (`whenSignedIn`).
+  fois stable (`whenSignedIn`). `tools/seo/render-as-crawler.mjs` reproduit ce rendu de
+  Google (499 sur ce que `robots.txt` interdit) : [`developpement.md`](../guides/developpement.md).
 - **CSP : seuls les scripts inline du build sont hachés** (`src/server/security/csp`) : ceux des
   gabarits `index.server.html` et `index.csr.html`, lus au démarrage (un gabarit absent arrête
   le serveur), plus l'appel `window.__jsaction_bootstrap(…)` du rejeu d'événements quand il

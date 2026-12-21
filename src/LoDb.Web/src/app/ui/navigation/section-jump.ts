@@ -1,23 +1,11 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
-
-/** Marks a section this service made focusable, so base.css hides its focus ring. */
-const SECTION_TARGET = 'data-section-target';
+import { focusSection } from './focus-section';
 
 /** A click that asks for nothing but following the link: a modified one opens a new tab. */
 function isPlainClick(event: MouseEvent): boolean {
   return event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
-}
-
-// A native `#` link moves the sequential focus starting point to its target, so the next Tab
-// enters the section: a section is not focusable, and -1 lets it take the focus.
-function focusSection(target: HTMLElement): void {
-  if (!target.hasAttribute('tabindex')) {
-    target.setAttribute('tabindex', '-1');
-    target.setAttribute(SECTION_TARGET, '');
-  }
-  target.focus({ preventScroll: true });
 }
 
 /**

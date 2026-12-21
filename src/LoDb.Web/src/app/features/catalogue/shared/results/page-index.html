@@ -1,0 +1,14 @@
+<nav class="index" [attr.aria-label]="'catalogue.pages' | transloco">
+  @for (link of links(); track link.page) {
+    <a
+      class="index__page"
+      [class.index__page--current]="link.isCurrent"
+      [href]="link.href"
+      [attr.aria-current]="link.isCurrent ? 'page' : null"
+      [attr.aria-label]="'filter.page' | transloco: { page: link.page, count: count() }"
+      (click)="go($event, link)"
+    >
+      {{ link.page }}
+    </a>
+  }
+</nav>
