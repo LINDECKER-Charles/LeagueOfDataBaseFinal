@@ -1228,6 +1228,28 @@ Google a annoncée le 2026-12-16 pour janvier 2027 (tableau de bord d'état de l
 - l'outil `tools/seo/render-as-crawler.mjs`
   ([`developpement.md`](../guides/developpement.md)).
 
+**Vérifié après les déploiements** (PR #184, en prod le 2026-12-20 à 23:57 UTC ; PR #185, en
+prod le 2026-12-21 à 00:40 UTC) :
+
+- test en direct de la Search Console sur `/en/trends`, à 00:00 UTC : « La page peut être
+  indexée », indexation autorisée, canonique déclarée sur elle-même (avant : page d'erreur) ;
+- test en direct d'une page d'ancien patch servie par le stockage
+  (`/en/10.14.1/items/3380-obsidian-cleaver`) : indexable ; son « noindex » de l'index date de
+  l'exploration du 2026-10-20 ;
+- `tools/seo/render-as-crawler.mjs` sur la prod : 14 pages sur 14 `OK` (accueils, 4 listes,
+  deux pages de liste, fiches, ancien patch, `/changes`, `/trends`), autant de liens rendus
+  que de liens servis ; le pager tient ses 72 liens sur `/en/items?page=5` ; 7 autres pages
+  d'ancien patch `OK`. Un `DIFF` isolé sur une page d'ancien patch dans la minute qui a suivi
+  le premier déploiement, non reproduit ;
+- `/robots.txt` porte `Disallow: /u/api/` ;
+- les exemples du motif « Exclue par la balise noindex » répondent aujourd'hui en 301 sans
+  corps (anciennes URL) ou en `index, follow` (`/{locale}/trends`) : validation relancée le
+  2026-12-21 (482 pages en cours de traitement) ;
+- indexation demandée à la main pour `/en/champions`, `/en/items`, `/en/runes`,
+  `/en/summoners`, `/en/patches` et `/en/changes`. Les quatre listes étaient « Explorée,
+  actuellement non indexée » (explorées entre le 2026-12-01 et le 2026-12-19) ; `/en/patches`
+  et `/en/changes`, annoncées par `latest.xml`, étaient inconnues de l'inspection d'URL.
+
 **Ouvert, au propriétaire** :
 
 - La règle d'indexation, à geler ou à resserrer : (A) la garder telle quelle ; (B) ne plus
