@@ -1241,6 +1241,15 @@ prod le 2026-12-21 à 00:40 UTC) :
   que de liens servis ; le pager tient ses 72 liens sur `/en/items?page=5` ; 7 autres pages
   d'ancien patch `OK`. Un `DIFF` isolé sur une page d'ancien patch dans la minute qui a suivi
   le premier déploiement, non reproduit ;
+- pages d'ancien patch servies par le stockage après le second déploiement, une par gabarit
+  (fiche de champion, d'objet, de rune, de sort, page de patch) : 7 sur 7 `OK`, avec leur
+  ancien bundle. L'indexation ne demande aucune passe de pré-rendu ;
+- limite : la première page des listes d'un ancien patch (`/en/10.14.1/items`), servie par le
+  stockage, garde son ancien bundle et n'a pas le pager ; les suivantes (`?page=2`), rendues
+  par le SSR, l'ont. Ces listes ne sont pas des entrées de l'index (canonique vers la liste
+  courante, absentes des sitemaps) : le pager n'y viendrait que par une passe sur une epoch
+  neuve ([`configuration.md`](../guides/configuration.md), « Monter l'epoch des anciens
+  patchs »), non lancée ;
 - `/robots.txt` porte `Disallow: /u/api/` ;
 - les exemples du motif « Exclue par la balise noindex » répondent aujourd'hui en 301 sans
   corps (anciennes URL) ou en `index, follow` (`/{locale}/trends`) : validation relancée le

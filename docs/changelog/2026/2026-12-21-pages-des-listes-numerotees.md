@@ -19,3 +19,7 @@ Chaque entité est à deux clics d'une liste au lieu d'une chaîne de liens « s
 pages à suivre pour les champions, 72 pour les objets, là où les moteurs de recherche
 abandonnent bien avant. Les liens sont de vrais `<a href>` rendus par le serveur
 (`lodb-page-index`), sous la grille.
+
+La première page des listes d'un ancien patch est servie par le stockage des pages pré-rendues,
+avec le bundle de son rendu : elle reçoit le pager à la prochaine passe sur une epoch neuve.
+Ses pages suivantes, rendues à la demande, l'ont déjà.
