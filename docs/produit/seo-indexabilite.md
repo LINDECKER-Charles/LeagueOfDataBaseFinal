@@ -45,7 +45,7 @@ catalogues, jamais celui de l'index.
 | Anciennes URL (ancien site) | 301 directe vers la canonique de l'état à la version nommée (l'ouvreur d'un état clos, l'URL courte de l'état ouvert) ; sans état à cette version, l'URL courte si le dernier patch porte l'id, sinon la fiche épinglée, sinon une 302 vers la liste ; sans version, un champion, un objet ou un sort retiré mène à l'ouvreur de son dernier état ; une voie de runes absente du dernier patch garde la règle du 2026-10-16 ; une liste mène à la liste nue | `src/LoDb.Api/Modules/Legacy/` |
 | Sitemaps | L'index annonce les 21 `latest.xml`, puis l'historique de chaque langue (`history-{n}.xml`, 42 entrées tant qu'une langue tient en un fichier ; 7 581 fichiers de version annoncés avant le 2026-12-11) ; l'historique liste, des versions couvertes passées de la plus ancienne à la plus récente, la page de patch (si elle a changé quelque chose), puis les ouvreurs des états clos ouverts à cette version, lus dans l'index seul, 50 000 URL au plus par fichier ; `{version}.xml` reste servi, sans être annoncé ; `latest.xml` ajoute `/{locale}/changes` ; `lastmod` : la clôture de l'état pour un ouvreur, la promotion qui a fait passer la version (ou la construction de l'index) pour une page de patch, la page la plus récente pour un fichier d'historique ; `max-age=3600` ; nginx à `10r/s`, rafale `50` ; 404 hors de la couverture, 503 tant que l'index n'est pas chargé | `src/LoDb.Api/Modules/Seo/Sitemaps/` |
 | IndexNow | À chaque promotion : toutes les URL courtes, puis les pages de patch qui ont changé quelque chose depuis le patch promu avant, puis les ouvreurs des états clos depuis ; rien si l'index ne couvre pas la version ; coupé sans clé (`seo.indexnow.planned`) | `src/LoDb.Api/Modules/Seo/IndexNow/` |
-| `robots.txt`, `llms.txt` | Générés par l'API ; `llms.txt` cite `/en/changes` | `src/LoDb.Api/Modules/Seo/Files/` |
+| `robots.txt`, `llms.txt` | Générés par l'API ; `robots.txt` ferme `/api/`, `/v1/`, `/admin`, `/webhooks/`, les pages de compte et de don, et `/u/api/` (la balise d'audience, que le rendu d'un robot déclenche aussi) ; `llms.txt` cite `/en/changes` | `src/LoDb.Api/Modules/Seo/Files/` |
 | Staging | `LODB_NOINDEX=1` : `X-Robots-Tag: noindex, nofollow` et 403 aux robots d'IA, jamais `Disallow: /` | `docker/nginx/snippets/security-headers.conf`, `docker/nginx/nginx.conf` |
 | Pages des anciens patchs | Servies par le cache `lodb_archive` (autant que dit la `Cache-Control` de l'objet : un an figée, une heure révisable), le stockage pré-rendu (derrière `LODB_PAGES_STORE_ENABLED`, à `1` en prod depuis le 2026-10-23), puis le SSR dans un budget borné (503 avec `Retry-After` au-delà) ; chaque page refusée entre dans la file de la demande, chaque page d'un état que la promotion clôt dans la file des états clos | ADR 0011, `docker/nginx/sites/site.conf`, `src/LoDb.Api/Modules/Admin/Prerender/Revision/` |
 
@@ -61,7 +61,8 @@ Comportements voulus à ne pas « corriger » : [`pieges.md`](../architecture/pi
   donc par le budget épinglé du SSR (503 au-delà) et la file de la demande. Le levier : la passe
   « ouvreurs d'abord » (~409 000 ouvreurs des états clos, environ 7 h 30 à 900 pages par
   minute), puis la passe entière. La part de 503 servies à Googlebot se suit pendant les
-  passes (spécification, § 4.3 et § 12).
+  passes (spécification, § 4.3 et § 12). Relevé du 2026-12-21 : ~75 pages d'ancien patch
+  tirées des sitemaps sur ~75 sont servies par le stockage, sans 503 (spécification, § 12.7).
 - **Pages révisables** : la copie d'avant d'une page dont l'état vient de se clore peut être
   servie environ deux heures après son nouveau rendu ; Bing peut la lire via IndexNow. Accepté.
 - **Ce que l'empreinte ne voit pas** : une correction de traduction seule, un changement de
@@ -107,6 +108,12 @@ spécification, § 12), puis 2, 4 et 8 semaines après, les 2026-11-05, 2026-11-
 Côté site : les 503 servies aux robots et la source des pages épinglées (`X-LoDb-Source`,
 journal de l'edge), l'audience Umami ([`analytics.md`](../architecture/analytics.md)). Les
 résultats s'écrivent dans la spécification et dans l'amendement de l'ADR 0005.
+
+Relevé du 2026-12-21 (spécification, § 12.7) : Google explore les pages, les trouve conformes
+et ne les indexe pas (12 pages de la grammaire actuelle) ; le seul défaut de page était le
+rendu de `/trends` et des profils chez Google. Points de contrôle suivants : 2026-12-30,
+2027-01-06, 2027-02-03 et 2027-03-23. Avant et après tout changement de l'hydratation, des
+intercepteurs, de `robots.txt` ou des résolveurs : `tools/seo/render-as-crawler.mjs`.
 
 ## Chronologie des règles
 

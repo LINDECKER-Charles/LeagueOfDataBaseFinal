@@ -20,6 +20,7 @@ public sealed class SeoFileTests
             Disallow: /api/
             Disallow: /v1/
             Disallow: /webhooks/
+            Disallow: /u/api/
             Disallow: /*/account/
             Disallow: /*/donate/checkout
             Disallow: /*/donate/success

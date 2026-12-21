@@ -309,6 +309,50 @@ describe('injectRefreshedSections', () => {
     await vi.advanceTimersByTimeAsync(60_000);
     expect(requested.filter((url) => url.includes('/items?'))).toHaveLength(1);
   });
+
+  // A crawler that obeys robots.txt never reaches the API: what the server rendered stays.
+  it('keeps the section the route resolved when its second read fails', async () => {
+    vi.useFakeTimers();
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([simulatedApi({ failing: ['items'] }, [])])),
+        { provide: API_BASE_URL, useValue: '' },
+      ],
+    });
+    const context = { locale: 'en', version: LATEST, pinned: false, language: 'en_US' } as const;
+    const list = { path: '/en/items', query: {} };
+    const resolved: HomeSection = { resource: 'items', list, total: 7, cards: [] };
+    const sections = { champions: resolved, items: resolved, runes: resolved, summoners: resolved };
+    const data = signal<HomeData>({ context, sections, retryAfterMs: 5000 });
+    const refreshed = TestBed.runInInjectionContext(() => injectRefreshedSections(data));
+    TestBed.tick();
+    await vi.advanceTimersByTimeAsync(5000);
+
+    expect(refreshed().items).toBe(resolved);
+    expect(refreshed().champions).not.toBe(resolved);
+    expect(refreshed().champions.cards.length).toBeGreaterThan(0);
+  });
+
+  it('keeps every section for a crawler, which reads none of them again', async () => {
+    vi.useFakeTimers();
+    const failing = ['champions', 'items', 'runes', 'summoners'];
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(withInterceptors([simulatedApi({ failing }, [])])),
+        { provide: API_BASE_URL, useValue: '' },
+      ],
+    });
+    const context = { locale: 'en', version: LATEST, pinned: false, language: 'en_US' } as const;
+    const list = { path: '/en/items', query: {} };
+    const resolved: HomeSection = { resource: 'items', list, total: 7, cards: [] };
+    const sections = { champions: resolved, items: resolved, runes: resolved, summoners: resolved };
+    const data = signal<HomeData>({ context, sections, retryAfterMs: 5000 });
+    const refreshed = TestBed.runInInjectionContext(() => injectRefreshedSections(data));
+    TestBed.tick();
+    await vi.advanceTimersByTimeAsync(5000);
+
+    expect(Object.values(refreshed()).every((section) => section === resolved)).toBe(true);
+  });
 });
 
 describe('injectRetryTransfer', () => {
