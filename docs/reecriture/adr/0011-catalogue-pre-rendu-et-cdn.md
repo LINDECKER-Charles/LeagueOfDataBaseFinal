@@ -40,7 +40,10 @@
     2026-10-23 ;
   - le 2026-10-27, nginx ne garde plus les pages du stockage, seulement les rendus du SSR,
     dans 2 Go (voir § « Amendement du 2026-10-27 — nginx ne garde plus les pages du
-    stockage »).
+    stockage ») ;
+  - le 2026-12-22, un échec du stockage ne renvoie au SSR que la page demandée, jamais les
+    suivantes (voir § « Amendement du 2026-12-22 — un échec du stockage ne vaut que pour sa
+    page »).
 - **Remplace** : la spécification du cache recyclé de 68 Go, interrompue et jamais
   publiée
 - **Détail** : [spécification](../../produit/pre-rendu-catalogue-cdn.md) (lots, réglages,
@@ -504,3 +507,39 @@ Alternative écartée : garder `lodb_archive` devant le stockage avec `LODB_ARCH
 (gardée à la 2ᵉ demande). Le nombre de fichiers écrits dépendrait du rythme des robots, qui
 peut passer à deux demandes par jour sans prévenir, pour un gain de 40 ms sur une minorité de
 pages.
+
+## Amendement du 2026-12-22 — un échec du stockage ne vaut que pour sa page
+
+Relevé du 2026-12-22, jour d'un balayage par un robot à adresses résidentielles (49 208 requêtes
+de 47 357 adresses en 7 minutes, 226 par seconde à la pointe) :
+
+- **Panne de 15:59 à 16:01 UTC** : 48 % des requêtes en `500`, `502`, `504` ou abandonnées.
+  nginx n'avait plus de connexions (`worker_connections`, 1024) ni de descripteurs
+  (`accept4() failed (24)`), des requêtes restant ouvertes plus de 10 s.
+- **Cascade quotidienne** : l'upstream du stockage gardait les défauts de nginx, un échec
+  écartant une adresse pendant 10 s. Le nom du stockage n'a que deux adresses à la fois : deux
+  poignées de main TLS trop lentes le rendaient indisponible en entier (`no live upstreams`). De
+  44 000 à 1,3 million de ces lignes par jour entre le 16 et le 22, pour 1 300 à 34 000 poignées
+  de main expirées. Les pages stockées partaient alors au SSR, dont le couloir épinglé les
+  refusait : 107 655 réponses `503` le 22 avant 16:12 UTC, contre 9 428 la veille entière.
+
+Décision :
+
+- **`max_fails=0` sur `lodb_pages_store`.** Chaque page interroge le stockage ; un échec ne
+  renvoie au SSR que la page demandée.
+- **nginx tient plus de requêtes lentes** : 4 096 connexions et 8 192 fichiers ouverts par
+  processus, 32 connexions gardées vers le stockage par processus (au lieu de 8), quota de
+  0,5 cœur (au lieu de 0,25). Les quotas des services des visiteurs passent à 3,25 des 4 vCPU.
+
+Conséquences :
+
+- Un stockage vraiment en panne n'est plus écarté : chaque page attend les bornes de
+  `snippets/pages-store/request.conf` (4 s au plus) avant le SSR, et tient ses connexions
+  pendant ce temps. La hausse des connexions va donc avec `max_fails=0`.
+- La cause des poignées de main lentes n'est pas établie : quota de nginx, CPU repris par
+  l'hébergeur ou réseau vers Scaleway. Les nouveaux réglages ne la supposent pas ; à relire dans
+  le journal de nginx (`SSL handshaking to upstream`).
+- Une URL à paramètres (`?page=N`) n'est pas stockée : elle reste au SSR et à son délestage.
+
+Alternative écartée : un seuil plus haut (`max_fails=20`). Sous une rafale, les échecs se
+comptent par dizaines en 10 s sur deux adresses : la cascade reviendrait au pire moment.

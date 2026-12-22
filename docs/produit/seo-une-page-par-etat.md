@@ -1228,6 +1228,37 @@ Google a annoncée le 2026-12-16 pour janvier 2027 (tableau de bord d'état de l
 - l'outil `tools/seo/render-as-crawler.mjs`
   ([`developpement.md`](../guides/developpement.md)).
 
+**Vérifié après les déploiements** (PR #184, en prod le 2026-12-20 à 23:57 UTC ; PR #185, en
+prod le 2026-12-21 à 00:40 UTC) :
+
+- test en direct de la Search Console sur `/en/trends`, à 00:00 UTC : « La page peut être
+  indexée », indexation autorisée, canonique déclarée sur elle-même (avant : page d'erreur) ;
+- test en direct d'une page d'ancien patch servie par le stockage
+  (`/en/10.14.1/items/3380-obsidian-cleaver`) : indexable ; son « noindex » de l'index date de
+  l'exploration du 2026-10-20 ;
+- `tools/seo/render-as-crawler.mjs` sur la prod : 14 pages sur 14 `OK` (accueils, 4 listes,
+  deux pages de liste, fiches, ancien patch, `/changes`, `/trends`), autant de liens rendus
+  que de liens servis ; le pager tient ses 72 liens sur `/en/items?page=5` ; 7 autres pages
+  d'ancien patch `OK`. Un `DIFF` isolé sur une page d'ancien patch dans la minute qui a suivi
+  le premier déploiement, non reproduit ;
+- pages d'ancien patch servies par le stockage après le second déploiement, une par gabarit
+  (fiche de champion, d'objet, de rune, de sort, page de patch) : 7 sur 7 `OK`, avec leur
+  ancien bundle. L'indexation ne demande aucune passe de pré-rendu ;
+- limite : la première page des listes d'un ancien patch (`/en/10.14.1/items`), servie par le
+  stockage, garde son ancien bundle et n'a pas le pager ; les suivantes (`?page=2`), rendues
+  par le SSR, l'ont. Ces listes ne sont pas des entrées de l'index (canonique vers la liste
+  courante, absentes des sitemaps) : le pager n'y viendrait que par une passe sur une epoch
+  neuve ([`configuration.md`](../guides/configuration.md), « Monter l'epoch des anciens
+  patchs »), non lancée ;
+- `/robots.txt` porte `Disallow: /u/api/` ;
+- les exemples du motif « Exclue par la balise noindex » répondent aujourd'hui en 301 sans
+  corps (anciennes URL) ou en `index, follow` (`/{locale}/trends`) : validation relancée le
+  2026-12-21 (482 pages en cours de traitement) ;
+- indexation demandée à la main pour `/en/champions`, `/en/items`, `/en/runes`,
+  `/en/summoners`, `/en/patches` et `/en/changes`. Les quatre listes étaient « Explorée,
+  actuellement non indexée » (explorées entre le 2026-12-01 et le 2026-12-19) ; `/en/patches`
+  et `/en/changes`, annoncées par `latest.xml`, étaient inconnues de l'inspection d'URL.
+
 **Ouvert, au propriétaire** :
 
 - La règle d'indexation, à geler ou à resserrer : (A) la garder telle quelle ; (B) ne plus
