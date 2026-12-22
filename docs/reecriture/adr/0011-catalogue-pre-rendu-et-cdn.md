@@ -518,10 +518,16 @@ de 47 357 adresses en 7 minutes, 226 par seconde à la pointe) :
   (`accept4() failed (24)`), des requêtes restant ouvertes plus de 10 s.
 - **Cascade quotidienne** : l'upstream du stockage gardait les défauts de nginx, un échec
   écartant une adresse pendant 10 s. Le nom du stockage n'a que deux adresses à la fois : deux
-  poignées de main TLS trop lentes le rendaient indisponible en entier (`no live upstreams`). De
-  44 000 à 1,3 million de ces lignes par jour entre le 16 et le 22, pour 1 300 à 34 000 poignées
-  de main expirées. Les pages stockées partaient alors au SSR, dont le couloir épinglé les
-  refusait : 107 655 réponses `503` le 22 avant 16:12 UTC, contre 9 428 la veille entière.
+  poignées de main TLS trop lentes le rendaient indisponible en entier (`no live upstreams`). Du
+  16 au 21, de 428 à 24 096 demandes par jour en ont souffert, pour 25 à 612 poignées de main
+  expirées ; le 22, 59 413 pour 1 778. Les pages stockées partaient alors au SSR, dont le
+  couloir épinglé les refusait.
+- **Réponses `503`** : 107 655 le 22 avant 16:12 UTC, contre 9 428 la veille entière. Sur un
+  relevé de 15 minutes, un tiers vient de la cascade (4 780 sur 14 223) et le reste des listes
+  `?page=N`, que le stockage ne garde pas.
+
+Les lignes de nginx se comptent **distinctes** (`count_uniq(_msg)`) : la collecte enregistre
+plusieurs fois la même, jusqu'à 240 fois un jour calme.
 
 Décision :
 
