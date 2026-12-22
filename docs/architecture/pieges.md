@@ -514,7 +514,10 @@ Les règles de code et les invariants font foi dans [`AGENTS.md`](../../AGENTS.m
   réponse du stockage** (ADR 0011, amendement du 2026-10-27), voulu : un robot demande chaque
   URL environ une fois par jour, et une copie par page lue remplissait en un jour les 20 Go du
   cache et, par les inodes de ses fichiers, toute la limite mémoire de nginx, pour 19 % de
-  `HIT`. Ne pas le rétablir. `lodb_archive` ne garde que les rendus du SSR (page absente du
+  `HIT`. Ne pas le rétablir. **`max_fails=0` sur l'upstream du stockage** (`sites/site.conf`,
+  ADR 0011, amendement du 2026-12-22), voulu aussi : par défaut, un seul échec écarte une adresse
+  10 s, le nom n'en a que deux à la fois, et toutes les pages stockées partaient alors au SSR,
+  qui les refuse. `lodb_archive` ne garde que les rendus du SSR (page absente du
   stockage, query, chemin qu'aucune passe n'écrit, dernier patch épinglé), 2 Go au plus. Clé
   **sans révision**, préfixée par les deux epochs
   (`LODB_ARCHIVE_EPOCH.LODB_ARCHIVE_SERVE_EPOCH`, § « Catalogue pré-rendu » ci-dessous). Un

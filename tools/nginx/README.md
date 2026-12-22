@@ -88,6 +88,11 @@ request, while a bundle is kept a year whatever its object says; a patch page
 `pages-store/nginx-pages-store-unreachable.test.mjs` boots it twice more, in front of a store
 whose certificate it cannot verify, then one whose name does not resolve: each time it starts and
 renders every page with the SSR server.
+`pages-store/nginx-pages-store-failures.test.mjs` boots it in front of a store of two addresses
+(`hasSecondStore`, `lib/stack.mjs`; nginx never sets a lone address aside): after a page neither
+answers in time, the next ones still come from the store (`max_fails=0`, ADR 0011, amendment of
+2026-12-22), and each worker may open the files its connections need, though every stack here
+starts under the 1024 that Docker gives a process on a host.
 
 `maintenance-page.test.mjs` and `maintenance-sources.test.mjs` need neither Docker nor the image:
 the first runs the page's scripts (`docker/nginx/maintenance/assets`) in a stand-in for the
