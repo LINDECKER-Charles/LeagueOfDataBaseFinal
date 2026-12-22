@@ -485,11 +485,11 @@ processus (`pids`).
 | `web-ssr-prerender` | `1.0` | `128` | `256` | `704m` |
 | `api` | `1.25` | `1024` | `512` | `1152m` |
 | `postgres` | `0.5` | `1024` | `256` | `512m` |
-| `nginx` | `0.25` | `2048` | `256` | `512m` |
+| `nginx` | `0.5` | `2048` | `256` | `512m` |
 | `migrate` | — | — | `256` | `128m` |
 | `states` | `0.5` | `512` | `256` | `512m` |
 
-Les quotas des services des visiteurs totalisent 3 des 4 vCPU de l'hôte : sous une charge
+Les quotas des services des visiteurs totalisent 3,25 des 4 vCPU de l'hôte : sous une charge
 qui les dépasse, la stack déleste (`503` avec `Retry-After`) au lieu de prendre l'hôte des
 autres projets. Le SSR de la passe (`web-ssr-prerender`) s'y ajoute au poids le plus bas :
 le noyau ne lui cède que le CPU que personne ne demande, et son régulateur le freine avant

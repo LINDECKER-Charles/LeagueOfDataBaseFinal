@@ -48,7 +48,7 @@ LODB_MAIL_PORT=18125 docker compose -p lodb-dev-e1 -f compose.yaml \
   restent, ce ne sont pas des bornes.
 - Il pose les limites mémoire de `compose.deploy.yaml` et les quotas CPU prévus pour l'hôte
   (`cpus` / `cpu_shares` / `pids`) : web-ssr 1,0 / 1024 / 256, api 1,25 / 1024 / 512,
-  postgres 0,5 / 1024 / 256, nginx 0,25 / 2048 / 256. Le test vérifie qu'ils suivent ceux de
+  postgres 0,5 / 1024 / 256, nginx 0,5 / 2048 / 256. Le test vérifie qu'ils suivent ceux de
   `compose.deploy.yaml` dès que celui-ci en pose. Le SSR de la passe (`web-ssr-prerender`)
   reçoit ceux de la prod, 1,0 / 128 / 256 : un banc avec une passe en cours mesure ce que les
   visiteurs reçoivent à côté d'elle. Sa voie a le budget de `compose.yaml`

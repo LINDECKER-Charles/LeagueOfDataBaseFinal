@@ -48,15 +48,18 @@ const ROBOT_JOURNAL = '/tmp/robot-journal.log';
 const HARDENING = ['--read-only', '--cap-drop', 'ALL', '--security-opt',
   'no-new-privileges:true', '--tmpfs', '/tmp:size=64m', '--tmpfs', '/srv/storage',
   '--tmpfs', '/srv/maintenance'];
+// The open files Docker gives a process on a host whose daemon sets none of its own (systemd's
+// default, soft then hard): below what nginx's connections need, which it raises itself.
+const OPEN_FILES = ['--ulimit', 'nofile=1024:524288'];
 const VOLUMES = ['pages', 'archive', 'assets', 'seo', 'legacy', 'temp'];
 
 function docker(...args) {
   return run('docker', args, { maxBuffer: 1024 * 1024 });
 }
 
-async function startStub(image, network, name) {
+async function startStub(image, network, { name, answersFor }) {
   const conf = await readFile(STUB_CONF, 'utf8');
-  const aliases = UPSTREAM_ALIASES.flatMap((alias) => ['--network-alias', alias]);
+  const aliases = answersFor.flatMap((alias) => ['--network-alias', alias]);
   const { certificate, key } = selfSignedCertificate(STORE_ALIAS);
   const variables = { STUB_CONF: conf, STORED_PAGE, STORE_CERTIFICATE: certificate,
     STORE_KEY: key };
@@ -70,8 +73,8 @@ async function startNginx(image, network, name, environment) {
   const variables = Object.entries(environment)
     .flatMap(([key, value]) => ['-e', `${key}=${value}`]);
   const volumes = VOLUMES.flatMap((folder) => ['-v', `/var/cache/nginx/${folder}`]);
-  await docker('run', '-d', '--name', name, '--network', network, ...HARDENING, ...volumes,
-    '-p', `127.0.0.1::${NGINX_PORT}`, ...variables, image);
+  await docker('run', '-d', '--name', name, '--network', network, ...HARDENING, ...OPEN_FILES,
+    ...volumes, '-p', `127.0.0.1::${NGINX_PORT}`, ...variables, image);
   const { stdout } = await docker('port', name, HTTP_PORT);
   return Number(stdout.trim().split('\n')[0].split(':').pop());
 }
@@ -102,19 +105,25 @@ async function waitUntilReady(port, headers) {
  * far ("GET /bucket/key" each), `robotJournal`, the records nginx reported to the robots
  * journal so far, `storedPage`, the body of a page it holds, and `stop`, which
  * removes the containers and network. With LODB_EDGE_SECRET set, the readiness probes send it
- * as the edge does.
+ * as the edge does. `hasSecondStore` puts a second address behind the page store's name, as the
+ * real one has several: `storeRequests` then misses what that address got.
  */
-export async function startStack(image, environment) {
+export async function startStack(image, environment, { hasSecondStore = false } = {}) {
   // Unique: a test file may start several stacks.
   const prefix = `lodb-nginx-check-${process.pid}-${randomBytes(4).toString('hex')}`;
   const [network, stub, nginx] = [prefix, `${prefix}-upstream`, `${prefix}-nginx`];
-  const stop = () => docker('rm', '-f', '-v', nginx, stub)
+  const secondStore = `${prefix}-store`;
+  const containers = [nginx, stub, ...(hasSecondStore ? [secondStore] : [])];
+  const stop = () => docker('rm', '-f', '-v', ...containers)
     .catch(() => undefined)
     .then(() => docker('network', 'rm', network).catch(() => undefined));
   const secret = environment.LODB_EDGE_SECRET;
   await docker('network', 'create', network);
   try {
-    await startStub(image, network, stub);
+    await startStub(image, network, { name: stub, answersFor: UPSTREAM_ALIASES });
+    if (hasSecondStore) {
+      await startStub(image, network, { name: secondStore, answersFor: [STORE_ALIAS] });
+    }
     const port = await startNginx(image, network, nginx, environment);
     await waitUntilReady(port, secret ? { 'x-lodb-edge': secret } : {});
     const exec = (...command) => docker('exec', nginx, ...command);
