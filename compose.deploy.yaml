@@ -141,6 +141,11 @@ services:
       LoDb__ScalewayBilling__OrganizationId:
       LoDb__ScalewayBilling__BackupsProjectId:
       LoDb__ScalewayBilling__PagesProjectId:
+      # The ceiling of the managed heap: 864 MiB in hexadecimal, the only base the runtime
+      # reads. Quoted: Compose would hand a bare number over in decimal, read back as some
+      # 38 GiB. Without it the ceiling is 75 % of the memory limit below, and would take back
+      # most of what that limit leaves to the rest of the container.
+      DOTNET_GCHeapHardLimit: "0x36000000"
     secrets:
       - source: data-protection
         target: data-protection.pfx
@@ -182,8 +187,11 @@ services:
     deploy:
       resources:
         limits:
-          # Peak 571 MiB (lot 3 milestone, E2E reruns); 1 GiB would cut under 2 x.
-          memory: 1152m
+          # Not 2 x the peak: the heap has its own ceiling (DOTNET_GCHeapHardLimit above).
+          # Production, December 2026: 849 MiB of heap, 494 MiB for the rest of the process,
+          # 52 MiB beside it, 1395 MiB if all three peak together.
+          # Under 1152m, the kernel killed the API on 12-08, 12-13 and 12-25.
+          memory: 1536m
           # Above one core: .NET then sizes its thread pool and GC heaps for two
           # processors, and the healthcheck's runtime starts beside the server.
           cpus: "1.25"

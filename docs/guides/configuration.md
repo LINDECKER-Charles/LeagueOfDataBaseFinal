@@ -483,11 +483,17 @@ processus (`pids`).
 |---|---|---|---|---|
 | `web-ssr` | `1.0` | `1024` | `256` | `704m` |
 | `web-ssr-prerender` | `1.0` | `128` | `256` | `704m` |
-| `api` | `1.25` | `1024` | `512` | `1152m` |
+| `api` | `1.25` | `1024` | `512` | `1536m` |
 | `postgres` | `0.5` | `1024` | `256` | `512m` |
 | `nginx` | `0.5` | `2048` | `256` | `512m` |
 | `migrate` | — | — | `256` | `128m` |
 | `states` | `0.5` | `512` | `256` | `512m` |
+
+Le tas managé de l'API a son propre plafond, 864 Mio (`DOTNET_GCHeapHardLimit`, en
+hexadécimal et entre guillemets). Sans lui, .NET prend 75 % de la limite du conteneur, et
+relever la limite agrandirait surtout le tas. Le reste (672 Mio) va au natif, à `/tmp` et à la
+sonde de santé. Les deux valeurs se changent ensemble ; `tools/compose/test` vérifie l'écart. Au
+plafond, l'API lève une `OutOfMemoryException` au lieu d'être tuée par le noyau.
 
 Les quotas des services des visiteurs totalisent 3,25 des 4 vCPU de l'hôte : sous une charge
 qui les dépasse, la stack déleste (`503` avec `Retry-After`) au lieu de prendre l'hôte des

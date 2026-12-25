@@ -55,6 +55,9 @@ const HASH = '$2a$14$jM2G4xK0ZDa8W6PF31H9BOKCv81PEwu/7g692HVRaN72tRoi1jH52';
 const AUTH_ENV = `LODB_STAGING_BASIC_AUTH_USER=tester\nLODB_STAGING_BASIC_AUTH_HASH='${HASH}'\n`;
 const OPEN_PATHS = '/api/* /v1/* /webhooks/* /healthz /build/* /cdn/blobs/* /u/*';
 const IS_CALLER_SETTING = /^(?:LODB_|LoDb__|COMPOSE_)|^(?:IMAGE_TAG|APP_REVISION)$/;
+// What the API's container keeps outside the managed heap: native memory, /tmp and the
+// healthcheck's runtime, 546 MiB at most in production (December 2026).
+const API_MEMORY_BESIDE_HEAP = 600 * 1024 * 1024;
 // Called by these names inside the stack: the renderer, nginx's probes, the healthcheck.
 const INTERNAL_HOSTS = ['lodb-api', 'localhost', '127.0.0.1'];
 
@@ -177,6 +180,20 @@ describe('served overlays through Compose',
       assert.ok(Number(limitsOf(prod.states).cpus) > 0, 'states has a CPU quota');
       assert.ok(coresOf(prod) < 4, `${coresOf(prod)} cores leave the host some`);
       assert.ok(RUNNING.every((name) => prod.nginx.cpu_shares >= prod[name].cpu_shares));
+    });
+
+    // The runtime reads the ceiling in hexadecimal, prefixed or not: a decimal, which Compose
+    // makes of an unquoted number, would lift it far above the limit without a word.
+    test('caps the heap of the API well under its memory limit, and of the API alone', () => {
+      for (const [name, services] of [['prod', prod], ['staging', staging]]) {
+        const ceiling = services.api.environment.DOTNET_GCHeapHardLimit;
+        assert.match(ceiling, /^0x[0-9a-f]+$/i, name);
+        const beside = Number(limitsOf(services.api).memory) - Number(ceiling);
+        assert.ok(beside >= API_MEMORY_BESIDE_HEAP, `${name}: ${beside} bytes beside the heap`);
+        for (const other of ONE_SHOTS) {
+          assert.equal(services[other].environment.DOTNET_GCHeapHardLimit, undefined, other);
+        }
+      }
     });
 
     test("gives the pass renderer the lowest weight of the host, so it takes idle CPU only", () => {
