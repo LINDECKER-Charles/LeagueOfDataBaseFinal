@@ -50,12 +50,14 @@ services:
       LoDb__Prerender__Pace__MinRendersPerMinute: ${LODB_PRERENDER_PACE_MIN:-30}
       LoDb__Prerender__Pace__MaxRendersPerMinute: ${LODB_PRERENDER_PACE_MAX:-240}
       LoDb__Prerender__Pace__StepRendersPerMinute:
+      # The host's heap ceiling (compose.deploy.yaml): the bench reads its memory too.
+      DOTNET_GCHeapHardLimit: "0x36000000"
     cpu_shares: 1024
     deploy:
       resources:
         limits:
           cpus: "1.25"
-          memory: 1152m
+          memory: 1536m
           pids: 512
 
   migrate:
