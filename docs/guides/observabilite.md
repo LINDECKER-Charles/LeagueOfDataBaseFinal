@@ -143,6 +143,10 @@ stack:lodb-prod service:postgres _time:6h "duration:"
 # Ce qu'un conteneur a dit pendant un pic — cadrer la fenêtre dans Grafana
 container:lodb-prod-api-1
 
+# Les pages que nginx n'a pas pu demander au stockage. Compter les lignes DISTINCTES : la
+# collecte enregistre plusieurs fois une même ligne de nginx (relevé du 2026-12-22)
+stack:lodb-prod service:nginx "no live upstreams" | stats count_uniq(_msg) pages
+
 # Quel service est devenu bavard ?
 (stack:lodb-prod OR stack:lodb-staging) _time:1d
   | stats by (stack, service) count() lignes | sort by (lignes desc)

@@ -4,7 +4,7 @@ namespace LoDb.Api.Modules.Accounts.Security.Hashing;
 /// <remarks>
 /// <para>
 /// A computation holds its whole memory cost until it ends: 19 MiB at the target, 64 MiB
-/// for a legacy hash at PHP's defaults. Two at once keep the peak far below the API's 1152m
+/// for a legacy hash at PHP's defaults. Two at once keep the peak far below the API's memory
 /// limit, whatever the number of sign-ins; the others wait a few tens of milliseconds.
 /// </para>
 /// <para>
