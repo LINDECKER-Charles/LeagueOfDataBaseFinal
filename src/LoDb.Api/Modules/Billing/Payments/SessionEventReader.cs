@@ -11,7 +11,8 @@ internal sealed partial class SessionEventReader(ILogger<SessionEventReader> log
 {
     /// <summary>
     /// The session of <paramref name="stripeEvent"/>; null when it carries none, or one of a
-    /// kind the site does not sell, which is acknowledged and left alone.
+    /// kind the site does not sell or of another site on the shared Stripe account, which is
+    /// acknowledged and left alone.
     /// </summary>
     public SessionEvent? Read(Event stripeEvent)
     {
@@ -24,11 +25,22 @@ internal sealed partial class SessionEventReader(ILogger<SessionEventReader> log
 
         if (CheckoutKinds.Of(session) is not { } kind)
         {
-            LogUnknownKind(logger, session.Id);
+            LogSkipped(logger, session);
             return null;
         }
 
         return new SessionEvent(session, kind, StripeTimes.CreatedAt(stripeEvent));
+    }
+
+    private static void LogSkipped(ILogger logger, Session session)
+    {
+        if (CheckoutKinds.IsForeignDonation(session))
+        {
+            LogForeign(logger, session.Id);
+            return;
+        }
+
+        LogUnknownKind(logger, session.Id);
     }
 
     [LoggerMessage(
@@ -42,4 +54,11 @@ internal sealed partial class SessionEventReader(ILogger<SessionEventReader> log
         Level = LogLevel.Warning,
         Message = "The session {SessionId} is of a kind the site does not sell: ignored.")]
     private static partial void LogUnknownKind(ILogger logger, string sessionId);
+
+    [LoggerMessage(
+        EventName = "billing.checkout.foreign",
+        Level = LogLevel.Information,
+        Message = "The session {SessionId} is another site's, on the shared Stripe account: "
+            + "ignored.")]
+    private static partial void LogForeign(ILogger logger, string sessionId);
 }

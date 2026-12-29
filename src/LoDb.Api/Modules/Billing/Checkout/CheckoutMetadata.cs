@@ -12,7 +12,10 @@ internal static class CheckoutMetadata
     public const string Requests = "requests";
     public const string Plan = "plan";
 
-    /// <summary>A donation; a session without any kind, older than them, is one too.</summary>
+    /// <summary>
+    /// A donation, with <see cref="DonationSource"/>; a session of that source without any kind,
+    /// older than them, is one too.
+    /// </summary>
     public const string DonationKind = "donation";
 
     public const string PackKind = "api_pack";
