@@ -12,6 +12,8 @@ public enum StripeCheckoutKind
     /// <summary>A subscription to a plan of the public API.</summary>
     Plan,
 
-    /// <summary>A donation, which a session without any kind is too.</summary>
+    /// <summary>
+    /// A donation, which a session of the site's donation source without any kind is too.
+    /// </summary>
     Donation,
 }
