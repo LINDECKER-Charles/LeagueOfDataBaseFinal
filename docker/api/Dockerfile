@@ -46,7 +46,7 @@ RUN dotnet publish src/LoDb.Api/LoDb.Api.csproj -c Release -r "$(cat /tmp/lodb-r
 
 # Chiseled: no shell, no package manager, non-root by default. "extra" adds ICU and tzdata,
 # which the 21 locales need (culture-aware formatting and collation).
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra@sha256:ec3eec864c197dc642d95cb0c5439cf4c8b8b2d12a1de3d93438580f3dace63e
+FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra@sha256:d423e62cc92855b5bfcd0ddde7d03d11731d5e689ec82f7e93a1756302a400a8
 ARG APP_REVISION=unknown
 LABEL org.opencontainers.image.title="lodb-api" \
       org.opencontainers.image.source="https://github.com/LINDECKER-Charles/LeagueOfDataBaseFinal" \
