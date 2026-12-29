@@ -13,8 +13,9 @@ namespace LoDb.Api.Tests.Billing;
 /// <summary>
 /// <c>checkout.session.completed</c>, by the <c>kind</c> of its session: a pack credits the
 /// buyer's key and dates a grant, a plan subscribes it, a donation is recorded and makes a
-/// signed-in donor a supporter; a session without kind is a donation, as the legacy stack
-/// read it, and a kind the site does not sell is acknowledged and left alone.
+/// signed-in donor a supporter; a session of the donation source without kind is a donation,
+/// as the legacy stack read it. A kind the site does not sell, or another site's session on the
+/// shared Stripe account, is acknowledged and left alone.
 /// </summary>
 /// <remarks>
 /// The tests share a host, each with accounts and Stripe identifiers of its own.
@@ -168,13 +169,32 @@ public sealed class CheckoutCompletedTests : IClassFixture<SharedBillingApp>
     }
 
     [Fact]
-    public async Task SessionWithoutKindIsADonation()
+    public async Task DonationSessionWithoutKindIsADonation()
     {
-        var session = _stripe.Session("cs_test_old", new JsonObject());
+        var session = _stripe.Session("cs_test_old", new JsonObject
+        {
+            ["source"] = "lodb-donate",
+        });
 
         await DeliverAsync(session);
 
         Assert.Equal(500, Assert.Single(await DonationsAsync("cs_test_old")).AmountCents);
+    }
+
+    // The Stripe account is shared: another site's payment link carries no metadata at all,
+    // another site's own checkout may name its kind donation without the site's source.
+    [Theory]
+    [InlineData(null)]
+    [InlineData("donation")]
+    public async Task AnotherSitesSessionIsAcknowledgedAndLeftAlone(string? kind)
+    {
+        var metadata = kind is null ? new JsonObject() : new JsonObject { ["kind"] = kind };
+        var session = _stripe.Session("cs_test_foreign", metadata);
+
+        await DeliverAsync(session);
+
+        Assert.Empty(await DonationsAsync("cs_test_foreign"));
+        Assert.False(await IsInLedgerAsync("cs_test_foreign"));
     }
 
     [Fact]
@@ -210,6 +230,15 @@ public sealed class CheckoutCompletedTests : IClassFixture<SharedBillingApp>
     {
         using var response = await App.DeliverAsync(_stripe.Completed(eventId, session));
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+    }
+
+    private async Task<bool> IsInLedgerAsync(string sessionId)
+    {
+        var delivered = _stripe.Id(sessionId);
+        await using var db = App.Database();
+        return await db.StripeCheckouts.AnyAsync(
+            checkout => checkout.Id == delivered,
+            Cancellation);
     }
 
     // The donations of the session the test names, as delivered.
