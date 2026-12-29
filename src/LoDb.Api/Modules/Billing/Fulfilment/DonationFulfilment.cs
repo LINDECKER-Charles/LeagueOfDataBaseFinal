@@ -6,8 +6,9 @@ using Stripe.Checkout;
 namespace LoDb.Api.Modules.Billing.Fulfilment;
 
 /// <summary>
-/// A completed donation (<c>kind: donation</c>, or no kind at all): kept once per session,
-/// its signed-in donor becoming a supporter, as the legacy <c>DonationRecorder</c> does.
+/// A completed donation (<c>source: lodb-donate</c>, of kind <c>donation</c> or none): kept
+/// once per session, its signed-in donor becoming a supporter, as the legacy
+/// <c>DonationRecorder</c> does.
 /// </summary>
 internal sealed partial class DonationFulfilment(
     LoDbDbContext db,
