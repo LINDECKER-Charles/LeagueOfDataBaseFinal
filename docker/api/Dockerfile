@@ -9,7 +9,7 @@
 # The SDK runs on the build machine and cross-publishes for the target architecture: the
 # output is IL precompiled for the target (ReadyToRun) plus the target's native assets, so
 # no emulation is needed.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60 AS build
 ARG TARGETARCH
 WORKDIR /source
 
